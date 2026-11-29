@@ -1,0 +1,183 @@
+{
+  "hypergraph": {
+    "class": [
+      {
+        "attributes": [
+          {
+            "id": "human_1_attr_001",
+            "name": "Last name"
+          },
+          {
+            "id": "human_1_attr_002",
+            "name": "First name"
+          },
+          {
+            "id": "human_1_attr_003",
+            "name": "Middle name"
+          },
+          {
+            "id": "human_1_attr_004",
+            "name": "Age"
+          },
+          {
+            "id": "human_1_attr_005",
+            "name": "Weight"
+          },
+          {
+            "id": "human_1_attr_006",
+            "name": "Height"
+          },
+          {
+            "id": "human_1_attr_007",
+            "name": "Sex"
+          },
+          {
+            "id": "human_1_attr_008",
+            "name": "Date of birth"
+          },
+          {
+            "id": "human_1_attr_009",
+            "name": "Place of birth"
+          },
+          {
+            "id": "human_1_attr_010",
+            "name": "Nationality"
+          },
+          {
+            "id": "human_1_attr_011",
+            "name": "Marital status"
+          },
+          {
+            "id": "human_1_attr_012",
+            "name": "Occupation"
+          },
+          {
+            "id": "human_1_attr_013",
+            "name": "Education level"
+          },
+          {
+            "id": "human_1_attr_014",
+            "name": "Address"
+          },
+          {
+            "id": "human_1_attr_015",
+            "name": "Phone number"
+          },
+          {
+            "id": "human_1_attr_016",
+            "name": "Email"
+          }
+        ],
+        "id": "human_1",
+        "name": "Human",
+        "position": {
+          "x": 20.0602,
+          "y": 4.7825,
+          "z": 0
+        },
+        "rendering": {
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "font": {
+              "size": 14
+            },
+            "shape": "square",
+            "size": {
+              "height": 0.1,
+              "width": 0.1
+            }
+          },
+          "class": {
+            "borderColor": "#000080",
+            "borderWidth": 0.02,
+            "color": "#FFD700",
+            "cornerRadius": 0.1,
+            "material": "metallic"
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "font": {
+            "bold": true,
+            "italic": false,
+            "size": 46
+          },
+          "textColor": "#000000"
+        },
+        "size": {
+          "height": 2,
+          "width": 1.2
+        },
+        "type": "roundedRectangle"
+      }
+    ],
+    "inheritance": [],
+    "link": [],
+    "membership": []
+  },
+  "metadata": {
+    "font": {
+      "bold": false,
+      "family": "Arial, sans-serif",
+      "italic": false,
+      "size": 18,
+      "underline": false
+    },
+    "layout": {
+      "algorithm": "grid",
+      "fit": {
+        "cameraAspect": 1.3994,
+        "cameraFov": 52,
+        "center": {
+          "x": 20.2602,
+          "y": 4.4325,
+          "z": 0.055
+        },
+        "diagramDepth": 0.11,
+        "diagramHeight": 2.7,
+        "diagramWidth": 1.6,
+        "distance": 4.0807,
+        "fitHeightDistance": 3.7367,
+        "fitWidthDistance": 1.5824,
+        "mode": "userView",
+        "padding": 1.35,
+        "radius": 1.5702,
+        "savedView": true,
+        "subjectCount": 1
+      }
+    },
+    "name": "Class Human",
+    "preserveLayout": false,
+    "purpose": "Reference HBDS model for Human.",
+    "regressionTags": [
+      "model",
+      "human"
+    ],
+    "sceneSettings": {
+      "ambient": 0,
+      "background": "#eef2f6",
+      "front": 0,
+      "sources": [
+        {
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          },
+          "intensity": 1
+        },
+        {
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          },
+          "intensity": 0.6
+        }
+      ]
+    },
+    "semanticVersion": 1
+  }
+}

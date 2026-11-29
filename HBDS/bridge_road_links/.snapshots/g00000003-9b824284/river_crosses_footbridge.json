@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "bridge_road_links",
+  "collectionId": "bridge_road_links_link_2_to_3_003:bridge_road_links_2:bridge_road_links_3",
+  "classLinkId": "bridge_road_links_link_2_to_3_003",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

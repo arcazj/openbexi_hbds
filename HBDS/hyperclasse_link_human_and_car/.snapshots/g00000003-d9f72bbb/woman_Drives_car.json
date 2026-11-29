@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "hyperclasse_link_human_and_car",
+  "collectionId": "hyperclasse_link_human_and_car_link_1002:hyperclasse_link_human_and_car_2:hyperclasse_link_human_and_car_3",
+  "classLinkId": "hyperclasse_link_human_and_car_link_1002",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

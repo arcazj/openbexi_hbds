@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_group:obgeo_user:obgeo_group",
+  "classLinkId": "obgeo_link_group",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_group",
+      "id": "obgeo_ol_group_user_admin_group_admin",
+      "sourceObjectId": "obgeo_obj_user_admin",
+      "targetObjectId": "obgeo_obj_group_admin"
+    },
+    {
+      "classLinkId": "obgeo_link_group",
+      "id": "obgeo_ol_group_user_guest_group_guest",
+      "sourceObjectId": "obgeo_obj_user_guest",
+      "targetObjectId": "obgeo_obj_group_guest"
+    },
+    {
+      "classLinkId": "obgeo_link_group",
+      "id": "obgeo_ol_group_user_local_user_1_group_guest",
+      "sourceObjectId": "obgeo_obj_user_local_user_1",
+      "targetObjectId": "obgeo_obj_group_guest"
+    }
+  ]
+}

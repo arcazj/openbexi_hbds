@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_role",
+  "classId": "obgeo_role",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_role_admin",
+      "name": "Administrator",
+      "attributes": {
+        "id": "role_admin",
+        "name": "Administrator",
+        "ceiling": "admin"
+      }
+    },
+    {
+      "id": "obgeo_obj_role_guest",
+      "name": "Guest",
+      "attributes": {
+        "id": "role_guest",
+        "name": "Guest",
+        "ceiling": "r"
+      }
+    }
+  ]
+}

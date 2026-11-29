@@ -11,7 +11,7 @@
       --shell-ink: #202631;
       --shell-blue: #2f60bd;
       --shell-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-      --shell-menu-width: 400px;
+      --shell-menu-width: var(--hbds-model-panel-width);
       --shell-menu-height: 76px;
     }
 
@@ -196,6 +196,8 @@
       width: 100%;
     }
 
+    body[data-workspace="tests"] { --shell-menu-width: var(--hbds-test-panel-width); }
+    body[data-workspace="edit"], body[data-workspace="query"] { --shell-menu-width: var(--hbds-editor-panel-width); }
     #query-frame { position: absolute; top: var(--shell-menu-height); right: 0; bottom: 0; width: var(--shell-menu-width); height: calc(100% - var(--shell-menu-height)); border-left: 1px solid var(--shell-border); box-shadow: -18px 0 48px rgba(40, 54, 72, .1); z-index: 36; }
     #query-frame[hidden] { display: none; }
     #query-preview-frame { position: absolute; inset: 0; width: calc(100% - var(--shell-menu-width)); }
@@ -418,7 +420,7 @@
     </div>
 
     <main class="frame-wrap">
-      <iframe id="view-frame" title="HBDS Models view" src="index_models.html?embeddedShell=1&appVersion=release-2.7"></iframe>
+      <iframe id="view-frame" title="HBDS Models view" src="index_models.html?embeddedShell=1&appVersion=release-2.7.1"></iframe>
       <iframe id="query-preview-frame" title="Query model diagram" hidden></iframe>
       <iframe id="query-frame" title="HBDS Query workspace" hidden></iframe>
     </main>
@@ -439,13 +441,13 @@
           <div class="help-section-body">
             <h3>Open And Navigate</h3>
             <ul>
-              <li>Use Models for read-only exploration, Edit for files saved under <code>models/</code>, and Tests for regression files saved under <code>test_models/</code>.</li>
+              <li>Browse structures in Models and change them in Edit. Tests opens Hyperclass Mail Carrier With Links. Use its model list to inspect other fixtures and run scenarios.</li>
               <li>Select a model from the model list, then use Fit Model, zoom, pan, the 2D/3D toggle, and the overview to inspect it.</li>
               <li>Use the model tree to find classes, hyperclasses, attributes, and links by name or ID.</li>
             </ul>
             <h3>Edit Models</h3>
             <ul>
-              <li>In Edit or Tests, create and update hyperclasses, classes, attributes, and links from the left-side controls.</li>
+              <li>Use Edit to create, rename, move, or delete hyperclasses, classes, attributes, and links. In Models, Query, and Tests, drag to navigate the diagram.</li>
               <li>Drag class and hyperclass nodes on the canvas, use layout controls to organize the diagram, and use route presets for selected links.</li>
               <li>Use the selected link property panel to choose arrow type, arrow direction, line style, line width, line color, arrow color, and label size. Supported arrows include filled, outline, chevrons, dotted, bar-arrow, cone, diamond, bidirectional, and plain association styles.</li>
               <li>Use Settings > Font for the overall model font size, then override class, hyperclass, attribute, or link label sizes separately. Apply Overall Font To All clears category and element font-size overrides.</li>
@@ -453,15 +455,19 @@
             </ul>
             <h3>Query the Model</h3>
             <ul>
+              <li>The overview marks the active class in blue and matching declarations in amber. Click the map, drag its viewport, or focus it and use the arrow keys to pan. Selecting a class centers it in the diagram pane and adjusts zoom only as needed to read its rows and pager. Click empty diagram space or press Escape to return to the previous view.</li>
+              <li>The banner at the top of the Query or Tests panel explains the current step using its inputs and result. For inherited links it shows where the link was declared and which endpoints matched. Open Details for the signature, chain and HBDS source.</li>
+              <li>In Tests, Run Functors Suite checks the saved Mail model. Use the pager or select a functor tag to pause on its example. Search by name or filter the tags by status. Resume gives the current result ten seconds after the diagram settles, then advances through every unchecked example, wrapping at the end. Stop returns to your Tests diagram.</li>
               <li>Open Query between Tests and Help to capture the entire current diagram, including unsaved edits, nested nodes, and hidden elements. The editor stays open with its selection and undo history.</li>
               <li>Query initially uses the model already selected in Models, Edit, or Tests. The searchable model selector beside Query groups the current session, Models, and Tests. Selecting a saved model opens a separate diagram preview. Selecting the current session or leaving Query restores the original model, unsaved edits, selection, and undo history.</li>
               <li>Choose a functor, then fill its searchable inputs on the same row. Its description stays visible below the selectors and in its tooltip. ATT asks for a class; HATT asks for a hyperclass. Valid selections update results immediately. Typing in a dropdown filters its choices; selecting an option commits it.</li>
-              <li>COUPLE asks for source and target classes and returns links directed from source to target. PSC returns outgoing links; FIN returns their target classes. Add step offers compatible continuations, such as PSC then FIN then ATT, and collects any required parameters. CARD counts the complete result.</li>
+              <li>COUPLE asks for a source class and a target class. Choose All classes as the target to see every outgoing class link from the source. OCOUPLE asks for objects instead. Add FIN after COUPLE to get target classes, or OFIN after OCOUPLE to get target objects.</li>
               <li>CONT returns a hyperclass's directly included classes; CONTN includes classes at every nesting depth; HCONT returns directly included hyperclasses. CONTOF and HCONTOF return direct containing hyperclasses. Queries use explicit memberships when a semantic layer exists, otherwise the model's declared parent/child containment.</li>
-              <li>Query opens in a 400-pixel sidebar beside the diagram; on narrow screens, the diagram appears above it. Results show only Type, Name, and Locate. Name tooltips show identifiers and paths; selecting a name opens its stored data.</li>
-              <li>Locate highlights the result text and link route in fluorescent yellow. Locate all highlights all results matching the Results filter across every page. Both preserve the diagram's position and zoom, the editing selection, and undo history. Highlights clear when the query, filter, or source changes, or when Query closes.</li>
-              <li>Switching models retains compatible functors, clears model-specific selections and filters, and returns results to page one. The new preview is fitted once when loaded; Locate keeps its camera unchanged. Source changes refresh results automatically while preserving valid inputs. Results use 25 rows per page by default, with 50 and 100 also available. Read-only queries and model switching also work from the app in static mode.</li>
-              <li>The searchable reference lists all 141 documented functors with source pages and availability; 21 are implemented for recorded metamodel definitions. Selectors use only original functor names. Inherited definitions, object data, and mixed class/hyperclass links are outside this subset. Unavailable operations are identified explicitly.</li>
+              <li>Query opens in a compact sidebar beside the diagram. On narrow screens the diagram appears above the controls. Results show only Type, Name, and Locate. Name tooltips show identifiers and paths; selecting a name opens its stored data.</li>
+              <li>The diagram automatically highlights every matching Meta result in fluorescent yellow, including matches on other pages. Filtering results or inspecting another query step updates the highlighted set. Use Locate on a row to highlight one element. Highlighting preserves pan, zoom, and the editing selection.</li>
+              <li>Switching models retains compatible functors, clears model-specific selections and filters, and returns results to page one. A new preview starts fitted. Locate brings the selected class into view when needed. Source changes refresh results automatically while preserving valid inputs. Results use 25 rows per page by default, with 50 and 100 also available. Read-only queries and model switching also work from the app in static mode.</li>
+              <li>Meta Query Builder reads the active diagram. On models with inherited definitions, choose an operation under Including inherited metadata to query the corresponding class attributes or links. Saved metadata also offers groups, prototypes, structures and inherited correspondences. A saved step runs its chain on the saved revision. Continue in Instance Query Builder carries the inspected step into an object or value query.</li>
+              <li>In Human And Car Links, choose OBJ and Car, then select the Ford Focus. Gus Chen owns it, and Gus and Lena Chen drive it. Choose Household of the Ford Focus drivers under Example queries to reach their household. Choose OBJ and Household to browse all 37 households, or Human to browse the 100 residents.</li>
               <li>The connection indicator is at the upper left, immediately before the square tree toggle. The tree control is available in Edit and Tests; hover or focus the connection indicator for its status.</li>
             </ul>
             <h3>Collaboration</h3>
@@ -471,7 +477,7 @@
             </ul>
             <h3>AI Support</h3>
             <ul>
-              <li>Open AI Support in Edit or Tests to generate, validate, improve, repair validation errors, explain a selection, or improve selected classes and links. Focused edits preserve unrelated entities and existing positions.</li>
+              <li>Use AI Support in Edit to generate or revise a model and apply selected changes.</li>
               <li>Select ChatGPT/OpenAI, Claude/Anthropic, Local/Ollama, Custom OpenAI-compatible, or ChatGPT / Manual. API keys entered in the UI are held in memory only and are not saved into model JSON.</li>
               <li>ChatGPT / Manual prepares a precise HBDS prompt for copy/paste into ChatGPT, then lets you paste the JSON response back for validation.</li>
               <li>Valid AI responses must be plain JSON with <code>metadata</code>, <code>hypergraph.class</code>, <code>hypergraph.link</code>, valid IDs, valid link references, and usable positions.</li>
@@ -521,6 +527,6 @@
     </div>
   </aside>
 
-  <script type="module" src="js/hbds_shell.js?v=panels-v1"></script>
+  <script type="module" src="js/hbds_shell.js?v=release-2.7.1"></script>
 </body>
 </html>

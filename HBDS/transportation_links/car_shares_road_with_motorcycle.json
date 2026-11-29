@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "transportation_links",
+  "collectionId": "transportation_links_link_1_to_2_001:transportation_links_1:transportation_links_2",
+  "classLinkId": "transportation_links_link_1_to_2_001",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

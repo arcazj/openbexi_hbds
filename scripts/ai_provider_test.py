@@ -207,18 +207,20 @@ class ProviderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="hbds-ai-collision-") as directory:
             root = Path(directory).resolve()
             self.assertEqual(root.parent, Path(tempfile.gettempdir()).resolve())
-            target = root / "collision.json"
-            contents = json.dumps(model()).encode("utf-8")
-            target.write_bytes(contents)
+            store = server.DatabaseStore(root)
+            state = store.save_model("collision.json", model())
+            target = store.resolve_model("collision.json", require_exists=True)
+            contents = target.read_bytes()
             handler = object.__new__(server.HBDSRequestHandler)
             handler.headers = {}
             handler.server = SimpleNamespace(model_lock=lambda _name: nullcontext())
             handler.read_json_request_payload = lambda: {"scope": "models", "saveMode": "new", "operationMode": "generate", "model": model()}
             handler.json_error = Mock()
             handler.json_response = Mock()
-            with patch.object(server, "MODELS_DIR", root), patch.object(server, "unique_model_file_name", return_value=target.name):
+            with patch.object(server, "DATA_DIR", root), patch.object(server, "unique_model_file_name", return_value=target.name):
                 handler.ai_apply_model()
             self.assertEqual(target.read_bytes(), contents)
+            self.assertEqual(store.metadata(target.name)["revision"], state["metadata"]["revision"])
             self.assertEqual(handler.json_error.call_args.args[0], 409)
             handler.json_response.assert_not_called()
 

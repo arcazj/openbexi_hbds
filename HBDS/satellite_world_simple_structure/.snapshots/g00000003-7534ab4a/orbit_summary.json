@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "satellite_world_simple_structure",
+  "collectionId": "satellite_world_simple_structure_orbit_summary",
+  "classId": "satellite_world_simple_structure_orbit_summary",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": []
+}

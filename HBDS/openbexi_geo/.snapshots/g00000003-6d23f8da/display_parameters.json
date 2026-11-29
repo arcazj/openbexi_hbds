@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_params",
+  "classId": "obgeo_params",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_params_0",
+      "name": "GEO parameters",
+      "attributes": {
+        "fullWindow": true,
+        "name": "ob_timeline_2",
+        "title": "Timeline Hazard report",
+        "date": "current_time",
+        "timeZone": "UTC",
+        "top": 0,
+        "left": 0,
+        "height": 1000,
+        "fontSize": 12,
+        "width": 2000,
+        "data": ""
+      }
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 ﻿import * as THREE from 'three';
+import { modelSourceConfig, productionModelPath, PRODUCTION_ROOT } from './hbds_structure_registry.js?v=release-2.7.1';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { installQuerySource, announceQuerySource } from './hbds_query_bridge.js?v=query-panel-v2';
+import { updateDiagramDetail } from './hbds_diagram_detail.js';
+import { installFunctorSuite } from './hbds_functor_suite_view.js';
+import { mailModel, mailTitle } from './hbds_mail_functor_suite.js';
 import { DragControls } from 'three/addons/controls/DragControls.js';
 import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import {
@@ -40,9 +44,10 @@ import {
   normalizeFontSettings,
   getFontSettingsForTextType,
   getFitQualityMetrics
-} from './hbds_model.js?v=release-2.7';
-import { recalculateAllLinks } from './hbds_class_link.js?v=release-2.7';
-import { DEFAULT_ATTRIBUTE_SPACING, MAX_ATTRIBUTE_SPACING, normalizeAttributeSpacing } from './hbds_layout.js?v=release-2.7';
+} from './hbds_model.js?v=release-2.7.1';
+import { getAttributeDisplayName as attributeDisplayName } from './hbds_class.js?v=release-2.7.1';
+import { recalculateAllLinks } from './hbds_class_link.js?v=release-2.7.1';
+import { DEFAULT_ATTRIBUTE_SPACING, MAX_ATTRIBUTE_SPACING, normalizeAttributeSpacing } from './hbds_layout.js?v=release-2.7.1';
 import {
   applyAiModel,
   applyServerModelOperations,
@@ -146,7 +151,7 @@ const selectedElementIds = new Set();
 let copiedProductivityNodes = [];
 let canvasTitleOverride = null;
 let multiSelectionMode = false;
-let editMode = 'full';
+let preferredEditMode = 'full';
 let linkPickActive = false;
 let pointerStart = null;
 let availableModels = [];
@@ -215,7 +220,7 @@ const COLLABORATION_PREVIEW_MIN_INTERVAL_MS = 2500;
 const COLLABORATION_PREVIEW_JPEG_QUALITY = 0.74;
 const CANVAS_LOAD_PROGRESS_SHOW_AFTER_MS = 700;
 const CANVAS_LOAD_PROGRESS_LARGE_SHOW_AFTER_MS = 0;
-const LARGE_MODEL_NAME_PATTERN = /satellite_world_complete_structure2\.json$/i;
+const LARGE_MODEL_NAME_PATTERN = /(?:openbexi_geo|complex_hyperclass_mail_Carrier_with_links)\.json$/i;
 let nextClassNumber = 1;
 let nextHyperclassNumber = 1;
 let nextAttributeNumber = 1;
@@ -288,12 +293,16 @@ const MODEL_SOURCE_CONFIG = getModelSourceConfig();
 const TEST_MODEL_ROOT = MODEL_SOURCE_CONFIG.root;
 const TEST_MODEL_MANIFEST = MODEL_SOURCE_CONFIG.manifest;
 const TEST_MODEL_HIDDEN_VALUES = MODEL_SOURCE_CONFIG.hiddenValues;
-const HIDE_SCENARIO_SUITE = TEST_MODEL_ROOT === 'models/';
-const SERVER_MODELS_ENABLED = TEST_MODEL_ROOT === 'models/';
+const HIDE_SCENARIO_SUITE = MODEL_SOURCE_CONFIG.scope === 'models';
+const SERVER_MODELS_ENABLED = MODEL_SOURCE_CONFIG.scope === 'models';
+const testsWorkspace = !SERVER_MODELS_ENABLED && new URLSearchParams(location.search).get('workspace') !== 'edit';
+document.body.classList.toggle('hbds-tests-workspace', testsWorkspace);
+const mailReferencePath = productionModelPath(mailModel);
+let editMode = testsWorkspace ? 'readonly' : preferredEditMode;
 const DEFAULT_MODEL_FILE_NAME = 'satellite_world_simple_structure.json';
-const COLLABORATION_DRAFT_SCOPE = TEST_MODEL_ROOT === 'test_models/' ? 'test_models' : '';
+const COLLABORATION_DRAFT_SCOPE = MODEL_SOURCE_CONFIG.scope === 'test_models' ? 'test_models' : '';
 const COLLABORATION_ENABLED = SERVER_MODELS_ENABLED || Boolean(COLLABORATION_DRAFT_SCOPE);
-const DEBUG_UI_NAME = TEST_MODEL_ROOT === 'models/' ? 'edit-ui' : 'tests-ui';
+const DEBUG_UI_NAME = MODEL_SOURCE_CONFIG.scope === 'models' ? 'edit-ui' : 'tests-ui';
 const DEBUG_STORAGE_KEY = `hbds.debug.enabled.${DEBUG_UI_NAME}`;
 let debugModeEnabled = readStoredDebugMode();
 const EMBEDDED_SHELL_MENU = new URLSearchParams(window.location.search).get('embeddedShell') === '1';
@@ -405,20 +414,10 @@ const KNOWN_ENUMS = {
 
 function getModelSourceConfig() {
   const params = new URLSearchParams(window.location.search);
-  const root = normalizeRelativeModelPath(
-    params.get('modelsPath') || params.get('modelRoot') || params.get('modelsRoot'),
-    DEFAULT_TEST_MODEL_ROOT,
-    { directory: true }
-  );
-  const defaultManifest = root === 'models/' ? `${root}models_manifest.json` : `${root}test_models_manifest.json`;
-  const manifest = normalizeRelativeModelPath(
-    params.get('manifestPath') || params.get('modelManifest'),
-    defaultManifest
-  );
+  const config = modelSourceConfig(params);
   return {
-    root,
-    manifest,
-    hiddenValues: parseHiddenModelValues(params.get('hiddenValues'), root)
+    ...config,
+    hiddenValues: parseHiddenModelValues(params.get('hiddenValues'), config.root)
   };
 }
 
@@ -549,6 +548,10 @@ const TYPE_FONT_SIZE_CONTROLS = [
 const FONT_SIZE_OVERRIDE_KEYS = ['size', 'fontSize', 'labelFontSize'];
 
 const $ = id => document.getElementById(id);
+function setText(id, text) {
+  const element = $(id);
+  if (element) element.textContent = text;
+}
 const sameId = (a, b) => a != null && b != null && String(a) === String(b);
 const nodes = () => getData()?.hypergraph?.class || [];
 const links = () => getData()?.hypergraph?.link || [];
@@ -666,6 +669,7 @@ function renderNow() {
     scheduledRenderFrame = null;
   }
   if (!renderer || !scene || !camera || !labelRenderer) return;
+  updateDiagramDetail(diagramGroup,camera,renderer.domElement,[...selectedElementIds,selectedLinkId,selectedAttributeOwnerId,selectedAttributeKey]);
   renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
   window.HBDSQuerySource?.refreshHighlights();
@@ -735,6 +739,7 @@ function is3DViewEnabled() {
 function updateDragControlsEnabled() {
   const isReadOnly = editMode === 'readonly';
   if (dragControls) dragControls.enabled = !isReadOnly && !is3DViewEnabled();
+  if (orbitControls) orbitControls.mouseButtons.LEFT = isReadOnly && !is3DViewEnabled() ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
 }
 
 function handleViewToggle(event) {
@@ -1005,6 +1010,7 @@ function readSceneSettingsControls() {
 }
 
 function handleSceneSettingInput() {
+  if (editMode === 'readonly') return;
   readSceneSettingsControls();
   setSceneSettings(lightingState, { applyContext: false });
   applySceneSettings();
@@ -1014,6 +1020,7 @@ function handleSceneSettingInput() {
 }
 
 function handleResetSceneSettings() {
+  if (editMode === 'readonly') return;
   lightingState = normalizeSimplifiedSceneSettings(defaultLightingState);
   setSceneSettings(lightingState, { applyContext: false });
   applySceneSettings({ syncControls: true });
@@ -1205,6 +1212,7 @@ function applyFontPolicyMutation(nextFontState, options = {}) {
 }
 
 function handleFontSettingInput(event) {
+  if (editMode === 'readonly') return;
   const changedId = event?.target?.id || '';
   readFontSettingsControls({ changedId });
   const typeControl = fontTypeControlFromInputId(changedId);
@@ -1217,6 +1225,7 @@ function handleFontSettingInput(event) {
 }
 
 function handleResetFontSettings() {
+  if (editMode === 'readonly') return;
   applyFontPolicyMutation(fontState, { resetAllOverrides: true });
   updateOverview();
   renderPropertyPanel();
@@ -1262,6 +1271,8 @@ function compactControlSections() {
     const sectionKey = section.dataset.section || sectionKeyFromTitle(sectionTitle);
     const details = document.createElement('details');
     details.className = section.className;
+    if (section.id) details.id = section.id;
+    details.hidden = section.hidden;
     details.dataset.section = sectionKey;
     if (section.dataset.defaultOpen === 'true' || DEFAULT_OPEN_CONTROL_SECTIONS.has(sectionKey)) {
       details.open = true;
@@ -1280,6 +1291,7 @@ function compactControlSections() {
 }
 
 function revealModelBuilderProperties(options = {}) {
+  if (testsWorkspace || document.body.classList.contains('hbds-query-diagram')) return;
   const builder = document.querySelector('.control-group[data-section="model-builder"]');
   if (builder?.tagName?.toLowerCase() === 'details') builder.open = true;
   if (options.scroll === false) return;
@@ -1484,9 +1496,9 @@ function updateAiSupportUi(options = {}) {
 
   const hasResult = Boolean(($('ai-result-preview')?.value || '').trim()) || Boolean(($('ai-manual-response-input')?.value || '').trim()) || Boolean(aiResultModel);
   const applyButton = $('ai-apply-result-button');
-  if (applyButton) applyButton.disabled = aiMutationPending || !hasApplyableAiModelResponse(aiResultModel);
+  if (applyButton) applyButton.disabled = editMode === 'readonly' || aiMutationPending || !hasApplyableAiModelResponse(aiResultModel);
   const rollbackButton = $('ai-rollback-result-button');
-  if (rollbackButton) rollbackButton.disabled = aiMutationPending || Boolean(aiRequestController) || !aiRollbackSnapshot?.model;
+  if (rollbackButton) rollbackButton.disabled = editMode === 'readonly' || aiMutationPending || Boolean(aiRequestController) || !aiRollbackSnapshot?.model;
   const discardButton = $('ai-discard-result-button');
   if (discardButton) discardButton.disabled = !hasResult;
   const cancelButton = $('ai-cancel-request-button');
@@ -1885,7 +1897,7 @@ function updateAiReviewSelection() {
   const status = $('ai-diff-selection-status');
   if (status) { status.textContent = message; status.classList.toggle('ai-diff-warning', !valid); }
   for (const id of ['ai-diff-preview-button', 'ai-diff-apply-new-button', 'ai-diff-apply-save-button']) {
-    if ($(id)) $(id).disabled = !valid;
+    if ($(id)) $(id).disabled = editMode === 'readonly' || !valid;
   }
 }
 
@@ -2202,7 +2214,7 @@ async function handleAiRollbackResult() {
 }
 
 async function runAiMutation(action) {
-  if (aiMutationPending || aiRequestController) return;
+  if (editMode === 'readonly' || aiMutationPending || aiRequestController) return;
   aiMutationPending = true;
   updateAiSupportUi({ keepStatus: true });
   try { await action(); }
@@ -2458,11 +2470,11 @@ function updateSemanticWorkbench() {
   const section = $('semantic-layer-section');
   if (!section) return;
   const model = getData();
-  const enabled = hasSemanticLayer(model);
+  const semantic = semanticCollections(model);
+  const enabled = hasSemanticLayer(model) && (!testsWorkspace || semantic.objects.length > 0);
   section.hidden = !enabled;
   if (!enabled) return;
 
-  const semantic = semanticCollections(model);
   setText('stat-object-count', semantic.objects.length);
   setText('stat-object-link-count', semantic.objectLinks.length);
   setText('stat-membership-count', semantic.memberships.length);
@@ -3241,13 +3253,17 @@ function updateLinkBuilderStatus() {
   status.textContent = 'Ready';
 }
 
-function setEditMode(nextMode = 'full') {
+function setEditMode(nextMode = preferredEditMode) {
   const startedAt = collaborationPerfNow();
-  editMode = ['full', 'structure', 'readonly'].includes(nextMode) ? nextMode : 'full';
+  preferredEditMode = ['full', 'structure', 'readonly'].includes(nextMode) ? nextMode : 'full';
+  // Finish a captured Edit drag before its event handlers are disabled.
+  if (dragControls?.enabled && !orbitControls.enabled) renderer.domElement.dispatchEvent(new PointerEvent('pointerleave'));
+  editMode = testsWorkspace || document.body.classList.contains('hbds-query-diagram') ? 'readonly' : preferredEditMode;
   if (editMode !== 'full') linkPickActive = false;
   updateLinkBuilderStatus();
   updateModeControls();
   renderPropertyPanel();
+  updateAiSupportUi({keepStatus:true});
   recordCollaborationPerformance('ui.edit_mode', startedAt, { mode: editMode });
 }
 
@@ -3264,11 +3280,6 @@ function updateModeControls() {
     const element = $(id);
     if (element) element.disabled = Boolean(state);
   };
-  const setText = (id, text) => {
-    const element = $(id);
-    if (element) element.textContent = text;
-  };
-
   disable('add-hyperclass-button', isReadOnly);
   disable('add-class-button', isReadOnly);
   disable('add-attribute-button', isReadOnly || structureOnly || !owner);
@@ -3302,6 +3313,11 @@ function updateModeControls() {
   ].forEach(id => disable(id, isReadOnly));
   disable('reset-model-button', isReadOnly);
   disable('apply-json-button', isReadOnly);
+  $('json-preview').readOnly = isReadOnly;
+  ['save-model-button', 'delete-model-button', 'optimize-layout-button', 'layout-algorithm-select',
+    'separate-links-toggle', 'auto-optimize-toggle', 'preserve-layout-toggle', 'scene-background-input',
+    'horizontal-light-intensity-input', 'horizontal-light-angle-input', 'vertical-light-intensity-input',
+    'vertical-light-angle-input', 'reset-scene-settings-button'].forEach(id => disable(id,isReadOnly));
   disable('cancel-link-button', !linkPickActive);
 
   if (link) {
@@ -3335,7 +3351,7 @@ function updateJsonPreviewFromData() {
 function updateModelSummary() {
   const select = $('test-model-select');
   const option = select.options[select.selectedIndex];
-  $('model-summary').textContent = option?.dataset?.summary || 'Blank workspace';
+  $('model-summary').textContent = option?.dataset?.summary || option?.textContent || 'Blank workspace';
 }
 
 function scheduleDeferredInterfaceRefresh(options = {}) {
@@ -3392,7 +3408,6 @@ function updateInterface(options = {}) {
     renderPropertyPanel();
   }
   updateModeControls();
-  repairAttributeLabels();
   enhanceIconTitleLabels();
   normalizeClassSurfaceMaterials();
   applySelectionHighlight();
@@ -4335,11 +4350,11 @@ function commandPaletteCommands() {
     { id: 'paste-node', label: 'Paste Nodes', keywords: 'paste duplicate node', enabled: () => canEdit && copiedProductivityNodes.length > 0, run: handlePasteCopiedNodes },
     { id: 'export-subgraph', label: 'Export Selected Subgraph', keywords: 'json selected nodes links', enabled: () => selectedNodesForProductivity().length > 0, run: handleExportSelectedSubgraph },
     { id: 'swap-link', label: 'Swap Link Ends', keywords: 'source target route', enabled: () => canEdit && Boolean(selectedLinkId), run: handleSwapSelectedLinkEndpoints },
-    { id: 'save-model', label: 'Save Model', keywords: 'persist store', run: handleSaveModel },
-    { id: 'delete-model', label: 'Delete Model', keywords: 'remove file model session', enabled: () => Boolean($('test-model-select')?.value), run: handleDeleteCurrentModel },
-    { id: 'rollback-ai', label: 'Rollback AI Apply', keywords: 'ai undo restore', enabled: () => Boolean(aiRollbackSnapshot?.model), run: handleAiRollbackResult },
+    { id: 'save-model', label: 'Save Model', keywords: 'persist store', enabled: () => canEdit, run: handleSaveModel },
+    { id: 'delete-model', label: 'Delete Model', keywords: 'remove file model session', enabled: () => canEdit && Boolean($('test-model-select')?.value), run: handleDeleteCurrentModel },
+    { id: 'rollback-ai', label: 'Rollback AI Apply', keywords: 'ai undo restore', enabled: () => canEdit && Boolean(aiRollbackSnapshot?.model), run: handleAiRollbackResult },
     { id: 'fit-view', label: 'Fit View', keywords: 'zoom canvas camera', run: handleFitModel },
-    { id: 'optimize-layout', label: 'Optimize Layout', keywords: 'arrange auto layout', run: handleOptimizeLayout },
+    { id: 'optimize-layout', label: 'Optimize Layout', keywords: 'arrange auto layout', enabled: () => canEdit, run: handleOptimizeLayout },
     { id: 'toggle-3d', label: 'Toggle 3-D View', keywords: 'view mode perspective', run: () => { const toggle = $('view-toggle'); if (toggle) { toggle.checked = !toggle.checked; handleViewToggle(); } } },
     { id: 'copy-share-link', label: 'Copy Share Link', keywords: 'social url clipboard', run: handleCopyShareLink },
     { id: 'native-share', label: 'Share Model', keywords: 'system share', run: handleNativeShare },
@@ -4348,6 +4363,7 @@ function commandPaletteCommands() {
     { id: 'export-vector-svg', label: 'Export SVG Vector', keywords: 'editable approximate preview', enabled: () => nodes().length > 0, run: handleExportVectorSvg },
     { id: 'export-json', label: 'Export JSON', keywords: 'model data download', run: handleExportJson },
     { id: 'run-scenarios', label: 'Run Scenario Suite', keywords: 'test regression', enabled: () => !HIDE_SCENARIO_SUITE, run: runScenarioSuite },
+    { id: 'run-functors', label: 'Run Functors Suite', keywords: 'test queries', enabled: () => testsWorkspace, run: () => $('run-functor-suite-button')?.click() },
     { id: 'run-label-regression', label: 'Run Label Load Regression', keywords: 'test regression labels immediate load', run: runImmediateLabelLoadRegression },
     { id: 'open-ai-support', label: 'Open AI Support', keywords: 'provider prompt model validation improve', run: () => openControlSection('ai-support') },
     { id: 'open-builder', label: 'Open Model Builder', keywords: 'inspector properties edit', run: () => openControlSection('model-builder') },
@@ -4369,7 +4385,8 @@ function commandEnabled(command) {
 
 function filteredCommandPaletteCommands() {
   const query = $('command-palette-input')?.value?.trim().toLowerCase() || '';
-  return commandPaletteCommands().filter(command => commandMatchesQuery(command, query));
+  const testCommands = ['fit-view','toggle-3d','run-scenarios','run-functors','run-label-regression'];
+  return commandPaletteCommands().filter(command => (!testsWorkspace || testCommands.includes(command.id)) && commandMatchesQuery(command, query));
 }
 
 function renderCommandPalette() {
@@ -4438,6 +4455,7 @@ function executeCommandPaletteCommand(index = commandPaletteActiveIndex) {
 }
 
 function handleCommandPaletteKeydown(event) {
+  if (document.body.classList.contains('hbds-query-diagram')) return;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
     openCommandPalette();
@@ -4480,9 +4498,9 @@ function bindCollaborationControls() {
     selectedRemoteClientId = event.target.value || '';
     updateCollaborationPanel();
   });
-  $('collaboration-apply-left-button')?.addEventListener('click', () => runAction(() => handleSaveModel({ forceCollaborationSave: true }), 'collaboration.keepMine'));
-  $('collaboration-apply-right-button')?.addEventListener('click', () => runAction(applySelectedRemoteDraft, 'collaboration.useTheirs'));
-  $('collaboration-merge-button')?.addEventListener('click', () => runAction(mergeSelectedRemoteDraft, 'collaboration.mergeBoth'));
+  $('collaboration-apply-left-button')?.addEventListener('click', () => runEditAction(() => handleSaveModel({ forceCollaborationSave: true }), 'collaboration.keepMine'));
+  $('collaboration-apply-right-button')?.addEventListener('click', () => runEditAction(applySelectedRemoteDraft, 'collaboration.useTheirs'));
+  $('collaboration-merge-button')?.addEventListener('click', () => runEditAction(mergeSelectedRemoteDraft, 'collaboration.mergeBoth'));
   $('collaboration-preview')?.addEventListener('click', event => {
     const liveButton = event.target.closest?.('[data-collaboration-live-preview-action]');
     if (liveButton) {
@@ -4524,7 +4542,7 @@ function storeRemoteDraft(draft) {
 function removeMissingRemoteDrafts(modelName, seenClientIds) {
   if (!modelName) return;
   for (const [clientId, draft] of remoteDrafts.entries()) {
-    if (draft?.modelName !== modelName || seenClientIds.has(clientId)) continue;
+    if (draft?.modelName !== modelName || seenClientIds.has(clientId) || draft.remoteSaved === true) continue;
     clearCollaborationChangeHistory(clientId, modelName);
     clearCollaborationLivePreviewZoomForClient(clientId);
     remoteDrafts.delete(clientId);
@@ -5613,6 +5631,7 @@ function describeDraftSelection(draft) {
 }
 
 function scheduleLocalDraftPublish(reason = 'Updated draft', options = {}) {
+  if (editMode === 'readonly') return;
   localDraftDirty = Boolean(savedSnapshotKey);
   updateSaveStatus({ dirty: localDraftDirty });
   if (options.operationsTracked !== true) {
@@ -5643,7 +5662,10 @@ async function publishLocalDraft(reason = 'Updated draft', options = {}) {
   const startedAt = collaborationPerfNow();
   let draftMode = 'unknown';
   try {
-    const isDirty = options.dirty !== false;
+    // A load/reconnect presence request can finish or leave the publish queue
+    // after the user has edited. Current local state must win over its earlier
+    // clean intent, otherwise that late POST erases the server's dirty draft.
+    const isDirty = localDraftDirty || options.dirty !== false;
     draftMode = isDirty ? 'editing' : 'presence';
     const draftBuild = isDirty || options.forceSnapshot === true || options.forcePreview === true
       ? await buildDirtyDraftPayload(modelName, reason, options)
@@ -5926,6 +5948,7 @@ function handleServerDraftUpdated(event) {
 
 function handleServerDraftCleared(event) {
   if (!event?.clientId || event.clientId === serverEvents?.clientId) return;
+  if (event.modelName !== getSelectedCollaborationModelName()) return;
   clearCollaborationChangeHistory(event.clientId, event.modelName);
   clearCollaborationLivePreviewZoomForClient(event.clientId);
   remoteDrafts.delete(event.clientId);
@@ -5940,14 +5963,21 @@ function handleServerClientLeft(event) {
   scheduleCollaborationPanelUpdate();
 }
 
-async function captureRemoteSavedModel(event) {
-  const currentName = getSelectedServerModelName();
+async function captureRemoteSavedModel(event, loadedResult = null) {
+  const currentName = getSelectedCollaborationModelName();
   if (!currentName || event.modelName !== currentName) return;
-  const result = await withCollaborationWorkStatus('sync', () => loadServerModel(currentName, { timeoutMs: 6000 }));
-  if (!result.ok) return;
-  const clientId = event.clientId || `server-${event.sequence || Date.now()}`;
+  const result = loadedResult || await withCollaborationWorkStatus('sync', () => loadCollaborationModel(currentName, { timeoutMs: 6000 }));
+  if (!result.ok || getSelectedCollaborationModelName() !== currentName) return;
+  const revision = result.data?.metadata?.revision || result.data?.model?.metadata?.revision || '';
+  const clientId = `saved-${revision}`;
+  // A committed version is not transient presence. Retain it until resolved,
+  // even when its author disconnects or republishes a viewing-only draft.
+  for (const [id, draft] of remoteDrafts) {
+    if (draft.remoteSaved && draft.modelName === currentName && id !== clientId) remoteDrafts.delete(id);
+  }
   storeRemoteDraft({
     clientId,
+    remoteSaved: true,
     clientName: event.clientId ? `Saved by ${event.clientId}` : 'Server update',
     modelName: currentName,
     model: result.data.model,
@@ -5966,12 +5996,14 @@ async function captureRemoteSavedModel(event) {
 
 async function applySelectedRemoteDraft() {
   const draft = selectedRemoteDraft();
+  const collaborationModelName = getSelectedCollaborationModelName();
   if (!hasCurrentDraftModelSnapshot(draft)) {
     showToast('Selected user has no current draft snapshot');
     return;
   }
   await withCollaborationWorkStatus('apply', async () => {
     await yieldToBrowser();
+    if (getSelectedCollaborationModelName() !== collaborationModelName) return;
     await setData(draft.model, { context: ctx(), refresh: true });
     selectedElementId = draft.selection?.selectedElementId || null;
     selectedAttributeOwnerId = draft.selection?.selectedAttributeOwnerId || selectedElementId;
@@ -5996,11 +6028,14 @@ async function applySelectedRemoteDraft() {
 async function mergeSelectedRemoteDraft() {
   const draft = selectedRemoteDraft();
   const currentName = getSelectedServerModelName();
+  const collaborationModelName = getSelectedCollaborationModelName();
   if (!draft) return;
 
   const allOperations = Array.isArray(draft.operations) ? draft.operations : [];
   const operations = mergeableDraftOperations(allOperations);
-  if (operations.length > 0 && operations.length === allOperations.length && draft.baseModelRevision) {
+  // The operation shortcut reloads the committed server model. It is safe only
+  // for a clean canvas; a dirty canvas must participate in the three-way merge.
+  if (!localDraftDirty && operations.length > 0 && operations.length === allOperations.length && draft.baseModelRevision) {
     if (!currentName) {
       showToast('Operation merge is available only for server models');
       return;
@@ -6012,7 +6047,14 @@ async function mergeSelectedRemoteDraft() {
     if (result.ok) {
       await withCollaborationWorkStatus('apply', async () => {
         const loaded = await loadServerModel(currentName, { timeoutMs: 6000 });
-        if (loaded.ok) await setData(loaded.data.model, { context: ctx(), refresh: true });
+        if (!loaded.ok) throw new Error(loaded.error?.message || 'Unable to load merged model');
+        if (getSelectedCollaborationModelName() !== collaborationModelName) return;
+        if (localDraftDirty) {
+          await captureRemoteSavedModel({ modelName: currentName, operations }, loaded);
+          return;
+        }
+        await setData(loaded.data.model, { context: ctx(), refresh: true });
+        collaborationBaseModel = cloneValue(getData());
         localDraftDirty = false;
         clearCollaborationChangeHistory(draft);
         remoteDrafts.delete(draft.clientId);
@@ -6023,32 +6065,38 @@ async function mergeSelectedRemoteDraft() {
           fit: false,
           publishDraft: false
         });
+        if (!localDraftDirty) markSavedState();
       });
       return;
     }
     addLog(`Operation merge failed: ${result.error?.message || 'request failed'}`);
   }
 
+  if (getSelectedCollaborationModelName() !== collaborationModelName) return;
   if (!hasCurrentDraftModelSnapshot(draft)) {
     showToast('Selected user has no current mergeable draft');
     return;
   }
   let baseModel = collaborationBaseModel ? cloneValue(collaborationBaseModel) : cloneValue(getData());
-  if (currentName) {
+  if (currentName && !localDraftDirty) {
     const baseResult = await withCollaborationWorkStatus('sync', () => loadServerModel(currentName, { timeoutMs: 6000 }));
+    if (getSelectedCollaborationModelName() !== collaborationModelName) return;
     if (!baseResult.ok) throw new Error(baseResult.error?.message || 'Unable to load merge base');
     baseModel = baseResult.data.model;
   }
   const merge = await withCollaborationWorkStatus('merge', async () => {
     await yieldToBrowser();
+    if (getSelectedCollaborationModelName() !== collaborationModelName) return null;
     return mergeModelSnapshots(baseModel, cloneValue(getData()), draft.model);
   });
+  if (!merge || getSelectedCollaborationModelName() !== collaborationModelName) return;
   if (merge.conflicts.length) {
     setCollaborationWarning(true, `Merge needs manual resolution: ${merge.conflicts.slice(0, 2).join('; ')}`);
     showToast('Merge conflict');
     return;
   }
   await withCollaborationWorkStatus('apply', async () => {
+    if (getSelectedCollaborationModelName() !== collaborationModelName) return;
     await setData(merge.model, { context: ctx(), refresh: true });
     setCollaborationWarning(false);
     clearCollaborationChangeHistory(draft);
@@ -7754,6 +7802,7 @@ async function redoPropertyEdit() {
 }
 
 async function handlePropertyPanelAction(event) {
+  if (editMode === 'readonly') return;
   const action = event.target.closest?.('[data-inspector-action]')?.dataset?.inspectorAction;
   if (action === 'undo') {
     await undoPropertyEdit();
@@ -7904,20 +7953,6 @@ async function updateSelectedProperty(path, value, options = {}) {
   }
 
   await refreshWorkspace(null, { refresh: true, fit: false, operationTracked: operationsTracked });
-}
-
-function attributeDisplayName(attribute, index) {
-  if (typeof attribute === 'string') return attribute;
-  if (typeof attribute === 'number' || typeof attribute === 'boolean') return String(attribute);
-  if (!attribute || typeof attribute !== 'object') return `attribute${index + 1}`;
-  return String(attribute.name ?? attribute.label ?? attribute.title ?? attribute.id ?? `attribute${index + 1}`);
-}
-
-function repairAttributeLabels() {
-  const names = nodes().flatMap(node => (node.attributes || []).map(attributeDisplayName));
-  document.querySelectorAll('.attribute-label').forEach((label, index) => {
-    if (names[index]) label.textContent = names[index];
-  });
 }
 
 function getNodeSurfaceColor(node) {
@@ -8693,6 +8728,7 @@ function collectLinkHubMetrics() {
       arrowDirection,
       arrowLengthPixels,
       labelGapPixels,
+      labelDeferred: label?.element.classList.contains('hbds-detail-hidden') === true,
       routePoints,
       worldRoutePoints: getLineWorldPoints(object.getObjectByName('link-route')).map(p => ({x:p.x,y:p.y,z:p.z})),
       labelBounds: rect ? {left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom} : null,
@@ -8764,6 +8800,7 @@ function summarizeLabelMetrics(metrics, predicate) {
   const placed = visible.filter(labelMetricIsPlaced);
   return {
     count: matching.length,
+    expectedVisible: matching.filter(m => !m.classes.includes('hbds-detail-hidden')).length,
     visible: visible.length,
     placed: placed.length,
     sample: visible[0]?.text || matching.find(metric => metric.text)?.text || ''
@@ -8782,11 +8819,11 @@ function validateImmediateLoadLabels(stats = getCurrentStats(), metrics = collec
   const summary = immediateLoadLabelSummary(metrics);
   const errors = [];
   if (stats.hyperclasses > 0 && summary.hyperclass.visible <= 0) errors.push('hyperclass names are not visible immediately after load');
-  if (stats.classes > 0 && summary.class.visible <= 0) errors.push('class names are not visible immediately after load');
-  if (stats.attributes > 0 && summary.attribute.visible <= 0) errors.push('attribute names are not visible immediately after load');
+  if (summary.class.expectedVisible > 0 && summary.class.visible <= 0) errors.push('class names are not visible immediately after load');
+  if (summary.attribute.expectedVisible > 0 && summary.attribute.visible <= 0) errors.push('attribute names are not visible immediately after load');
   if (stats.hyperclasses > 0 && summary.hyperclass.placed <= 0) errors.push('hyperclass names are not positioned immediately after load');
-  if (stats.classes > 0 && summary.class.placed <= 0) errors.push('class names are not positioned immediately after load');
-  if (stats.attributes > 0 && summary.attribute.placed <= 0) errors.push('attribute names are not positioned immediately after load');
+  if (summary.class.expectedVisible > 0 && summary.class.placed <= 0) errors.push('class names are not positioned immediately after load');
+  if (summary.attribute.expectedVisible > 0 && summary.attribute.placed <= 0) errors.push('attribute names are not positioned immediately after load');
   if (stats.hyperclasses > 0 && summary.hyperclass.count < stats.hyperclasses) {
     errors.push(`expected ${stats.hyperclasses} hyperclass labels, found ${summary.hyperclass.count}`);
   }
@@ -8838,7 +8875,7 @@ function collectViewportLayoutMetrics() {
   const viewport = renderer.domElement.getBoundingClientRect();
   diagramGroup.updateWorldMatrix(true, true);
   diagramGroup.traverse(object => {
-    if (!object.userData?.isClassLike || !object.visible) return;
+    if (!object.userData?.isClassLike || !object.visible || !object.layers.test(camera.layers)) return;
     object.geometry?.computeBoundingBox?.();
     const box = object.geometry?.boundingBox;
     if (!box) return;
@@ -8878,7 +8915,9 @@ function collectViewportLayoutMetrics() {
   const labels=collectLabelMetrics().filter(label=>label.visible);
   diagramGroup.traverseVisible(object=>{
     if (!object.userData?.isHBDSLink) return;
-    const points=getLineWorldPoints(object.getObjectByName('link-route')).map(point=>{
+    const route=object.getObjectByName('link-route');
+    if (!route?.visible || !route.layers.test(camera.layers)) return;
+    const points=getLineWorldPoints(route).map(point=>{
       point.project(camera);
       return {x:viewport.left+(point.x+1)*viewport.width/2,y:viewport.top+(1-point.y)*viewport.height/2};
     });
@@ -9119,6 +9158,10 @@ async function runAction(action, label = '') {
       updateInterface({ json: false });
     }
   });
+}
+
+function runEditAction(action, label) {
+  if (editMode !== 'readonly') return runAction(action, label);
 }
 
 function selectElement(id, options = {}) {
@@ -9652,7 +9695,16 @@ async function handleSaveModel(options = {}) {
   }
   if (SERVER_MODELS_ENABLED && serverConnected) {
     const snapshot = prepareSceneSnapshot(ctx());
-    const result = await saveServerModel(fileName, snapshot, { timeoutMs: 8000 });
+    let revision;
+    if (options.forceCollaborationSave) {
+      const latest = await loadServerModel(fileName, { timeoutMs: 6000 });
+      if (!latest.ok) throw new Error(latest.error?.message || 'Unable to check current revision');
+      if (($('test-model-select')?.value || '') !== selectedValue) return;
+      revision = latest.data?.metadata?.revision;
+    }
+    // Keep Mine is an explicit choice to replace the version just read, not
+    // an unconditional write: any intervening save still produces a conflict.
+    const result = await saveServerModel(fileName, snapshot, { timeoutMs: 8000, revision });
     if (!result.ok) {
       const message = result.error?.message || 'Server save failed';
       if (result.status !== 409) serverConnected = false;
@@ -9669,6 +9721,11 @@ async function handleSaveModel(options = {}) {
     updateCanvasTitle();
     updateJsonPreviewFromData();
     localDraftDirty = false;
+    for (const [id, draft] of remoteDrafts) {
+      if (draft.remoteSaved && draft.modelName === fileName) remoteDrafts.delete(id);
+    }
+    setCollaborationWarning(false);
+    updateCollaborationPanel();
     collaborationBaseModel = cloneValue(getData());
     markSavedState();
     await clearLocalServerDraft(result.data.saved);
@@ -9680,9 +9737,17 @@ async function handleSaveModel(options = {}) {
 
   if (COLLABORATION_DRAFT_SCOPE && serverConnected) {
     const snapshot = prepareSceneSnapshot(ctx());
+    let revision;
+    if (options.forceCollaborationSave) {
+      const latest = await loadScopedModel(fileName, { modelScope: COLLABORATION_DRAFT_SCOPE, timeoutMs: 6000 });
+      if (!latest.ok) throw new Error(latest.error?.message || 'Unable to check current revision');
+      if (($('test-model-select')?.value || '') !== selectedValue) return;
+      revision = latest.data?.metadata?.revision;
+    }
     const result = await saveScopedModel(fileName, snapshot, {
       modelScope: COLLABORATION_DRAFT_SCOPE,
-      timeoutMs: 8000
+      timeoutMs: 8000,
+      revision
     });
     if (!result.ok) {
       const message = result.error?.message || 'Server save failed';
@@ -9701,6 +9766,11 @@ async function handleSaveModel(options = {}) {
     localDraftDirty = false;
     collaborationBaseModel = cloneValue(getData());
     markSavedState();
+    for (const [id, draft] of remoteDrafts) {
+      if (draft.remoteSaved && draft.modelName === `${COLLABORATION_DRAFT_SCOPE}/${savedName}`) remoteDrafts.delete(id);
+    }
+    setCollaborationWarning(false);
+    updateCollaborationPanel();
     await clearLocalServerDraft(result.data.modelName || savedValue);
     await publishLocalPresenceDraft('Viewing saved test model');
     addLog(`Saved ${savedName} to ${TEST_MODEL_ROOT}`);
@@ -9892,12 +9962,18 @@ async function populateModelSelect() {
   });
   select.innerHTML = '';
 
-  const blank = document.createElement('option');
-  blank.value = '';
-  blank.textContent = 'Blank workspace';
-  blank.dataset.summary = 'Blank workspace';
-  select.appendChild(blank);
-
+  if (testsWorkspace) {
+    const library = serverConnected ? await listServerModels({timeoutMs:2500}) : null;
+    if (!library?.ok || library.models.some(item => item.name === modelNameFromValue(mailReferencePath))) {
+      const reference = new Option(mailTitle, mailReferencePath);
+      reference.dataset.summary = 'Reference model for the functor suite.';
+      select.add(reference);
+    }
+  } else {
+    const blank = new Option('Blank workspace', '');
+    blank.dataset.summary = 'Blank workspace';
+    select.add(blank);
+  }
   availableModels.forEach(item => {
     const option = document.createElement('option');
     option.value = item.value;
@@ -9907,7 +9983,7 @@ async function populateModelSelect() {
     select.appendChild(option);
   });
 
-  selectPreferredModelDefault(select, selectedValue, availableModels);
+  selectPreferredModelDefault(select, selectedValue || (testsWorkspace ? mailReferencePath : ''), availableModels);
   updateModelSummary();
 }
 
@@ -9924,11 +10000,16 @@ async function refreshServerConnection() {
 
 function startServerEventSubscription() {
   if (!COLLABORATION_ENABLED || serverEvents) return;
+  let opened = false;
   serverEvents = subscribeServerEvents({
     'model.updated': handleServerModelUpdated,
     'draft.updated': handleServerDraftUpdated,
     'draft.cleared': handleServerDraftCleared,
     'client.left': handleServerClientLeft,
+    onOpen: () => {
+      if (opened) runBackgroundTask('Collaboration reconnect', resynchronizeCollaborationAfterReconnect);
+      opened = true;
+    },
     onError: () => {
       // Browser EventSource reconnects automatically; keep the visible status focused on user actions.
     }
@@ -9937,16 +10018,47 @@ function startServerEventSubscription() {
   });
 }
 
+async function resynchronizeCollaborationAfterReconnect() {
+  serverConnected = true;
+  const modelName = getSelectedCollaborationModelName();
+  if (!modelName) return;
+  await refreshRemoteDraftsForCurrentModel({ immediate: true, modelName });
+  if (getSelectedCollaborationModelName() !== modelName) return;
+  if (modelName) {
+    const latest = await loadCollaborationModel(modelName, { timeoutMs: 6000 });
+    if (!latest.ok || getSelectedCollaborationModelName() !== modelName) return;
+    const latestRevision = latest.data?.metadata?.revision || latest.data?.model?.metadata?.revision;
+    if (latestRevision !== getData()?.metadata?.revision) {
+      const event = { modelName, modelRevision: latestRevision };
+      if (localDraftDirty) await captureRemoteSavedModel(event, latest);
+      else await refreshCurrentServerModelFromEvent(event);
+    }
+  }
+  if (getSelectedCollaborationModelName() !== modelName) return;
+  // Disconnection removes in-memory presence/drafts on the server. Republish
+  // the current local work without replacing the local canvas.
+  await publishLocalDraft('Reconnected', { dirty: localDraftDirty, forcePublish: true, forceSnapshot: localDraftDirty });
+  scheduleRemoteDraftRefreshLoop();
+}
+
 function getSelectedServerModelName() {
   const value = $('test-model-select')?.value || '';
   return isServerModelValue(value) ? modelFileNameFromValue(value) : null;
 }
 
 function getSelectedCollaborationModelName() {
+  if (testsWorkspace) return null;
   const value = $('test-model-select')?.value || '';
   if (isServerModelValue(value)) return modelFileNameFromValue(value);
   if (!COLLABORATION_DRAFT_SCOPE || !value) return null;
   return `${COLLABORATION_DRAFT_SCOPE}/${modelFileNameFromValue(value)}`;
+}
+
+function loadCollaborationModel(modelName, options = {}) {
+  const scopedPrefix = 'test_models/';
+  return modelName.startsWith(scopedPrefix)
+    ? loadScopedModel(modelName.slice(scopedPrefix.length), { ...options, modelScope: 'test_models' })
+    : loadServerModel(modelName, options);
 }
 
 function beginModelLoadRequest() {
@@ -9982,7 +10094,7 @@ function runBackgroundTask(label, task) {
 
 function handleServerModelUpdated(event) {
   if (event.clientId && event.clientId === serverEvents?.clientId) return;
-  const currentName = getSelectedServerModelName();
+  const currentName = getSelectedCollaborationModelName();
   if (!currentName || event.modelName !== currentName) return;
   if (localDraftDirty) {
     void captureRemoteSavedModel(event);
@@ -9998,16 +10110,22 @@ async function refreshCurrentServerModelFromEvent(event) {
     handleServerModelUpdated(event);
     return;
   }
-  const currentName = getSelectedServerModelName();
+  const currentName = getSelectedCollaborationModelName();
   if (!currentName || event.modelName !== currentName) return;
   remoteRefreshInFlight = true;
   const finishStatus = startCollaborationWorkStatus('sync');
   try {
     const viewState = captureViewState();
-    const result = await loadServerModel(currentName, { timeoutMs: 6000 });
+    const result = await loadCollaborationModel(currentName, { timeoutMs: 6000 });
     if (!result.ok) throw new Error(result.error?.message || 'Server refresh failed');
     await yieldToBrowser();
+    if (getSelectedCollaborationModelName() !== currentName) return;
+    if (localDraftDirty) {
+      await captureRemoteSavedModel(event, result);
+      return;
+    }
     setData(result.data.model, { context: ctx(), refresh: true });
+    collaborationBaseModel = cloneValue(getData());
     restoreViewState(viewState);
     syncCountersFromData();
     await refreshWorkspace(`Refreshed ${currentName} from server`, {
@@ -10016,7 +10134,7 @@ async function refreshCurrentServerModelFromEvent(event) {
       fit: false,
       publishDraft: false
     });
-    localDraftDirty = false;
+    if (localDraftDirty || getSelectedCollaborationModelName() !== currentName) return;
     markSavedState();
     await publishLocalPresenceDraft('Viewing updated model');
   } finally {
@@ -10083,9 +10201,10 @@ async function handleLoadModel(options = {}) {
   const loadedModel = await withCanvasLoadProgress(`Loading ${selectedLabel}`, async progress => {
     let model;
     progress.update(18, `Fetching ${selectedLabel}`);
+    const reference = testsWorkspace && value === mailReferencePath;
     if (isServerModelValue(value) || (COLLABORATION_DRAFT_SCOPE && serverConnected)) {
       const result = await loadScopedModel(modelNameFromValue(value), {
-        modelScope: COLLABORATION_DRAFT_SCOPE,
+        modelScope: reference ? 'models' : COLLABORATION_DRAFT_SCOPE,
         timeoutMs: 6000
       });
       if (!isCurrentModelLoad(requestId, value)) return null;
@@ -10095,8 +10214,8 @@ async function handleLoadModel(options = {}) {
       model = setData(result.data.model, { context: ctx(), refresh: true, optimizeLayout: $('auto-optimize-toggle').checked });
     } else {
       model = await loadAndRenderScene(value, ctx(), {
-        allowedBasePath: TEST_MODEL_ROOT,
-        defaultBasePath: TEST_MODEL_ROOT,
+        allowedBasePath: reference ? PRODUCTION_ROOT : TEST_MODEL_ROOT,
+        defaultBasePath: reference ? PRODUCTION_ROOT : TEST_MODEL_ROOT,
         optimizeLayout: $('auto-optimize-toggle').checked,
         isCurrent: () => isCurrentModelLoad(requestId, value)
       });
@@ -10338,9 +10457,9 @@ async function runImmediateLabelLoadRegression() {
 
 async function runSatelliteFontZoomRegression() {
   const errors = [];
-  const loadedModel = await loadAndRenderScene('models/satellite_world_simple_structure.json', ctx(), {
-    allowedBasePath: 'models/',
-    defaultBasePath: 'models/'
+  const loadedModel = await loadAndRenderScene('HBDS/satellite_world_simple_structure/satellite_world_simple_structure.json', ctx(), {
+    allowedBasePath: 'HBDS/',
+    defaultBasePath: 'HBDS/'
   });
   fitModelToCanvas(ctx(), { padding: 1.08, updateOverview: true });
   const target = orbitControls?.target?.clone?.() || new THREE.Vector3();
@@ -10396,6 +10515,7 @@ function clearLinkBuilder() {
 }
 
 function startLinkCreation() {
+  if (editMode !== 'full') return;
   selectedLinkSourceId = null;
   selectedLinkTargetId = null;
   selectedLinkId = null;
@@ -10441,6 +10561,7 @@ async function handleSelectChange(id, value) {
     }
   }
   if (id === 'parent-hyperclass-select') {
+    if (editMode === 'readonly') return;
     const selected = nodeById(selectedElementId);
     if (selected) {
       const previousParentId = selected.parentClassId ?? null;
@@ -10707,25 +10828,25 @@ function bindUi() {
   });
   $('model-tree-search-input')?.addEventListener('input', renderModelTree);
   $('model-tree-list')?.addEventListener('click', handleModelTreeClick);
-  $('add-class-button').addEventListener('click', () => runAction(handleAddClass, 'class.add'));
-  $('add-hyperclass-button').addEventListener('click', () => runAction(handleAddHyperclass, 'hyperclass.add'));
-  $('add-attribute-button').addEventListener('click', () => runAction(handleAddAttribute, 'attribute.add'));
+  $('add-class-button').addEventListener('click', () => runEditAction(handleAddClass, 'class.add'));
+  $('add-hyperclass-button').addEventListener('click', () => runEditAction(handleAddHyperclass, 'hyperclass.add'));
+  $('add-attribute-button').addEventListener('click', () => runEditAction(handleAddAttribute, 'attribute.add'));
   $('add-link-button').addEventListener('click', startLinkCreation);
-  $('delete-selected-button').addEventListener('click', () => runAction(handleDeleteSelected, 'selection.delete'));
-  $('delete-attribute-button')?.addEventListener('click', () => runAction(handleDeleteAttribute, 'attribute.delete'));
-  $('duplicate-node-button')?.addEventListener('click', () => runAction(handleDuplicateSelectedNodes, 'selection.duplicate'));
+  $('delete-selected-button').addEventListener('click', () => runEditAction(handleDeleteSelected, 'selection.delete'));
+  $('delete-attribute-button')?.addEventListener('click', () => runEditAction(handleDeleteAttribute, 'attribute.delete'));
+  $('duplicate-node-button')?.addEventListener('click', () => runEditAction(handleDuplicateSelectedNodes, 'selection.duplicate'));
   $('copy-node-button')?.addEventListener('click', handleCopySelectedNodes);
-  $('paste-node-button')?.addEventListener('click', () => runAction(handlePasteCopiedNodes, 'selection.paste'));
+  $('paste-node-button')?.addEventListener('click', () => runEditAction(handlePasteCopiedNodes, 'selection.paste'));
   $('export-subgraph-button')?.addEventListener('click', handleExportSelectedSubgraph);
-  $('bulk-add-attributes-button')?.addEventListener('click', () => runAction(handleBulkAddAttributes, 'attributes.bulkAdd'));
-  $('attribute-move-up-button')?.addEventListener('click', () => runAction(() => handleMoveSelectedAttribute(-1), 'attribute.moveUp'));
-  $('attribute-move-down-button')?.addEventListener('click', () => runAction(() => handleMoveSelectedAttribute(1), 'attribute.moveDown'));
-  $('swap-link-endpoints-button')?.addEventListener('click', () => runAction(handleSwapSelectedLinkEndpoints, 'link.swapEndpoints'));
-  $('link-route-preset-select')?.addEventListener('change', () => runAction(handleLinkRoutePresetChange, 'link.routePreset'));
-  $('optimize-layout-button').addEventListener('click', () => runAction(handleOptimizeLayout, 'layout.optimize'));
+  $('bulk-add-attributes-button')?.addEventListener('click', () => runEditAction(handleBulkAddAttributes, 'attributes.bulkAdd'));
+  $('attribute-move-up-button')?.addEventListener('click', () => runEditAction(() => handleMoveSelectedAttribute(-1), 'attribute.moveUp'));
+  $('attribute-move-down-button')?.addEventListener('click', () => runEditAction(() => handleMoveSelectedAttribute(1), 'attribute.moveDown'));
+  $('swap-link-endpoints-button')?.addEventListener('click', () => runEditAction(handleSwapSelectedLinkEndpoints, 'link.swapEndpoints'));
+  $('link-route-preset-select')?.addEventListener('change', () => runEditAction(handleLinkRoutePresetChange, 'link.routePreset'));
+  $('optimize-layout-button').addEventListener('click', () => runEditAction(handleOptimizeLayout, 'layout.optimize'));
   $('fit-model-button').addEventListener('click', handleFitModel);
-  $('save-model-button').addEventListener('click', () => runAction(handleSaveModel, 'model.save'));
-  $('delete-model-button')?.addEventListener('click', () => runAction(handleDeleteCurrentModel, 'model.delete'));
+  $('save-model-button').addEventListener('click', () => runEditAction(handleSaveModel, 'model.save'));
+  $('delete-model-button')?.addEventListener('click', () => runEditAction(handleDeleteCurrentModel, 'model.delete'));
   $('export-json-button').addEventListener('click', handleExportJson);
   $('export-png-button')?.addEventListener('click', () => runAction(handleExportPng, 'export.png'));
   $('export-svg-button')?.addEventListener('click', () => runAction(handleExportSvg, 'export.svg'));
@@ -10736,8 +10857,8 @@ function bindUi() {
   $('share-linkedin-button')?.addEventListener('click', () => openExternalShare('linkedin'));
   $('share-facebook-button')?.addEventListener('click', () => openExternalShare('facebook'));
   $('share-x-button')?.addEventListener('click', () => openExternalShare('x'));
-  $('apply-json-button').addEventListener('click', () => runAction(handleApplyJson, 'json.apply'));
-  $('reset-model-button').addEventListener('click', () => runAction(handleResetModel, 'model.reset'));
+  $('apply-json-button').addEventListener('click', () => runEditAction(handleApplyJson, 'json.apply'));
+  $('reset-model-button').addEventListener('click', () => runEditAction(handleResetModel, 'model.reset'));
   $('run-scenario-suite-button')?.addEventListener('click', () => runAction(runScenarioSuite, 'scenarioSuite.run'));
   $('run-semantic-query-button')?.addEventListener('click', () => runAction(runSemanticQuery, 'semantic.query'));
   $('ai-provider-select')?.addEventListener('change', () => runAction(handleAiProviderChange, 'ai.providerChange'));
@@ -10767,13 +10888,13 @@ function bindUi() {
   });
   $('ai-cancel-request-button')?.addEventListener('click', handleAiCancelRequest);
   $('ai-discard-result-button')?.addEventListener('click', handleAiDiscardResult);
-  $('ai-apply-result-button')?.addEventListener('click', () => runAction(handleAiApplyResult, 'ai.applyResult'));
-  $('ai-rollback-result-button')?.addEventListener('click', () => runAction(() => runAiMutation(handleAiRollbackResult), 'ai.rollbackResult'));
+  $('ai-apply-result-button')?.addEventListener('click', () => runEditAction(handleAiApplyResult, 'ai.applyResult'));
+  $('ai-rollback-result-button')?.addEventListener('click', () => runEditAction(() => runAiMutation(handleAiRollbackResult), 'ai.rollbackResult'));
   $('ai-diff-close-button')?.addEventListener('click', closeAiDiffModal);
   $('ai-diff-cancel-button')?.addEventListener('click', closeAiDiffModal);
-  $('ai-diff-preview-button')?.addEventListener('click', () => runAction(() => runAiMutation(previewAiResultOnCanvas), 'ai.previewResult'));
-  $('ai-diff-apply-save-button')?.addEventListener('click', () => runAction(() => runAiMutation(() => applyAiResultFromDiff(aiDiffSaveMode)), 'ai.applySave'));
-  $('ai-diff-apply-new-button')?.addEventListener('click', () => runAction(() => runAiMutation(() => applyAiResultFromDiff('new')), 'ai.applySaveNew'));
+  $('ai-diff-preview-button')?.addEventListener('click', () => runEditAction(() => runAiMutation(previewAiResultOnCanvas), 'ai.previewResult'));
+  $('ai-diff-apply-save-button')?.addEventListener('click', () => runEditAction(() => runAiMutation(() => applyAiResultFromDiff(aiDiffSaveMode)), 'ai.applySave'));
+  $('ai-diff-apply-new-button')?.addEventListener('click', () => runEditAction(() => runAiMutation(() => applyAiResultFromDiff('new')), 'ai.applySaveNew'));
   $('ai-diff-modal')?.addEventListener('pointerdown', event => {
     if (event.target === $('ai-diff-modal')) closeAiDiffModal();
   });
@@ -10792,18 +10913,18 @@ function bindUi() {
   });
   document.addEventListener('keydown', handleCommandPaletteKeydown);
   ['selected-color-input', 'selected-border-color-input', 'selected-opacity-input', 'selected-corner-radius-input', 'selected-text-color-input']
-    .forEach(id => $(id)?.addEventListener('input', () => runAction(handleSelectedRenderingChange, 'selection.renderingChange')));
-  $('selected-name-input')?.addEventListener('change', () => runAction(handleSelectedNameChange, 'selection.nameChange'));
+    .forEach(id => $(id)?.addEventListener('input', () => runEditAction(handleSelectedRenderingChange, 'selection.renderingChange')));
+  $('selected-name-input')?.addEventListener('change', () => runEditAction(handleSelectedNameChange, 'selection.nameChange'));
   $('selected-name-input')?.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
       event.preventDefault();
       event.target.blur();
     }
   });
-  $('selected-attribute-name-input')?.addEventListener('change', () => runAction(handleSelectedAttributeRename, 'attribute.rename'));
-  $('selected-link-name-input')?.addEventListener('change', () => runAction(handleSelectedLinkUpdate, 'link.nameUpdate'));
-  $('selected-link-color-input')?.addEventListener('input', () => runAction(handleSelectedLinkUpdate, 'link.colorUpdate'));
-  $('selected-link-width-input')?.addEventListener('input', () => runAction(handleSelectedLinkUpdate, 'link.widthUpdate'));
+  $('selected-attribute-name-input')?.addEventListener('change', () => runEditAction(handleSelectedAttributeRename, 'attribute.rename'));
+  $('selected-link-name-input')?.addEventListener('change', () => runEditAction(handleSelectedLinkUpdate, 'link.nameUpdate'));
+  $('selected-link-color-input')?.addEventListener('input', () => runEditAction(handleSelectedLinkUpdate, 'link.colorUpdate'));
+  $('selected-link-width-input')?.addEventListener('input', () => runEditAction(handleSelectedLinkUpdate, 'link.widthUpdate'));
   $('property-panel')?.addEventListener('pointerdown', event => {
     const input = event.target.closest?.('[data-property-path]');
     if (input) beginLivePropertyEdit(input);
@@ -10813,19 +10934,19 @@ function bindUi() {
     if (input) beginLivePropertyEdit(input);
   });
   $('property-panel')?.addEventListener('click', event => {
-    runAction(() => handlePropertyPanelAction(event), 'propertyPanel.action');
+    runEditAction(() => handlePropertyPanelAction(event), 'propertyPanel.action');
   });
   $('property-panel')?.addEventListener('input', event => {
-    if (event.target?.dataset?.live === 'true') runAction(() => handlePropertyPanelChange(event, { history: false }), 'propertyPanel.liveInput');
+    if (event.target?.dataset?.live === 'true') runEditAction(() => handlePropertyPanelChange(event, { history: false }), 'propertyPanel.liveInput');
   });
   $('property-panel')?.addEventListener('change', event => {
     if (event.target?.dataset?.live === 'true') {
-      runAction(async () => {
+      runEditAction(async () => {
         await handlePropertyPanelChange(event, { history: false });
         commitLivePropertyEdit();
       }, 'propertyPanel.liveCommit');
     } else {
-      runAction(() => handlePropertyPanelChange(event), 'propertyPanel.change');
+      runEditAction(() => handlePropertyPanelChange(event), 'propertyPanel.change');
     }
   });
   $('property-panel')?.addEventListener('keydown', event => {
@@ -10861,6 +10982,7 @@ function bindUi() {
   $('layout-algorithm-select')?.addEventListener('change', () => runAction(handleLayoutSettingChange, 'layout.change'));
   $('separate-links-toggle')?.addEventListener('change', () => runAction(handleSeparateLinksChange, 'layout.separateLinks'));
   $('preserve-layout-toggle')?.addEventListener('change', event => {
+    if (editMode === 'readonly') return;
     const model = getData();
     model.metadata = { ...model.metadata, preserveLayout: event.target.checked };
     if (model.hypergraph?.metadata) delete model.hypergraph.metadata.preserveLayout;
@@ -10934,6 +11056,15 @@ async function init() {
   syncFontSettingsControls();
   removeEditOnlySections();
   compactControlSections();
+  if (testsWorkspace) {
+    const panel=$('dynamic-test-panel');
+    panel.setAttribute('aria-label','Test controls');
+    panel.querySelector('[data-section="model"] .details-body').append($('fit-model-button'));
+    for (const section of panel.querySelectorAll('[data-section]')) {
+      if (!['model','scenario-suite','semantic-layer'].includes(section.dataset.section)) section.hidden=true;
+    }
+  }
+  if (!HIDE_SCENARIO_SUITE) installFunctorSuite();
   ensureDebugControls();
   bindUi();
   syncDebugControls();
@@ -10956,7 +11087,7 @@ async function init() {
   initModelOverview(ctx());
   clearOverview();
   await refreshServerConnection();
-  await initializeAiSupport();
+  if (!testsWorkspace) await initializeAiSupport();
   await populateModelSelect();
   if (selectSharedModelFromUrl()) {
     await handleLoadModel();
@@ -10970,7 +11101,10 @@ async function init() {
     }
   }
   installQuerySource({
-    read: () => ({ model: getData(), name: selectedModelFileName('Unsaved model'), scope: MODEL_SOURCE_CONFIG.root.replace(/\/$/, ''), source: 'Editor state (includes unsaved changes)',
+    onQueryMode: () => setEditMode(),
+    read: () => ({ model: getData(), name: selectedModelFileName('Unsaved model'),
+      scope: testsWorkspace && $('test-model-select').value === mailReferencePath ? 'models' : MODEL_SOURCE_CONFIG.scope,
+      source: testsWorkspace ? 'Tests diagram' : 'Editor state (includes unsaved changes)',
       selection: { nodeId: selectedElementId, linkId: selectedLinkId, ownerId: selectedAttributeOwnerId, attributeKey: selectedAttributeKey } }),
     tree: {
       expanded: () => !document.body.classList.contains('model-tree-collapsed'),

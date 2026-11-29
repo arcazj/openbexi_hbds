@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_record_render:obgeo_earthquake_record:obgeo_record_render",
+  "classLinkId": "obgeo_link_record_render",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

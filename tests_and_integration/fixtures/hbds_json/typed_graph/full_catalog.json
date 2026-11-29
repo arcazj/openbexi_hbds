@@ -1,0 +1,1415 @@
+{
+  "model": {
+    "metadata": {
+      "name": "Full catalog representation fixture",
+      "semanticVersion": 1
+    },
+    "hypergraph": {
+      "class": [
+        {
+          "id": "C",
+          "name": "Concrete",
+          "type": "class",
+          "attributes": [
+            {
+              "id": "a_group",
+              "name": "Grouped",
+              "kind": "group"
+            },
+            {
+              "id": "a_leaf",
+              "name": "Exact value"
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Target",
+          "type": "class",
+          "attributes": [
+            {
+              "id": "a_null",
+              "name": "Known null"
+            },
+            {
+              "id": "a_missing",
+              "name": "Missing"
+            }
+          ]
+        },
+        {
+          "id": "N",
+          "name": "Nested class",
+          "type": "class",
+          "attributes": []
+        },
+        {
+          "id": "H",
+          "name": "Shared",
+          "type": "hyperclass",
+          "attributes": [
+            {
+              "id": "h_group",
+              "name": "Shared group",
+              "kind": "group"
+            },
+            {
+              "id": "h_leaf",
+              "name": "Shared leaf"
+            }
+          ]
+        },
+        {
+          "id": "K",
+          "name": "Recipients",
+          "type": "hyperclass",
+          "attributes": []
+        },
+        {
+          "id": "J",
+          "name": "Nested hyperclass",
+          "type": "hyperclass",
+          "attributes": []
+        }
+      ],
+      "link": [
+        {
+          "id": "L",
+          "name": "Composite",
+          "sourceClassId": "C",
+          "targetClassId": "D",
+          "kind": "multilink"
+        },
+        {
+          "id": "L1",
+          "name": "References",
+          "sourceClassId": "C",
+          "targetClassId": "D"
+        },
+        {
+          "id": "LR",
+          "name": "Referenced by",
+          "sourceClassId": "D",
+          "targetClassId": "C"
+        },
+        {
+          "id": "HL",
+          "name": "Shared composite",
+          "sourceClassId": "H",
+          "targetClassId": "K",
+          "kind": "multilink"
+        },
+        {
+          "id": "HL1",
+          "name": "Shared relation",
+          "sourceClassId": "H",
+          "targetClassId": "K"
+        },
+        {
+          "id": "ML",
+          "name": "Mixed relation",
+          "sourceClassId": "H",
+          "targetClassId": "D"
+        }
+      ],
+      "object": [
+        {
+          "id": "O1",
+          "classId": "C",
+          "attributeValues": [
+            {
+              "attributeId": "a_leaf",
+              "value": {
+                "encoding": "hbds-value-v1",
+                "domain": "integer",
+                "value": "900719925474099312345678901234567890"
+              }
+            },
+            {
+              "attributeId": "a_group",
+              "value": {
+                "encoding": "hbds-value-v1",
+                "domain": "group",
+                "members": [
+                  {
+                    "attribute": {
+                      "type": "classAttribute",
+                      "id": "a_leaf"
+                    },
+                    "value": {
+                      "encoding": "hbds-value-v1",
+                      "domain": "integer",
+                      "value": "900719925474099312345678901234567890"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "O2",
+          "classId": "C",
+          "attributeValues": []
+        },
+        {
+          "id": "O3",
+          "classId": "D",
+          "attributeValues": [
+            {
+              "attributeId": "a_null",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "objectLink": [
+        {
+          "id": "OL",
+          "classLinkId": "L1",
+          "sourceObjectId": "O1",
+          "targetObjectId": "O3"
+        },
+        {
+          "id": "OLR",
+          "classLinkId": "LR",
+          "sourceObjectId": "O3",
+          "targetObjectId": "O1"
+        }
+      ],
+      "membership": [
+        {
+          "id": "mHC",
+          "classId": "C",
+          "hyperclassId": "H"
+        },
+        {
+          "id": "mKC",
+          "classId": "C",
+          "hyperclassId": "K"
+        },
+        {
+          "id": "mKD",
+          "classId": "D",
+          "hyperclassId": "K"
+        },
+        {
+          "id": "mHJ",
+          "classId": "J",
+          "hyperclassId": "H"
+        }
+      ],
+      "inheritance": []
+    }
+  },
+  "typedGraph": {
+    "formatVersion": 1,
+    "structureId": "typed_fixture",
+    "requiredFeatures": [
+      "group-attributes",
+      "multilinks",
+      "embryon-provenance",
+      "prototype-structure",
+      "o-structures",
+      "concept-mappings",
+      "typed-values",
+      "class-inclusion",
+      "inherited-correspondence"
+    ],
+    "entities": [
+      {
+        "type": "classEmbryon",
+        "id": "EC",
+        "name": "EC"
+      },
+      {
+        "type": "classEmbryon",
+        "id": "ED",
+        "name": "ED"
+      },
+      {
+        "type": "classEmbryon",
+        "id": "EN",
+        "name": "EN"
+      },
+      {
+        "type": "hyperclassEmbryon",
+        "id": "EH",
+        "name": "EH"
+      },
+      {
+        "type": "hyperclassEmbryon",
+        "id": "EK",
+        "name": "EK"
+      },
+      {
+        "type": "hyperclassEmbryon",
+        "id": "EJ",
+        "name": "EJ"
+      },
+      {
+        "type": "prototype",
+        "id": "P",
+        "name": "P"
+      },
+      {
+        "type": "prototype",
+        "id": "P2",
+        "name": "P2"
+      },
+      {
+        "type": "structure",
+        "id": "S",
+        "name": "S"
+      },
+      {
+        "type": "structure",
+        "id": "S2",
+        "name": "S2"
+      },
+      {
+        "type": "oStructure",
+        "id": "OS",
+        "name": "OS"
+      },
+      {
+        "type": "oStructure",
+        "id": "OS2",
+        "name": "OS2"
+      },
+      {
+        "type": "relation",
+        "id": "r",
+        "name": "r"
+      },
+      {
+        "type": "property",
+        "id": "p",
+        "name": "p"
+      },
+      {
+        "type": "set",
+        "id": "s",
+        "name": "s"
+      },
+      {
+        "type": "attributeEmbryon",
+        "id": "EA",
+        "kind": "group"
+      },
+      {
+        "type": "attributeEmbryon",
+        "id": "EA1",
+        "kind": "scalar"
+      },
+      {
+        "type": "hyperattributeEmbryon",
+        "id": "EHA",
+        "kind": "group"
+      },
+      {
+        "type": "hyperattributeEmbryon",
+        "id": "EHA1",
+        "kind": "scalar"
+      },
+      {
+        "type": "linkEmbryon",
+        "id": "EL",
+        "kind": "multilink"
+      },
+      {
+        "type": "linkEmbryon",
+        "id": "EL1",
+        "kind": "binary"
+      },
+      {
+        "type": "hyperlinkEmbryon",
+        "id": "EHL",
+        "kind": "multilink"
+      },
+      {
+        "type": "hyperlinkEmbryon",
+        "id": "EHL1",
+        "kind": "binary"
+      }
+    ],
+    "associations": [
+      {
+        "id": "ownerEA",
+        "role": "attributeOwner",
+        "source": {
+          "type": "attributeEmbryon",
+          "id": "EA"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "ownerEA1",
+        "role": "attributeOwner",
+        "source": {
+          "type": "attributeEmbryon",
+          "id": "EA1"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "ownerEHA",
+        "role": "attributeOwner",
+        "source": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        }
+      },
+      {
+        "id": "ownerEHA1",
+        "role": "attributeOwner",
+        "source": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA1"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        }
+      },
+      {
+        "id": "sourceEL",
+        "role": "linkSource",
+        "source": {
+          "type": "linkEmbryon",
+          "id": "EL"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "targetEL",
+        "role": "linkTarget",
+        "source": {
+          "type": "linkEmbryon",
+          "id": "EL"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "ED"
+        }
+      },
+      {
+        "id": "sourceEL1",
+        "role": "linkSource",
+        "source": {
+          "type": "linkEmbryon",
+          "id": "EL1"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "targetEL1",
+        "role": "linkTarget",
+        "source": {
+          "type": "linkEmbryon",
+          "id": "EL1"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "ED"
+        }
+      },
+      {
+        "id": "sourceEHL",
+        "role": "linkSource",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        }
+      },
+      {
+        "id": "targetEHL",
+        "role": "linkTarget",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EK"
+        }
+      },
+      {
+        "id": "sourceEHL1",
+        "role": "linkSource",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL1"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        }
+      },
+      {
+        "id": "targetEHL1",
+        "role": "linkTarget",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL1"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EK"
+        }
+      },
+      {
+        "id": "ecEH",
+        "role": "inclusion",
+        "source": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "edEK",
+        "role": "inclusion",
+        "source": {
+          "type": "hyperclassEmbryon",
+          "id": "EK"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "ED"
+        }
+      },
+      {
+        "id": "ecEK",
+        "role": "inclusion",
+        "source": {
+          "type": "hyperclassEmbryon",
+          "id": "EK"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "ejEH",
+        "role": "inclusion",
+        "source": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EJ"
+        }
+      },
+      {
+        "id": "enEC",
+        "role": "inclusion",
+        "source": {
+          "type": "classEmbryon",
+          "id": "EC"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EN"
+        }
+      },
+      {
+        "id": "nC",
+        "role": "inclusion",
+        "source": {
+          "type": "class",
+          "id": "C"
+        },
+        "target": {
+          "type": "class",
+          "id": "N"
+        }
+      },
+      {
+        "id": "gA",
+        "role": "attributeComponent",
+        "source": {
+          "type": "classAttribute",
+          "id": "a_group"
+        },
+        "target": {
+          "type": "classAttribute",
+          "id": "a_leaf"
+        },
+        "position": 0
+      },
+      {
+        "id": "gH",
+        "role": "attributeComponent",
+        "source": {
+          "type": "hyperattribute",
+          "id": "h_group"
+        },
+        "target": {
+          "type": "hyperattribute",
+          "id": "h_leaf"
+        },
+        "position": 0
+      },
+      {
+        "id": "gEA",
+        "role": "attributeComponent",
+        "source": {
+          "type": "attributeEmbryon",
+          "id": "EA"
+        },
+        "target": {
+          "type": "attributeEmbryon",
+          "id": "EA1"
+        },
+        "position": 0
+      },
+      {
+        "id": "gEHA",
+        "role": "attributeComponent",
+        "source": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA"
+        },
+        "target": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA1"
+        },
+        "position": 0
+      },
+      {
+        "id": "gOA",
+        "role": "attributeComponent",
+        "source": {
+          "type": "objectAttribute",
+          "id": "oa:WyJPMSIsImFfZ3JvdXAiXQ"
+        },
+        "target": {
+          "type": "objectAttribute",
+          "id": "oa:WyJPMSIsImFfbGVhZiJd"
+        },
+        "position": 0
+      },
+      {
+        "id": "gL",
+        "role": "linkComponent",
+        "source": {
+          "type": "classLink",
+          "id": "L"
+        },
+        "target": {
+          "type": "classLink",
+          "id": "L1"
+        },
+        "position": 0
+      },
+      {
+        "id": "gHL",
+        "role": "linkComponent",
+        "source": {
+          "type": "hyperlink",
+          "id": "HL"
+        },
+        "target": {
+          "type": "hyperlink",
+          "id": "HL1"
+        },
+        "position": 0
+      },
+      {
+        "id": "gEL",
+        "role": "linkComponent",
+        "source": {
+          "type": "linkEmbryon",
+          "id": "EL"
+        },
+        "target": {
+          "type": "linkEmbryon",
+          "id": "EL1"
+        },
+        "position": 0
+      },
+      {
+        "id": "gEHL",
+        "role": "linkComponent",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL"
+        },
+        "target": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL1"
+        },
+        "position": 0
+      },
+      {
+        "id": "iattrE",
+        "role": "attributeCorrespondence",
+        "source": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA"
+        },
+        "target": {
+          "type": "attributeEmbryon",
+          "id": "EA"
+        }
+      },
+      {
+        "id": "ilinkE",
+        "role": "linkCorrespondence",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL"
+        },
+        "target": {
+          "type": "linkEmbryon",
+          "id": "EL"
+        }
+      },
+      {
+        "id": "ilink",
+        "role": "linkCorrespondence",
+        "source": {
+          "type": "hyperlink",
+          "id": "HL"
+        },
+        "target": {
+          "type": "classLink",
+          "id": "L"
+        }
+      },
+      {
+        "id": "originEC",
+        "role": "embryonOrigin",
+        "source": {
+          "type": "classEmbryon",
+          "id": "EC"
+        },
+        "target": {
+          "type": "class",
+          "id": "C"
+        }
+      },
+      {
+        "id": "originEA",
+        "role": "embryonOrigin",
+        "source": {
+          "type": "attributeEmbryon",
+          "id": "EA"
+        },
+        "target": {
+          "type": "classAttribute",
+          "id": "a_group"
+        }
+      },
+      {
+        "id": "originEL",
+        "role": "embryonOrigin",
+        "source": {
+          "type": "linkEmbryon",
+          "id": "EL"
+        },
+        "target": {
+          "type": "classLink",
+          "id": "L"
+        }
+      },
+      {
+        "id": "originEH",
+        "role": "embryonOrigin",
+        "source": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        },
+        "target": {
+          "type": "hyperclass",
+          "id": "H"
+        }
+      },
+      {
+        "id": "originEHA",
+        "role": "embryonOrigin",
+        "source": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA"
+        },
+        "target": {
+          "type": "hyperattribute",
+          "id": "h_group"
+        }
+      },
+      {
+        "id": "originEHL",
+        "role": "embryonOrigin",
+        "source": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL"
+        },
+        "target": {
+          "type": "hyperlink",
+          "id": "HL"
+        }
+      },
+      {
+        "id": "pc",
+        "role": "prototypeComponent",
+        "source": {
+          "type": "prototype",
+          "id": "P"
+        },
+        "target": {
+          "type": "prototype",
+          "id": "P2"
+        }
+      },
+      {
+        "id": "pec",
+        "role": "prototypeEmbryon",
+        "source": {
+          "type": "prototype",
+          "id": "P"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "peh",
+        "role": "prototypeEmbryon",
+        "source": {
+          "type": "prototype",
+          "id": "P"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        }
+      },
+      {
+        "id": "ps",
+        "role": "prototypeStructure",
+        "source": {
+          "type": "prototype",
+          "id": "P"
+        },
+        "target": {
+          "type": "structure",
+          "id": "S"
+        }
+      },
+      {
+        "id": "sc",
+        "role": "structureComponent",
+        "source": {
+          "type": "structure",
+          "id": "S"
+        },
+        "target": {
+          "type": "structure",
+          "id": "S2"
+        }
+      },
+      {
+        "id": "smc",
+        "role": "structureMember",
+        "source": {
+          "type": "structure",
+          "id": "S"
+        },
+        "target": {
+          "type": "class",
+          "id": "C"
+        }
+      },
+      {
+        "id": "smh",
+        "role": "structureMember",
+        "source": {
+          "type": "structure",
+          "id": "S"
+        },
+        "target": {
+          "type": "hyperclass",
+          "id": "H"
+        }
+      },
+      {
+        "id": "smd",
+        "role": "structureMember",
+        "source": {
+          "type": "structure",
+          "id": "S2"
+        },
+        "target": {
+          "type": "class",
+          "id": "D"
+        }
+      },
+      {
+        "id": "so",
+        "role": "structureOccurrence",
+        "source": {
+          "type": "structure",
+          "id": "S"
+        },
+        "target": {
+          "type": "oStructure",
+          "id": "OS"
+        }
+      },
+      {
+        "id": "so2",
+        "role": "structureOccurrence",
+        "source": {
+          "type": "structure",
+          "id": "S2"
+        },
+        "target": {
+          "type": "oStructure",
+          "id": "OS2"
+        }
+      },
+      {
+        "id": "osc",
+        "role": "oStructureComponent",
+        "source": {
+          "type": "oStructure",
+          "id": "OS"
+        },
+        "target": {
+          "type": "oStructure",
+          "id": "OS2"
+        }
+      },
+      {
+        "id": "kernel",
+        "role": "kernel",
+        "source": {
+          "type": "oStructure",
+          "id": "OS"
+        },
+        "target": {
+          "type": "object",
+          "id": "O1"
+        }
+      },
+      {
+        "id": "kernel2",
+        "role": "kernel",
+        "source": {
+          "type": "oStructure",
+          "id": "OS2"
+        },
+        "target": {
+          "type": "object",
+          "id": "O3"
+        }
+      },
+      {
+        "id": "other",
+        "role": "componentObject",
+        "source": {
+          "type": "oStructure",
+          "id": "OS"
+        },
+        "target": {
+          "type": "object",
+          "id": "O2"
+        }
+      },
+      {
+        "id": "inverse",
+        "role": "inverseRelation",
+        "source": {
+          "type": "classLink",
+          "id": "L1"
+        },
+        "target": {
+          "type": "classLink",
+          "id": "LR"
+        }
+      },
+      {
+        "id": "oinverse",
+        "role": "inverseRelation",
+        "source": {
+          "type": "objectLink",
+          "id": "OL"
+        },
+        "target": {
+          "type": "objectLink",
+          "id": "OLR"
+        }
+      },
+      {
+        "id": "mapL1",
+        "role": "conceptMapping",
+        "source": {
+          "type": "relation",
+          "id": "r"
+        },
+        "target": {
+          "type": "classLink",
+          "id": "L1"
+        }
+      },
+      {
+        "id": "mapHL1",
+        "role": "conceptMapping",
+        "source": {
+          "type": "relation",
+          "id": "r"
+        },
+        "target": {
+          "type": "hyperlink",
+          "id": "HL1"
+        }
+      },
+      {
+        "id": "mapEL1",
+        "role": "conceptMapping",
+        "source": {
+          "type": "relation",
+          "id": "r"
+        },
+        "target": {
+          "type": "linkEmbryon",
+          "id": "EL1"
+        }
+      },
+      {
+        "id": "mapEHL1",
+        "role": "conceptMapping",
+        "source": {
+          "type": "relation",
+          "id": "r"
+        },
+        "target": {
+          "type": "hyperlinkEmbryon",
+          "id": "EHL1"
+        }
+      },
+      {
+        "id": "mapML",
+        "role": "conceptMapping",
+        "source": {
+          "type": "relation",
+          "id": "r"
+        },
+        "target": {
+          "type": "mixedLink",
+          "id": "ML"
+        }
+      },
+      {
+        "id": "mapa_leaf",
+        "role": "conceptMapping",
+        "source": {
+          "type": "property",
+          "id": "p"
+        },
+        "target": {
+          "type": "classAttribute",
+          "id": "a_leaf"
+        }
+      },
+      {
+        "id": "maph_leaf",
+        "role": "conceptMapping",
+        "source": {
+          "type": "property",
+          "id": "p"
+        },
+        "target": {
+          "type": "hyperattribute",
+          "id": "h_leaf"
+        }
+      },
+      {
+        "id": "mapEA1",
+        "role": "conceptMapping",
+        "source": {
+          "type": "property",
+          "id": "p"
+        },
+        "target": {
+          "type": "attributeEmbryon",
+          "id": "EA1"
+        }
+      },
+      {
+        "id": "mapEHA1",
+        "role": "conceptMapping",
+        "source": {
+          "type": "property",
+          "id": "p"
+        },
+        "target": {
+          "type": "hyperattributeEmbryon",
+          "id": "EHA1"
+        }
+      },
+      {
+        "id": "mapC",
+        "role": "conceptMapping",
+        "source": {
+          "type": "set",
+          "id": "s"
+        },
+        "target": {
+          "type": "class",
+          "id": "C"
+        }
+      },
+      {
+        "id": "mapH",
+        "role": "conceptMapping",
+        "source": {
+          "type": "set",
+          "id": "s"
+        },
+        "target": {
+          "type": "hyperclass",
+          "id": "H"
+        }
+      },
+      {
+        "id": "mapEC",
+        "role": "conceptMapping",
+        "source": {
+          "type": "set",
+          "id": "s"
+        },
+        "target": {
+          "type": "classEmbryon",
+          "id": "EC"
+        }
+      },
+      {
+        "id": "mapEH",
+        "role": "conceptMapping",
+        "source": {
+          "type": "set",
+          "id": "s"
+        },
+        "target": {
+          "type": "hyperclassEmbryon",
+          "id": "EH"
+        }
+      }
+    ]
+  },
+  "typedValues": [
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "null",
+      "value": null
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "boolean",
+      "value": false
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "string",
+      "value": ""
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "integer",
+      "value": "-900719925474099312345678901"
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "float",
+      "value": "1.2345678901234567890123456789e-120"
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "rational",
+      "numerator": "-2",
+      "denominator": "3"
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "complex",
+      "real": "2.25",
+      "imaginary": "-0.125"
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "gaussianComplex",
+      "real": "9007199254740993",
+      "imaginary": "-9"
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "quaternion",
+      "components": [
+        "1",
+        "0",
+        "-2.5",
+        "0"
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "octonion",
+      "components": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-0.1"
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "vector",
+      "shape": [
+        2
+      ],
+      "components": [
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "integer",
+          "value": "0"
+        },
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "integer",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "matrix",
+      "shape": [
+        1,
+        2
+      ],
+      "components": [
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "float",
+          "value": "0.1"
+        },
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "float",
+          "value": "0.2"
+        }
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "tensor",
+      "shape": [
+        1,
+        1,
+        1
+      ],
+      "components": [
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "rational",
+          "numerator": "1",
+          "denominator": "2"
+        }
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "list",
+      "items": [
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "null",
+          "value": null
+        },
+        {
+          "encoding": "hbds-value-v1",
+          "domain": "boolean",
+          "value": false
+        }
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "group",
+      "members": [
+        {
+          "attribute": {
+            "type": "classAttribute",
+            "id": "a_leaf"
+          },
+          "value": {
+            "encoding": "hbds-value-v1",
+            "domain": "integer",
+            "value": "3"
+          }
+        }
+      ]
+    },
+    {
+      "encoding": "hbds-value-v1",
+      "domain": "fuzzy",
+      "encodingId": "fixture.triangular-v1",
+      "payload": {
+        "minimum": "0.1",
+        "mode": "0.2",
+        "maximum": "0.3"
+      }
+    }
+  ],
+  "expected": {
+    "objects": [
+      "O1",
+      "O2",
+      "O3"
+    ],
+    "objectLinks": [
+      "OL",
+      "OLR"
+    ],
+    "knownNullObject": "O3",
+    "missingAttribute": "a_missing",
+    "kernel": {
+      "OS": "O1",
+      "OS2": "O3"
+    },
+    "otherObjects": {
+      "OS": [
+        "O2"
+      ]
+    },
+    "originPairs": [
+      [
+        "EC",
+        "C"
+      ],
+      [
+        "EA",
+        "a_group"
+      ],
+      [
+        "EL",
+        "L"
+      ],
+      [
+        "EH",
+        "H"
+      ],
+      [
+        "EHA",
+        "h_group"
+      ],
+      [
+        "EHL",
+        "HL"
+      ]
+    ],
+    "families": {
+      "base": [
+        "gA",
+        "gOA",
+        "gL",
+        "inverse",
+        "oinverse"
+      ],
+      "values": [
+        "gA",
+        "gOA"
+      ],
+      "hypercomponents": [
+        "gH",
+        "gHL"
+      ],
+      "bridges": [
+        "ilink",
+        "nC"
+      ],
+      "embryons": [
+        "gEA",
+        "gEHA",
+        "gEL",
+        "gEHL",
+        "iattrE",
+        "ilinkE",
+        "enEC"
+      ],
+      "provenance": [
+        "originEC",
+        "originEA",
+        "originEL",
+        "originEH",
+        "originEHA",
+        "originEHL"
+      ],
+      "prototypes": [
+        "pc",
+        "pec",
+        "peh"
+      ],
+      "structures": [
+        "ps",
+        "sc",
+        "smc",
+        "smh"
+      ],
+      "ostructures": [
+        "so",
+        "so2",
+        "osc",
+        "kernel",
+        "kernel2",
+        "other"
+      ],
+      "concepts": [
+        "mapL1",
+        "mapHL1",
+        "mapEL1",
+        "mapEHL1",
+        "mapa_leaf",
+        "maph_leaf",
+        "mapEA1",
+        "mapEHA1",
+        "mapC",
+        "mapH",
+        "mapEC",
+        "mapEH"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "complex_hyperclass_mail_Carrier_with_links",
+  "collectionId": "complex_hyperclass_mail_carrier_with_links_link_12_to_24_015:complex_hyperclass_mail_carrier_with_links_12:complex_hyperclass_mail_carrier_with_links_24",
+  "classLinkId": "complex_hyperclass_mail_carrier_with_links_link_12_to_24_015",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

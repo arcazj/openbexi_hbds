@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "satellite_world_simple_structure",
+  "collectionId": "satellite_world_simple_structure_hc_orbits",
+  "hyperclassId": "satellite_world_simple_structure_hc_orbits",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": []
+}

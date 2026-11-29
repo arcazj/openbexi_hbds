@@ -233,7 +233,7 @@ def audit(source_root: Path, model_path: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=ROOT / "data/space/json")
-    parser.add_argument("--model", type=Path, default=ROOT / "models/satellite_world_simple_structure.json")
+    parser.add_argument("--model", type=Path, default=ROOT / "HBDS/satellite_world_simple_structure/satellite_world_simple_structure.json")
     parser.add_argument("--output", type=Path, help="Write an audit report outside the source data directory")
     args = parser.parse_args()
     if args.output:

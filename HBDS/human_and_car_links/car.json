@@ -1,0 +1,90 @@
+{
+  "formatVersion": 1,
+  "structureId": "human_and_car_links",
+  "collectionId": "human_and_car_links_2",
+  "classId": "human_and_car_links_2",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "0d1d5dcb-e925-5c07-b0ba-654fec9f047e",
+      "attributes": {
+        "Make": "Nissan",
+        "Model": "Leaf",
+        "VIN": "HBDSDEMO000000006"
+      }
+    },
+    {
+      "id": "48fc7b26-6b25-50a7-a2e8-2f9911f2aa7c",
+      "attributes": {
+        "Make": "Ford",
+        "Model": "Focus",
+        "VIN": "HBDSDEMO000000003"
+      }
+    },
+    {
+      "id": "4c17720a-4bb4-592b-83e6-47a8727b308f",
+      "attributes": {
+        "Make": "Toyota",
+        "Model": "Corolla",
+        "VIN": "HBDSDEMO000000001"
+      }
+    },
+    {
+      "id": "8728e86e-609a-5e3d-ac82-0f6d6ba620e3",
+      "attributes": {
+        "Make": "Volkswagen",
+        "Model": "Golf",
+        "VIN": "HBDSDEMO000000009"
+      }
+    },
+    {
+      "id": "8a14d090-f9ee-5b0c-b26c-4fcd4cc96e60",
+      "attributes": {
+        "Make": "Kia",
+        "Model": "Niro",
+        "VIN": "HBDSDEMO000000008"
+      }
+    },
+    {
+      "id": "99dd218e-95c3-5190-bb3a-e13d6491b368",
+      "attributes": {
+        "Make": "Volvo",
+        "Model": "XC40",
+        "VIN": "HBDSDEMO000000010"
+      }
+    },
+    {
+      "id": "9b637b78-8aa0-5e40-a204-cf00d4c183e2",
+      "attributes": {
+        "Make": "Mazda",
+        "Model": "Mazda3",
+        "VIN": "HBDSDEMO000000004"
+      }
+    },
+    {
+      "id": "9ebad893-fc53-514d-8d86-75c1efc2d2dd",
+      "attributes": {
+        "Make": "Honda",
+        "Model": "Civic",
+        "VIN": "HBDSDEMO000000002"
+      }
+    },
+    {
+      "id": "d1f0ee94-ca91-5ab4-b223-2cc839b90d8b",
+      "attributes": {
+        "Make": "Subaru",
+        "Model": "Outback",
+        "VIN": "HBDSDEMO000000005"
+      }
+    },
+    {
+      "id": "e2add1da-5246-558a-a718-99814214f0c2",
+      "attributes": {
+        "Make": "Hyundai",
+        "Model": "Ioniq 5",
+        "VIN": "HBDSDEMO000000007"
+      }
+    }
+  ]
+}

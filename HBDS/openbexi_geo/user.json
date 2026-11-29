@@ -1,0 +1,88 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_user",
+  "classId": "obgeo_user",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_user_admin",
+      "name": "admin",
+      "attributes": {
+        "id": "admin",
+        "name": "admin",
+        "email": "admin@example.invalid",
+        "admin": true,
+        "roleId": "role_admin",
+        "groupId": "group_admin",
+        "filters": [],
+        "filterAccess": "all"
+      }
+    },
+    {
+      "id": "obgeo_obj_user_guest",
+      "name": "guest",
+      "attributes": {
+        "id": "guest",
+        "name": "guest",
+        "email": "guest@example.invalid",
+        "admin": false,
+        "roleId": "role_guest",
+        "groupId": "group_guest",
+        "filters": [
+          {
+            "access": "view",
+            "name": "ALL",
+            "namespace": "volcano",
+            "workspace": "GEO_Workspace"
+          },
+          {
+            "access": "view",
+            "name": "ALL",
+            "namespace": "_all",
+            "workspace": "GEO_Workspace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "obgeo_obj_user_local_user_1",
+      "name": "local_user_1",
+      "attributes": {
+        "id": "local_user_1",
+        "name": "local_user_1",
+        "admin": false,
+        "email": "local_user_1@example.invalid",
+        "roleId": "role_guest",
+        "groupId": "group_guest",
+        "filters": [
+          {
+            "access": "owner",
+            "name": "ALL",
+            "namespace": "volcano",
+            "workspace": "GEO_Workspace"
+          },
+          {
+            "access": "owner",
+            "name": "ALL",
+            "namespace": "_all",
+            "workspace": "GEO_Workspace"
+          },
+          {
+            "access": "owner",
+            "name": "by_namespace",
+            "namespace": "_all",
+            "workspace": "GEO_Workspace"
+          },
+          {
+            "access": "owner",
+            "name": "By_mag",
+            "namespace": "_all",
+            "workspace": "GEO_Workspace"
+          }
+        ]
+      }
+    }
+  ]
+}

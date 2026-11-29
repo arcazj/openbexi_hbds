@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_configuration",
+  "hyperclassId": "obgeo_configuration",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": [
+    "obgeo_obj_earthquake",
+    "obgeo_obj_earthquake_filter",
+    "obgeo_obj_java_api",
+    "obgeo_obj_python_api",
+    "obgeo_obj_service",
+    "obgeo_obj_tab_earthquake",
+    "obgeo_obj_tab_volcano",
+    "obgeo_obj_volcano",
+    "obgeo_obj_volcano_filter",
+    "obgeo_obj_workspace"
+  ]
+}

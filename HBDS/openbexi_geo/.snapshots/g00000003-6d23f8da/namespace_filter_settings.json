@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_namespace_filter",
+  "classId": "obgeo_namespace_filter",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_earthquake_filter",
+      "name": "earthquake inline filter",
+      "attributes": {}
+    },
+    {
+      "id": "obgeo_obj_volcano_filter",
+      "name": "volcano inline filter",
+      "attributes": {}
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_filters:obgeo_definitions:obgeo_filter",
+  "classLinkId": "obgeo_link_filters",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_filters",
+      "id": "obgeo_ol_filters_definitions_all_filter_all_all",
+      "sourceObjectId": "obgeo_obj_definitions_all",
+      "targetObjectId": "obgeo_obj_filter_all_all"
+    },
+    {
+      "classLinkId": "obgeo_link_filters",
+      "id": "obgeo_ol_filters_definitions_all_filter_all_by_mag",
+      "sourceObjectId": "obgeo_obj_definitions_all",
+      "targetObjectId": "obgeo_obj_filter_all_by_mag"
+    },
+    {
+      "classLinkId": "obgeo_link_filters",
+      "id": "obgeo_ol_filters_definitions_all_filter_all_by_namespace",
+      "sourceObjectId": "obgeo_obj_definitions_all",
+      "targetObjectId": "obgeo_obj_filter_all_by_namespace"
+    },
+    {
+      "classLinkId": "obgeo_link_filters",
+      "id": "obgeo_ol_filters_definitions_volcano_filter_volcano_all",
+      "sourceObjectId": "obgeo_obj_definitions_volcano",
+      "targetObjectId": "obgeo_obj_filter_volcano_all"
+    }
+  ]
+}

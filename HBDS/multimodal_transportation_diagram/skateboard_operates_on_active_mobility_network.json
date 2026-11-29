@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_active_personal_mobility_active_mobility_network:multimodal_transportation_diagram_skateboard:multimodal_transportation_diagram_active_mobility_network",
+  "classLinkId": "multimodal_transportation_diagram_link_active_personal_mobility_active_mobility_network",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

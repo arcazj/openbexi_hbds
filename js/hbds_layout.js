@@ -24,6 +24,7 @@ export function getAttributeColumnLayout(size, count, attributes = {}, connectio
   const labelX=markerX+markerWidth/2+labelGap;
   return {
     borderX, markerX, markerWidth, markerHeight, labelX, gapY, textHeight, spacing,
+    rowContentHeight: Math.max(textHeight,markerHeight),
     startY:connectionPoint?.y ?? positive(size.height,1.6)*0.45,
     minimumHeight:count ? padding*2+count*minimumGap : 0,
     labelWidth,
@@ -180,7 +181,9 @@ function hierarchy(items, edges, gapX, gapY) {
 export function optimizeModelLayout(model, algorithm = 'grid') {
   if (algorithm === 'none') return;
   const separateLinks = model.metadata?.layout?.separateLinks !== false;
-  const padding = separateLinks ? {left:3.2, right:3.2, top:2, bottom:1.7} : PADDING;
+  const ranked = algorithm === 'hierarchy';
+  const padding = !separateLinks ? PADDING : ranked ? {left:1.8,right:1.8,top:1.5,bottom:1.1}
+    : {left:3.2,right:3.2,top:2,bottom:1.7};
   const nodes = model.hypergraph?.class || [], links = model.hypergraph?.link || [];
   const byId = new Map(nodes.map(node => [node.id, node])), children = new Map(), metrics = new Map();
   for (const node of nodes) {
@@ -217,7 +220,10 @@ export function optimizeModelLayout(model, algorithm = 'grid') {
       // only pairs within the group can force their labels far from the route.
       if (!root) extra=Math.max(extra,(Math.max(1,...traffic.values())-1)*0.65);
     }
-    const gapX = (root ? 2.8 : 1.6)+extra, gapY = (root ? 2.4 : 1.8)+extra;
+    const gapX = (root ? 2.8 : 1.6)+extra;
+    // Horizontal routing lanes already accommodate fan-out. A ranked diagram
+    // needs less vertical clearance between levels than between peer columns.
+    const gapY = ranked && separateLinks ? (root ? 1.7 : 1.25)+Math.sqrt(extra) : (root ? 2.4 : 1.8)+extra;
     if (algorithm === 'radial') return radial(items, gapX, gapY);
     if (algorithm === 'hierarchy') {
       const representative = new Map();

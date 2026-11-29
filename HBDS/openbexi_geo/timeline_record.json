@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_record",
+  "hyperclassId": "obgeo_record",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": []
+}

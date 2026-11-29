@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_definitions",
+  "classId": "obgeo_definitions",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_definitions_all",
+      "name": "GEO _all definitions",
+      "attributes": {
+        "schemaVersion": 1,
+        "legacyMigrationCompleted": true,
+        "namespace": "_all",
+        "filters": [
+          {
+            "backgroundColor": "#eef1f2",
+            "current": "yes",
+            "filter_value": "",
+            "name": "ALL",
+            "namespace": "_all",
+            "owners": [
+              "local_user_1",
+              "guest"
+            ],
+            "sortBy": "NONE"
+          },
+          {
+            "backgroundColor": "@eef1f2",
+            "filter_value": "expr: (namespace = \"earthquake\") OR (namespace = \"volcano\")",
+            "name": "by_namespace",
+            "namespace": "_all",
+            "owners": [
+              "local_user_1"
+            ],
+            "sortBy": "namespace"
+          },
+          {
+            "backgroundColor": "@eef1f2",
+            "filter_value": "expr: (namespace = \"earthquake\") OR (namespace = \"volcano\")",
+            "name": "By_mag",
+            "namespace": "_all",
+            "owners": [
+              "local_user_1"
+            ],
+            "sortBy": "mag"
+          }
+        ]
+      }
+    },
+    {
+      "id": "obgeo_obj_definitions_volcano",
+      "name": "GEO volcano definitions",
+      "attributes": {
+        "schemaVersion": 1,
+        "legacyMigrationCompleted": true,
+        "namespace": "volcano",
+        "filters": [
+          {
+            "backgroundColor": "#eef1f2",
+            "current": "yes",
+            "filter_value": "",
+            "name": "ALL",
+            "namespace": "volcano",
+            "owners": [
+              "local_user_1",
+              "guest"
+            ],
+            "sortBy": "NONE"
+          }
+        ]
+      }
+    }
+  ]
+}

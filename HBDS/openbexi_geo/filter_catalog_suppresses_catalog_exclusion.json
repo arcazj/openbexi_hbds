@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_catalog_excluded:obgeo_catalog:obgeo_excluded",
+  "classLinkId": "obgeo_link_catalog_excluded",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_0",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_0"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_1",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_1"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_2",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_2"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_3",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_3"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_4",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_4"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_5",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_5"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_6",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_6"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_7",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_7"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_8",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_excluded_8"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_excluded",
+      "id": "obgeo_ol_catalog_excluded_catalog_filters_volcano_catalog_python_geo_workspace_json_catalog_filters_volcano_catalog_python_geo_workspace_json_excluded_0",
+      "sourceObjectId": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_excluded_0"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_presentation",
+  "hyperclassId": "obgeo_presentation",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": [
+    "obgeo_obj_band_0",
+    "obgeo_obj_band_0_group_0",
+    "obgeo_obj_band_1",
+    "obgeo_obj_display",
+    "obgeo_obj_params_0"
+  ]
+}

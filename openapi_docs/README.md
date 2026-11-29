@@ -13,6 +13,9 @@ structural subset of 21 canonical functors with a searchable reference to all 14
 names and their legacy source pages. It uses existing
 model JSON, works in static mode, and exposes supported capabilities explicitly.
 See [the structural adapter mapping](../doc/HBDS_SUPPORT_MATRIX.md#structural-query-workspace).
+The saved Instance Query Builder evaluates the catalog on a committed database
+through the existing query route. Its two entry points, paging, and worked
+examples are described in the [workspace contract](../doc/HBDS_JSON_DATABASE.md#instance-queries).
 The HTTP operations described below remain proposed endpoints.
 
 | File | Purpose |

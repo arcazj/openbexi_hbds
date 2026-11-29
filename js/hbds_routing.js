@@ -170,7 +170,7 @@ function buildLaneCosts(xs,ys,lanes,gap) {
     const near=lowerBound(across,lane.coord-gap+1e-7), far=lowerBound(across,lane.coord+gap-1e-7);
     for(let j=near;j<far;j++) for(let i=low;i<high;i++) {
       const overlap=Math.min(along[i+1],lane.max)-Math.max(along[i],lane.min);
-      if(overlap>1e-7) parallel[isHorizontal ? j*nx+i : i*nx+j]+=overlap*30;
+      if(overlap>1e-7) parallel[isHorizontal ? j*nx+i : i*nx+j]+=parallelLaneCost(overlap,Math.abs(across[j]-lane.coord),gap);
     }
     const edge=lowerBound(across,lane.coord)-1;
     if(edge>=0 && edge<across.length-1) for(let i=lowerBound(along,lane.min+1e-7);i<along.length && along[i]<lane.max-1e-7;i++) {
@@ -209,9 +209,49 @@ export function routeSeparationPenalty(points, lanes = [], gap = 0.7) {
     for (const lane of lanes) {
       if (horizontal === (lane.orientation==='horizontal')) {
         const overlap=Math.min(high,lane.max)-Math.max(low,lane.min);
-        if (overlap>1e-7 && Math.abs(coord-lane.coord)<gap-1e-7) cost+=overlap*30;
+        if (overlap>1e-7 && Math.abs(coord-lane.coord)<gap-1e-7) cost+=parallelLaneCost(overlap,Math.abs(coord-lane.coord),gap);
       } else if (coord>lane.min && coord<lane.max && lane.coord>low && lane.coord<high) cost+=2.5;
     }
   }
   return cost;
+}
+
+function parallelLaneCost(overlap,distance,gap) {
+  // A narrow corridor may leave less than the preferred gap. Still reward
+  // visible separation: a flat cost makes a coincident, shorter route win
+  // over an available lane just inside that gap. Use the same cost in A* and
+  // whole-route scoring so candidate selection preserves that preference.
+  return overlap*30*Math.max(0,1-distance/gap);
+}
+// Route separation alone can leave a corridor too narrow for its horizontal
+// relationship label. Check whether a label can touch any segment while
+// staying clear of the same content and previously allocated route lanes.
+export function hasInlineLabelSpace(points, size, obstacles, margin = 0.16) {
+  const halfWidth=size.width/2, halfHeight=size.height/2;
+  for (let i=1; i<points.length; i++) {
+    const a=points[i-1], b=points[i];
+    const horizontal=Math.abs(a.y-b.y)<1e-6;
+    const axis=horizontal?'x':'y', across=horizontal?'y':'x';
+    const halfAlong=horizontal?halfWidth:halfHeight;
+    const halfAcross=horizontal?halfHeight:halfWidth;
+    const minimum=Math.min(a[axis],b[axis]), maximum=Math.max(a[axis],b[axis]);
+    if (maximum-minimum<1e-6) continue;
+    for (const offset of [0,halfAcross,-halfAcross]) {
+      const cross=a[across]+offset;
+      const blocking=obstacles.filter(o=>Math.min(cross+halfAcross,horizontal?o.maxY:o.maxX)-
+        Math.max(cross-halfAcross,horizontal?o.minY:o.minX)>-margin);
+      const coordinates=[(minimum+maximum)/2,minimum,maximum];
+      for (const occupied of blocking) {
+        const low=horizontal?occupied.minX:occupied.minY;
+        const high=horizontal?occupied.maxX:occupied.maxY;
+        coordinates.push(low-halfAlong-margin-0.02,high+halfAlong+margin+0.02);
+      }
+      for (const along of coordinates) {
+        if (along<minimum || along>maximum) continue;
+        if (!blocking.some(o=>Math.min(along+halfAlong,horizontal?o.maxX:o.maxY)-
+            Math.max(along-halfAlong,horizontal?o.minX:o.minY)>-margin)) return true;
+      }
+    }
+  }
+  return false;
 }

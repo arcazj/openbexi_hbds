@@ -1,12 +1,26 @@
 // The structural adapter is deliberately independent of the canvas and server.
-// Only names documented in the legacy corpus are accepted as functors.
+// Canonical names come from the legacy corpus. The app.* operations browse mixed relationships.
 export const QUERY_PROFILE = 'hbds-legacy-metamodel-query-v2';
 export const QUERY_TYPES = Object.freeze({
   class: 'Classes', hyperclass: 'Hyperclasses', classAttribute: 'Class attributes',
   hyperattribute: 'Hyperclass attributes', classLink: 'Class links',
-  hyperlink: 'Hyperclass links'
+  hyperlink: 'Hyperclass links', mixedLink: 'Class–hyperclass links'
 });
+export const MIXED_FUNCTORS = [
+  ['app.outgoingMixed', ['class','hyperclass'], 'mixedLink', 'Outgoing class–hyperclass relationships'],
+  ['app.incomingMixed', ['class','hyperclass'], 'mixedLink', 'Incoming class–hyperclass relationships'],
+  ...['source','target'].flatMap(end => ['class','hyperclass'].map(type =>
+    [`app.${end}${type[0].toUpperCase()}${type.slice(1)}`, ['mixedLink'], type, `${end} ${type} of a mixed link`]))
+].map(([name,inputTypes,outputType,description]) => ({name,inputTypes,outputType,description,group:'OpenBEXI mixed relationships',sources:[]}));
+export const EFFECTIVE_FUNCTORS = [
+  ['app.effectiveClassAttributes','classAttribute','Effective attribute declarations on ordinary classes'],
+  ['app.effectiveHyperattributes','hyperattribute','Effective attribute declarations on hyperclasses'],
+  ['app.effectiveClassLinks','classLink','Applicable relationships between ordinary classes'],
+  ['app.effectiveHyperlinks','hyperlink','Applicable relationships between hyperclasses'],
+  ['app.effectiveMixedLinks','mixedLink','Applicable relationships between a class and a hyperclass']
+].map(([name,outputType,description]) => ({name,inputTypes:['class','hyperclass'],outputType,description,group:'Effective metadata',sources:[]}));
 const DEFINITIONS = {
+  ...Object.fromEntries([...MIXED_FUNCTORS,...EFFECTIVE_FUNCTORS].map(f => [f.name, [f.inputTypes, f.outputType]])),
   ATT: [['class'], 'classAttribute'], ATTOF: [['classAttribute'], 'class'],
   PSC: [['class'], 'classLink'], NSC: [['class'], 'classLink'],
   INI: [['classLink'], 'class'], FIN: [['classLink'], 'class'], INV: [['classLink'], 'classLink'],
@@ -22,6 +36,8 @@ const identity = item => JSON.stringify([item.type, item.id, item.direction || '
 const ordered = items => [...new Map(items.map(item => [identity(item), item])).values()]
   .sort((a, b) => compare(a.type, b.type) || compare(a.id, b.id) || compare(a.direction || 'forward', b.direction || 'forward'));
 const cleanId = value => value == null ? '' : String(value).trim();
+export const virtualQueryId = (prefix, ...parts) => prefix + btoa(Array.from(new TextEncoder().encode(JSON.stringify(parts)),
+  byte => String.fromCharCode(byte)).join('')).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 export class QueryError extends Error {
   constructor(code, message, stepIndex = null) { super(message); this.code = code; this.stepIndex = stepIndex; }
 }
@@ -40,12 +56,28 @@ export function createQuerySnapshot(model, source = {}) {
     revision: `snapshot-${(hash >>> 0).toString(16)}`, capturedAt: new Date().toISOString() });
 }
 
-export function buildQueryIndex(snapshot) {
+// An ordinary inclusion container transmits hyperclass membership. An ordinary
+// superclass also transmits its own declarations. A node can be reached both ways.
+function* classificationPaths(start,parents,superclasses,semantic) {
+  const pending=[[start,false]], seen=new Set();
+  while (pending.length) {
+    const [owner,hyperclassesOnly]=pending.pop(), key=JSON.stringify([owner.id,hyperclassesOnly]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    yield {owner,applies:!hyperclassesOnly || owner.type==='hyperclass'};
+    for (const parent of parents.get(owner.id) || []) {
+      if (semantic || parent.type==='hyperclass') pending.push([parent,hyperclassesOnly || parent.type==='class']);
+    }
+    for (const parent of superclasses.get(owner.id) || []) pending.push([parent,hyperclassesOnly]);
+  }
+}
+
+export function buildQueryIndex(snapshot, {inheritDeclaredLinks = false, additionalInclusions = [], additionalInheritance = []} = {}) {
   const model = snapshot.model;
   const byType = new Map([...Object.keys(QUERY_TYPES), 'mixedLink'].map(type => [type, []]));
   const byIdentity = new Map(), nodes = new Map(), seenIds = new Set();
   const attrs = new Map(), outgoing = new Map(), incoming = new Map();
-  const children = new Map(), parents = new Map();
+  const children = new Map(), parents = new Map(), superclasses = new Map();
   const push = (map, key, value) => { if (!map.has(key)) map.set(key, []); map.get(key).push(value); };
   function add(record, synthetic = false) {
     if (!record.id || (!synthetic && seenIds.has(record.id))) fail('INVALID_MODEL', `Missing or duplicate element ID at ${record.path}.`);
@@ -90,7 +122,9 @@ export function buildQueryIndex(snapshot) {
   // CH10.1 pp.31–35 and CH10.4 pp.9–12 describe declared inclusion.
   // Legacy JSON stores that graph as parentClassId / children. An opt-in semantic
   // layer is authoritative instead; its presentation nesting is never merged in.
-  const explicitMembership = Object.hasOwn(model.metadata || {}, 'semanticVersion')
+  const typedEdges=(model.typedGraph?.associations || []).filter(a=>['inclusion','ordinaryInheritance'].includes(a.role) &&
+    ['class','hyperclass'].includes(a.source?.type) && ['class','hyperclass'].includes(a.target?.type));
+  const explicitMembership = additionalInclusions.length>0 || additionalInheritance.length>0 || typedEdges.length>0 || Object.hasOwn(model.metadata || {}, 'semanticVersion')
     || Object.hasOwn(model.metadata || {}, 'semanticsVersion')
     || ['object', 'objectLink', 'membership', 'inheritance'].some(key => Object.hasOwn(model.hypergraph, key));
   if (explicitMembership && Number(model.metadata?.semanticVersion ?? model.metadata?.semanticsVersion ?? 1) !== 1) {
@@ -120,6 +154,18 @@ export function buildQueryIndex(snapshot) {
       membershipIds.add(id);
       containmentEdge(group.id, member.id);
     }
+    function inherit(child,parent) {
+      const sub=nodes.get(cleanId(child)), sup=nodes.get(cleanId(parent));
+      if (sub?.type!=='class' || sup?.type!=='class') fail('INVALID_MODEL','Inheritance requires two ordinary classes.');
+      push(superclasses,sub.id,sup);
+    }
+    for (const edge of model.hypergraph.inheritance || []) inherit(edge.subClassId,edge.superClassId);
+    for (const [parent,child] of additionalInclusions) containmentEdge(parent,child);
+    for (const [child,parent] of additionalInheritance) inherit(child,parent);
+    for (const edge of typedEdges) {
+      if (edge.role==='inclusion') containmentEdge(edge.source.id,edge.target.id);
+      else inherit(edge.source.id,edge.target.id);
+    }
   } else {
     for (const node of nodes.values()) {
       if (node.data.parentClassId != null && node.data.parentClassId !== '') containmentEdge(node.data.parentClassId, node.id);
@@ -140,17 +186,44 @@ export function buildQueryIndex(snapshot) {
       if (!colors.has(child.id)) { colors.set(child.id, 1); stack.push({ id: child.id, position: 0 }); }
     }
   }
+  if ((explicitMembership || inheritDeclaredLinks) && model.hypergraph.link.length) {
+    const concrete = new Map();
+    let ancestryCount = 0;
+    for (const cls of byType.get('class')) {
+      const owners = new Set();
+      for (const {owner,applies} of classificationPaths(cls,parents,superclasses,explicitMembership)) {
+        if (++ancestryCount > 200000) fail('QUERY_LIMIT','Class-link inheritance exceeded its traversal budget.');
+        if (applies) owners.add(owner.id);
+      }
+      for (const id of owners) push(concrete,id,cls);
+    }
+    const declarations = ['classLink','mixedLink','hyperlink'].flatMap(type => byType.get(type));
+    for (const declaration of declarations) {
+      for (const source of concrete.get(declaration.sourceId) || []) {
+        for (const target of concrete.get(declaration.targetId) || []) {
+          if (source.id === declaration.sourceId && target.id === declaration.targetId) continue;
+          const record = add({ ...declaration, type:'classLink',
+            id:virtualQueryId('cl:',declaration.id,source.id,target.id), sourceId:source.id, targetId:target.id,
+            ownerName:source.name+' → '+target.name, declarationId:declaration.id,
+            declaredEndpoints:declaration.ownerName, locate:declaration },true);
+          push(outgoing,source.id,record); push(incoming,target.id,record);
+        }
+      }
+    }
+  }
   byType.set('node', [...nodes.values()]);
   byType.set('link', ['classLink', 'hyperlink', 'mixedLink'].flatMap(type => byType.get(type)));
   for (const [type, entries] of byType) byType.set(type, ordered(entries));
-  return { snapshot, byType, byIdentity, nodes, attrs, outgoing, incoming, children, parents, containmentMode };
+  return { snapshot, byType, byIdentity, nodes, attrs, outgoing, incoming, children, parents, superclasses, containmentMode };
 }
 
 export function functorCapability(name, index) {
   const definition = typeof name === 'string' && Object.hasOwn(DEFINITIONS, name) ? DEFINITIONS[name] : null;
   if (!definition) return { supported: false, reason: 'Outside the implemented structural subset.' };
+  if (name.startsWith('app.effective')) return {supported:index?.containmentMode==='explicitMembership',
+    reason:'Uses original declarations reached through explicit membership and ordinary inheritance.'};
   return { supported: true, reason: ['HATT', 'HATTOF', 'HPSC', 'HNSC', 'HINI', 'HFIN', 'HINV'].includes(name)
-    ? 'Direct hyperclass definitions in the structural adapter; inheritance correspondences are not synthesized.'
+    ? 'Uses the original hyperclass declarations. Class-link queries expose their applicable concrete endpoints.'
     : ['CONT', 'CONTN', 'CONTOF', 'HCONT', 'HCONTOF'].includes(name)
       ? index?.containmentMode === 'explicitMembership' ? 'Uses explicit membership records; presentation nesting is ignored.'
         : 'Uses declared parent/child containment in legacy structural models; no geometric inference.'
@@ -180,11 +253,15 @@ export function validateQuery(index, query) {
     let targetClassId;
     if (name === 'COUPLE') {
       const parameters = call?.parameters, target = parameters?.targetClass;
-      if (!parameters || Object.keys(parameters).some(key => key !== 'targetClass') || target?.type !== 'class' || typeof target.id !== 'string') {
+      const all = target?.all === true && Object.keys(target).length === 2;
+      if (!parameters || Object.keys(parameters).some(key => key !== 'targetClass') || target?.type !== 'class' ||
+          !(all || typeof target.id === 'string' && !Object.hasOwn(target, 'all'))) {
         throw new QueryError('INVALID_PARAMETERS', 'COUPLE requires a targetClass reference of type class.', stepIndex);
       }
-      targetClassId = target.id;
-      if (index.nodes.get(targetClassId)?.type !== 'class') throw new QueryError('UNKNOWN_ID', `Unknown target class: ${targetClassId}`, stepIndex);
+      if (!all) {
+        targetClassId = target.id;
+        if (index.nodes.get(targetClassId)?.type !== 'class') throw new QueryError('UNKNOWN_ID', `Unknown target class: ${targetClassId}`, stepIndex);
+      }
     } else if (call?.parameters && Object.keys(call.parameters).length) {
       throw new QueryError('INVALID_PARAMETERS', `${name} does not accept parameters.`, stepIndex);
     }
@@ -211,16 +288,26 @@ export function executeQuery(index, query) {
     const descendantsSeen = new Set(); let traversed = 0;
     for (const item of items) {
       let next = [];
-      if (name === 'ATT' || name === 'HATT') next = index.attrs.get(item.id) || [];
+      if (name.startsWith('app.effective')) {
+        for (const {owner,applies} of classificationPaths(item,index.parents,index.superclasses,true)) {
+          if (++traversed>200000) fail('QUERY_LIMIT','Effective metadata exceeded its traversal budget.');
+          if (!applies || descendantsSeen.has(owner.id)) continue;
+          descendantsSeen.add(owner.id);
+          const sets=step.type==='classAttribute' || step.type==='hyperattribute' ? [index.attrs] : [index.outgoing,index.incoming];
+          for (const set of sets) for (const record of set.get(owner.id)||[]) {
+            if (record.type===step.type && !record.declarationId) next.push(record);
+          }
+        }
+      } else if (name === 'ATT' || name === 'HATT') next = index.attrs.get(item.id) || [];
       else if (name === 'ATTOF' || name === 'HATTOF') next = [index.nodes.get(item.ownerId)];
-      else if (['PSC', 'HPSC', 'NSC', 'HNSC', 'COUPLE'].includes(name)) {
-        const incoming = ['NSC', 'HNSC'].includes(name);
+      else if (['PSC', 'HPSC', 'NSC', 'HNSC', 'COUPLE', 'app.outgoingMixed', 'app.incomingMixed'].includes(name)) {
+        const incoming = ['NSC', 'HNSC', 'app.incomingMixed'].includes(name);
         next = (incoming ? index.incoming : index.outgoing).get(item.id) || [];
-        next = next.filter(link => link.type === step.type && (name !== 'COUPLE' || link.targetId === step.targetClassId));
-      } else if (['INI', 'HINI', 'FIN', 'HFIN'].includes(name)) {
-        let useSource = ['INI', 'HINI'].includes(name);
+        next = next.filter(link => link.type === step.type && (step.targetClassId === undefined || link.targetId === step.targetClassId));
+      } else if (['INI', 'HINI', 'FIN', 'HFIN'].includes(name) || name.startsWith('app.source') || name.startsWith('app.target')) {
+        let useSource = ['INI', 'HINI'].includes(name) || name.startsWith('app.source');
         if (item.direction === 'reverse') useSource = !useSource;
-        next = [index.nodes.get(useSource ? item.sourceId : item.targetId)];
+        next = [index.nodes.get(useSource ? item.sourceId : item.targetId)].filter(node => node.type === step.type);
       } else if (['INV', 'HINV'].includes(name)) {
         next = [{ ...item, direction: item.direction === 'reverse' ? 'forward' : 'reverse' }];
       } else if (['CONT', 'HCONT'].includes(name)) next = (index.children.get(item.id) || []).filter(child => child.type === step.type);

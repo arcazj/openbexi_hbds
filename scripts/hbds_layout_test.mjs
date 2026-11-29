@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { modelFixtureUrls } from './hbds_fixture_sources.mjs';
 
 const source = readFileSync(new URL('../js/hbds_layout.js', import.meta.url), 'utf8');
 const { optimizeModelLayout, getLayoutVisualMetrics, getAttributeColumnLayout, normalizeAttributeSpacing } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
@@ -35,9 +36,9 @@ function checkGeometry(model, context) {
 }
 
 let cases=0;
-for (const directory of ['models','test_models']) {
-  for (const file of readdirSync(new URL(`../${directory}/`,import.meta.url)).filter(f=>f.endsWith('.json'))) {
-    const original=JSON.parse(readFileSync(new URL(`../${directory}/${file}`,import.meta.url),'utf8'));
+for (const fixtureUrl of modelFixtureUrls()) {
+    const file=fixtureUrl.pathname.split('/').pop();
+    const original=JSON.parse(readFileSync(fixtureUrl,'utf8'));
     if (!original.hypergraph?.class) continue;
     // Apply the same membership normalization as the model loader.
     for (const group of original.hypergraph.class.filter(n=>n.type==='hyperclass')) {
@@ -61,7 +62,6 @@ for (const directory of ['models','test_models']) {
       firstByAlgorithm.set(algorithm,geometry);
       cases++;
     }
-  }
 }
 
 const chain={hypergraph:{class:['a','b','c'].map(id=>({id,name:id,attributes:[]})),link:[
@@ -77,7 +77,7 @@ const empty={hypergraph:{class:[],link:[]}};
 for (const algorithm of ['radial','hierarchy','grid']) optimizeModelLayout(empty,algorithm);
 console.log(`PASS layout containment, full footprints, model preservation, and stability: ${cases} model/layout cases; directed and cyclic graphs`);
 
-const timeline=JSON.parse(readFileSync(new URL('../models/openbexi_timeline.json',import.meta.url),'utf8'));
+const timeline=JSON.parse(readFileSync(new URL('../tests_and_integration/fixtures/legacy_models/openbexi_timeline.json',import.meta.url),'utf8'));
 for (const algorithm of ['grid','radial','hierarchy']) {
   const defaults=clone(timeline), explicitOff=clone(timeline), separated=clone(timeline);
   delete defaults.metadata.layout.separateLinks;

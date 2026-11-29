@@ -3,7 +3,7 @@
 Build and explore **Hypergraph-Based Data Structures (HBDS)** in your browser.
 Model classes, nested hyperclasses, attributes, and relationships in 2-D or 3-D.
 
-**Version 2.7** · [Downloads and release notes](https://github.com/arcazj/openbexi_hbds/releases/tag/v2.7) · [Live demo](https://arcazj.github.io/openbexi_hbds/index.html)
+**Version 2.7.1** · [Downloads and release notes](https://github.com/arcazj/openbexi_hbds/releases/tag/v2.7.1) · [Live demo](https://arcazj.github.io/openbexi_hbds/index.html)
 
 ## Examples
 
@@ -12,9 +12,13 @@ columns and separated links. Viewer controls are hidden for clarity.
 
 ### OpenBEXI Timeline
 
-The Timeline domain model connects users, filters, presentation models, sources,
+The archived Timeline domain model connected users, filters, presentation models, sources,
 records, namespaces, and shared rendering. [Model and source mapping](doc/OPENBEXI_TIMELINE_MODEL.md)
 and [complete application recreation prompt](prompts/openbexi_timeline_prompt.MD).
+
+The [GEO model](HBDS/openbexi_geo/openbexi_geo.json) covers earthquake and volcano data,
+workspace configuration, filters, catalogs, users, and shared display settings.
+See its [diagrams, source coverage, and validation](doc/geo/README.md).
 
 ### Satellite World Simple Structure
 
@@ -26,14 +30,14 @@ and dataset provenance. [Model and source mapping](doc/SATELLITE_MODEL_SOURCES.m
 ### Transportation Links
 
 Classes and relationships in a transportation network.
-[Open the model JSON](models/transportation_links.json).
+[Open the model JSON](HBDS/transportation_links/transportation_links.json).
 
 ![Transportation Links HBDS diagram](pictures/transportation_links.png)
 
 ## Features
 
 - **Models, Edit, Tests, and Query:** browse examples, edit models, run visual scenarios, and query the entire current model.
-- **Structural queries:** use 21 canonical legacy functors over classes, hyperclasses, attributes, containment, and links. Browse the full 141-functor reference with source pages and availability. See the [query workflow and mapping](doc/HBDS_SUPPORT_MATRIX.md#structural-query-workspace).
+- **Query** opens a Meta Query Builder for diagram and saved metadata, and an Instance Query Builder for saved objects and values. Choose **COUPLE** with a source class and a target class or **All classes**. Choose **OBJ** and a class to browse objects inside that class. Both builders offer compatible next steps. [Functor inputs and worked examples](doc/HBDS_SUPPORT_MATRIX.md#functor-inputs-and-source-review)
 - **Automatic layout:** Grid, Radial, and Hierarchy with nested groups, readable names, and routed links.
 - **Link separation:** **Separates links** is on by default; turn it off to use legacy spacing.
 - **Attribute columns:** one connector to the first attribute, larger text, and compact spacing adjustable in the 2D attribute inspector.
@@ -44,8 +48,9 @@ Classes and relationships in a transportation network.
 
 ## Quick start
 
-**Windows 10 / 11:** download the [x64 installer](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7/openbexi-hbds-2.7-windows-x64-setup.exe)
-or [ARM64 installer](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7/openbexi-hbds-2.7-windows-arm64-setup.exe).
+**Windows 10 / 11:** download the [x64 installer](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-x64-setup.exe)
+or [ARM64 installer](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-arm64-setup.exe).
+Portable downloads are also available for [x64](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-x64-portable.zip) and [ARM64](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-arm64-portable.zip).
 Python and browser libraries are included. The installers are unsigned.
 See [installation, data storage, upgrades and removal](doc/WINDOWS_INSTALLATION.md).
 Commercial use requires an agreement unless a documented free-use exemption applies.
@@ -61,7 +66,7 @@ python3 server.py --port 8010
 ```
 
 Open **http://127.0.0.1:8010/**. Choose **Models** to browse, **Edit** to work with
-`models/`, or **Tests** for `test_models/`. Use **Fit Model**, the mouse wheel to
+registered `HBDS/` structures, or **Tests** for `test_models/`. Use **Fit Model**, the mouse wheel to
 zoom, and right-click drag to pan. **Help** contains the full user guide.
 
 **Query**, between Tests and Help, uses the selected diagram, including unsaved
@@ -78,13 +83,13 @@ results refresh when the inputs are complete. Functor descriptions remain visibl
 below the selectors as well as in tooltips. Shared compact controls and soft section
 colors keep Models, Edit, Tests, Query, and Help consistent. Results show Type, Name, and Locate,
 with 25/50/100-row pages.
-**Locate** and **Locate all** apply fluorescent yellow text and link highlights
-without moving or zooming the diagram. Locate all follows the Results filter
-across every page; name tooltips provide identifiers and paths.
+Query automatically highlights every matching Meta result in fluorescent yellow,
+including matches on other pages. Filtering updates the highlights. Use **Locate**
+on a row to highlight one element. Both actions preserve the diagram's pan and zoom.
 Model changes refresh results automatically; Query preserves the editor and its undo history. The connection
 indicator and square tree toggle sit together at the upper left.
 
-The server saves models with revision checks and timestamped backups. It binds
+The server saves production structures as revision-bound database snapshots under `HBDS/`, with recoverable immutable generations. `HBDS/structures_manifest.json` is the production catalog; `test_models/` remains independent. It binds
 to localhost and is intended for a trusted workstation. For viewing and local
 JSON downloads without API writes or collaboration, add `--static-only`.
 
@@ -111,10 +116,19 @@ Edge or Chrome installed:
 python3 -B scripts/check_project.py
 ```
 
-Use `--skip-browser` for helper/server checks. Browser dependencies are bundled
-locally; AI provider tests use mocks. See the [testing guide](Test_and_Integration.md)
-for individual suites. Contributions are welcome through pull requests with
-relevant validation results.
+This compatible command runs the central [qualification framework](tests_and_integration/README.md).
+Use `py -B tests_and_integration/scripts/run.py --profile quick` for deterministic
+source checks, or `--profile full` for server, browser, functor and three-user
+collaboration qualification. Install schema test dependencies with
+`py -m pip install -r tests_and_integration/requirements.txt`.
+
+Reports and per-case evidence are saved under `tests_and_integration/reports/`.
+`--skip-browser` runs a partial helper/server qualification. Browser dependencies
+are bundled locally and AI provider tests use mocks. See the
+[coverage matrix](tests_and_integration/qualification_matrix.md),
+[operational prompts](tests_and_integration/prompts/), and
+[testing guide](Test_and_Integration.md) for individual suites and native release gates.
+Contributions are welcome through pull requests with relevant validation results.
 
 ## License
 

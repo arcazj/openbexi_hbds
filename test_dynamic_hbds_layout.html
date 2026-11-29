@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HBDS Lab</title>
-  <link rel="stylesheet" href="css/style.css?v=release-2.7">
-  <link rel="stylesheet" href="css/test_dynamic_hbds_layout.css?v=release-2.7-query1">
+  <link rel="stylesheet" href="css/style.css?v=release-2.7.1">
+  <link rel="stylesheet" href="css/test_dynamic_hbds_layout.css?v=release-2.7.1-query1">
   <link rel="stylesheet" href="css/hbds_query_diagram.css?v=query-panel-v2">
   <link rel="stylesheet" href="css/hbds_panels.css?v=panels-v1">
   <script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/examples/jsm/"}}</script>
 </head>
-<body>
+<body class="hbds-editor">
   <main id="container">
     <div id="canvas-model-title" aria-live="polite"></div>
     <div id="diagram-viewport" aria-label="HBDS diagram"></div>
@@ -83,12 +83,7 @@
   </section>
 
   <aside id="dynamic-test-panel" aria-label="HBDS dynamic controls">
-    <header class="panel-header">
-      <div class="panel-title-row">
-        <div class="eyebrow">HBDS Lab</div>
-        <div id="validation-status" class="status-chip validation-status" hidden aria-live="polite"></div>
-      </div>
-    </header>
+    <div id="validation-status" class="status-chip validation-status" hidden aria-live="polite"></div>
 
     <div class="stats-grid" aria-label="Model statistics">
       <div class="stat"><span class="stat-value" id="stat-hyperclass-count">0</span><span class="stat-label" id="stat-hyperclass-label">hyperclasses</span></div>
@@ -100,6 +95,7 @@
     <section class="control-group" data-default-open="true" data-section="scenario-suite">
       <div class="section-title">Scenario Suite</div>
       <button id="run-scenario-suite-button" type="button" class="quiet">Run Scenario Suite</button>
+      <button id="run-functor-suite-button" type="button" class="quiet">Run Functors Suite</button>
       <div id="scenario-status" class="status-chip">Scenario suite idle</div>
     </section>
 
@@ -391,6 +387,6 @@
     </div>
   </div>
 
-<script type="module" src="./js/test_dynamic_hbds_layout.js?v=release-2.7-query-panel2"></script>
+<script type="module" src="./js/test_dynamic_hbds_layout.js?v=release-2.7.1-query-panel2"></script>
 </body>
 </html>

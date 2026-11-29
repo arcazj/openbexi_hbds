@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_grant_namespace:obgeo_grant:obgeo_namespace",
+  "classLinkId": "obgeo_link_grant_namespace",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

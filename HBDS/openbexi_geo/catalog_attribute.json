@@ -1,0 +1,307 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_catalog_attr",
+  "classId": "obgeo_catalog_attr",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_0",
+      "name": "earthquake: alert",
+      "attributes": {
+        "field": "alert",
+        "seen": 9468,
+        "distinct": 4
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_1",
+      "name": "earthquake: cdi",
+      "attributes": {
+        "field": "cdi",
+        "seen": 9468,
+        "distinct": 30
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_10",
+      "name": "earthquake: rms",
+      "attributes": {
+        "field": "rms",
+        "seen": 9468,
+        "distinct": 266
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_11",
+      "name": "earthquake: sig",
+      "attributes": {
+        "field": "sig",
+        "seen": 9468,
+        "distinct": 272
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_12",
+      "name": "earthquake: sources",
+      "attributes": {
+        "field": "sources",
+        "seen": 9468,
+        "distinct": 59
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_13",
+      "name": "earthquake: status",
+      "attributes": {
+        "field": "status",
+        "seen": 9468,
+        "distinct": 2
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_14",
+      "name": "earthquake: tsunami",
+      "attributes": {
+        "field": "tsunami",
+        "seen": 9468,
+        "distinct": 2
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_15",
+      "name": "earthquake: type",
+      "attributes": {
+        "field": "type",
+        "seen": 9468,
+        "distinct": 6
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_16",
+      "name": "earthquake: types",
+      "attributes": {
+        "field": "types",
+        "seen": 9468,
+        "distinct": 54
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_17",
+      "name": "earthquake: tz",
+      "attributes": {
+        "field": "tz",
+        "seen": 9468,
+        "distinct": 1
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_2",
+      "name": "earthquake: felt",
+      "attributes": {
+        "field": "felt",
+        "seen": 9468,
+        "distinct": 41
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_3",
+      "name": "earthquake: gap",
+      "attributes": {
+        "field": "gap",
+        "seen": 9468,
+        "distinct": 328
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_4",
+      "name": "earthquake: geometry.type",
+      "attributes": {
+        "field": "geometry.type",
+        "seen": 9468,
+        "distinct": 1
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_5",
+      "name": "earthquake: mag",
+      "attributes": {
+        "field": "mag",
+        "seen": 9468,
+        "distinct": 486
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_6",
+      "name": "earthquake: magType",
+      "attributes": {
+        "field": "magType",
+        "seen": 9468,
+        "distinct": 9
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_7",
+      "name": "earthquake: mmi",
+      "attributes": {
+        "field": "mmi",
+        "seen": 9468,
+        "distinct": 145
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_8",
+      "name": "earthquake: net",
+      "attributes": {
+        "field": "net",
+        "seen": 9468,
+        "distinct": 15
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_attributes_9",
+      "name": "earthquake: nst",
+      "attributes": {
+        "field": "nst",
+        "seen": 9468,
+        "distinct": 175
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_0",
+      "name": "volcano: alertLevel",
+      "attributes": {
+        "field": "alertLevel",
+        "seen": 169,
+        "distinct": 4
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_1",
+      "name": "volcano: colorCode",
+      "attributes": {
+        "field": "colorCode",
+        "seen": 169,
+        "distinct": 4
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_10",
+      "name": "volcano: vnum",
+      "attributes": {
+        "field": "vnum",
+        "seen": 169,
+        "distinct": 11
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_11",
+      "name": "volcano: volcCds",
+      "attributes": {
+        "field": "volcCds",
+        "seen": 81,
+        "distinct": 12
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_12",
+      "name": "volcano: volcanoCd",
+      "attributes": {
+        "field": "volcanoCd",
+        "seen": 169,
+        "distinct": 12
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_13",
+      "name": "volcano: volcanoName",
+      "attributes": {
+        "field": "volcanoName",
+        "seen": 169,
+        "distinct": 12
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_14",
+      "name": "volcano: volcanoes",
+      "attributes": {
+        "field": "volcanoes",
+        "seen": 169,
+        "distinct": 15
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_2",
+      "name": "volcano: noticeCategory",
+      "attributes": {
+        "field": "noticeCategory",
+        "seen": 169,
+        "distinct": 2
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_3",
+      "name": "volcano: noticeIdentifier",
+      "attributes": {
+        "field": "noticeIdentifier",
+        "seen": 176,
+        "distinct": 169
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_4",
+      "name": "volcano: noticeType",
+      "attributes": {
+        "field": "noticeType",
+        "seen": 176,
+        "distinct": 9
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_5",
+      "name": "volcano: notice_data",
+      "attributes": {
+        "field": "notice_data",
+        "seen": 169,
+        "distinct": 169
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_6",
+      "name": "volcano: obs",
+      "attributes": {
+        "field": "obs",
+        "seen": 176,
+        "distinct": 6
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_7",
+      "name": "volcano: obsFullname",
+      "attributes": {
+        "field": "obsFullname",
+        "seen": 169,
+        "distinct": 6
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_8",
+      "name": "volcano: synopsis",
+      "attributes": {
+        "field": "synopsis",
+        "seen": 169,
+        "distinct": 89
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_attributes_9",
+      "name": "volcano: type",
+      "attributes": {
+        "field": "type",
+        "seen": 176,
+        "distinct": 1
+      }
+    }
+  ]
+}

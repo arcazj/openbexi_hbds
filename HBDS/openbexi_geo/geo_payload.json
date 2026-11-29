@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_payload",
+  "hyperclassId": "obgeo_payload",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": []
+}

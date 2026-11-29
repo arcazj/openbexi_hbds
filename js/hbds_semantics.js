@@ -271,8 +271,14 @@ export function getEffectiveClassAttributes(modelOrIndex, classId) {
   const requestedId = cleanId(classId);
   const attributesByKey = new Map();
   const order = [];
+  const membershipIds = new Set(getEffectiveHyperclassIds(index, requestedId));
+  // Membership is semantic, including nested hyperclasses and memberships of
+  // regular ancestors. Never derive it from presentation parents or children.
+  // Definitions retain their IDs: a diamond does not create duplicate attributes,
+  // and equal names do not imply identity or an override rule.
+  const ownerIds = [...new Set([...membershipIds, ...inheritanceOrder(index, requestedId)])];
 
-  for (const ownerId of inheritanceOrder(index, requestedId)) {
+  for (const ownerId of ownerIds) {
     const node = index.classById.get(ownerId);
     const attributes = Array.isArray(node?.attributes) ? node.attributes : [];
     attributes.forEach((attribute, attributeIndex) => {
@@ -284,8 +290,10 @@ export function getEffectiveClassAttributes(modelOrIndex, classId) {
       const effectiveAttribute = {
         ...normalizedAttribute,
         declaredOnClassId: ownerId,
-        inherited: ownerId !== requestedId
+        inherited: ownerId !== requestedId,
+        membershipBased: ownerId !== requestedId && membershipIds.has(ownerId)
       };
+      if (node?.type === 'hyperclass') effectiveAttribute.declaredOnHyperclassId = ownerId;
       if (!attributesByKey.has(key)) order.push(key);
       attributesByKey.set(key, effectiveAttribute);
     });
@@ -464,6 +472,45 @@ function classEndpointCompatible(index, objectClassId, endpointClassId) {
   return getClassAncestors(index, requestedId).includes(endpointId);
 }
 
+// Only recognize explicit JSON primitive type declarations here. Descriptive
+// domain types, constraints, and value typing are outside this semantic profile.
+function primitiveAttributeTypes(attribute) {
+  const supported = new Set(['null', 'boolean', 'integer', 'number', 'string', 'array', 'object']);
+  if (typeof attribute.type !== 'string') return null;
+  const types = attribute.type.split('|').map(type => type.trim()).filter(Boolean);
+  if (!types.length || types.some(type => !supported.has(type))) return null;
+  const result = new Set(types);
+  if (result.has('number')) result.add('integer');
+  return result;
+}
+
+function validateInheritedAttributeNames(index, errors, warnings) {
+  for (const classId of index.classById.keys()) {
+    const byName = new Map();
+    for (const attribute of getEffectiveClassAttributes(index, classId)) {
+      const name = cleanId(attribute.name);
+      if (name) addToArrayMap(byName, name, attribute);
+    }
+    for (const [name, attributes] of byName) {
+      if (attributes.length < 2 || !attributes.some(attribute => attribute.inherited)) continue;
+      let incompatible = false;
+      for (let left = 0; left < attributes.length; left += 1) {
+        for (let right = left + 1; right < attributes.length; right += 1) {
+          const a = primitiveAttributeTypes(attributes[left]);
+          const b = primitiveAttributeTypes(attributes[right]);
+          if (a && b && ![...a].some(type => b.has(type))) incompatible = true;
+        }
+      }
+      const definitions = attributes.map(attribute => `${attribute.id || '(anonymous)'} on ${attribute.declaredOnClassId}`).join(', ');
+      if (incompatible) {
+        errors.push(`class ${classId} has incompatible inherited attribute types for ${JSON.stringify(name)}: ${definitions}`);
+      } else {
+        warnings.push(`class ${classId} has distinct inherited attributes named ${JSON.stringify(name)}: ${definitions}; definitions remain separate by ID`);
+      }
+    }
+  }
+}
+
 export function validateSemanticModel(model = {}) {
   const errors = [];
   const warnings = [];
@@ -555,6 +602,8 @@ export function validateSemanticModel(model = {}) {
   for (const cycle of findDirectedCycles(membershipAdjacency)) {
     errors.push(`membership cycle detected: ${cycle.join(' -> ')}`);
   }
+
+  validateInheritedAttributeNames(index, errors, warnings);
 
   objects.forEach((object, objectIndex) => {
     const owner = `hypergraph.object[${objectIndex}]`;

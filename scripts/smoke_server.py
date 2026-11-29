@@ -7,6 +7,7 @@ import io
 import json
 import os
 import queue
+import shutil
 import socket
 import subprocess
 import sys
@@ -21,14 +22,16 @@ from unittest.mock import patch
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-MODELS_DIR = ROOT_DIR / "models"
-TEST_MODELS_DIR = ROOT_DIR / "test_models"
+DATA_DIR = ROOT_DIR
+HBDS_DIR = DATA_DIR / "HBDS"
+TEST_MODELS_DIR = DATA_DIR / "test_models"
 SMOKE_MODEL_NAME = f"_server_smoke_{os.getpid()}.json"
 SMOKE_TEST_MODEL_NAME = f"_test_model_smoke_{os.getpid()}.json"
 SMOKE_MANIFEST_MODEL_NAME = f"zz_manifest_model_smoke_{os.getpid()}.json"
 SMOKE_MANIFEST_TEST_MODEL_NAME = f"zz_manifest_test_model_smoke_{os.getpid()}.json"
 STALE_MODEL_MANIFEST_VALUE = "models/zz_deleted_manifest_stale.json"
 STALE_TEST_MODEL_MANIFEST_VALUE = "test_models/zz_deleted_manifest_stale.json"
+STARTUP_TEST_MANIFEST_BYTES = None
 
 
 def get_free_port() -> int:
@@ -151,14 +154,17 @@ def write_minimal_model(path: Path) -> None:
 
 
 def refresh_manifest_files() -> None:
-    import_hbds_server().refresh_model_manifests()
+    import_hbds_server().refresh_model_manifests(include_test_models=True)
 
 
 def cleanup_smoke_model(*, refresh_manifests: bool = False) -> None:
+    store = import_hbds_server().database_store()
+    registered = {entry["name"] for entry in store.list_structures()}
+    for name in (SMOKE_MODEL_NAME, SMOKE_MANIFEST_MODEL_NAME):
+        if name in registered:
+            store.delete_model(name)
     for base_dir, model_name in (
-        (MODELS_DIR, SMOKE_MODEL_NAME),
         (TEST_MODELS_DIR, SMOKE_TEST_MODEL_NAME),
-        (MODELS_DIR, SMOKE_MANIFEST_MODEL_NAME),
         (TEST_MODELS_DIR, SMOKE_MANIFEST_TEST_MODEL_NAME),
     ):
         target = base_dir / model_name
@@ -192,10 +198,12 @@ def append_stale_manifest_entry(manifest_path: Path, stale_value: str) -> None:
 
 
 def prepare_manifest_smoke_files() -> None:
-    write_minimal_model(MODELS_DIR / SMOKE_MANIFEST_MODEL_NAME)
+    global STARTUP_TEST_MANIFEST_BYTES
+    import_hbds_server().database_store().save_model(SMOKE_MANIFEST_MODEL_NAME,
+        minimal_model_payload(label_from_file_name(SMOKE_MANIFEST_MODEL_NAME)))
     write_minimal_model(TEST_MODELS_DIR / SMOKE_MANIFEST_TEST_MODEL_NAME)
-    append_stale_manifest_entry(MODELS_DIR / "models_manifest.json", STALE_MODEL_MANIFEST_VALUE)
-    append_stale_manifest_entry(TEST_MODELS_DIR / "test_models_manifest.json", STALE_TEST_MODEL_MANIFEST_VALUE)
+    refresh_manifest_files()
+    STARTUP_TEST_MANIFEST_BYTES = (TEST_MODELS_DIR / "test_models_manifest.json").read_bytes()
 
 
 def assert_manifest_file_matches_directory(manifest_path: Path, base_dir: Path, scope: str, stale_value: str) -> None:
@@ -213,7 +221,14 @@ def assert_manifest_file_matches_directory(manifest_path: Path, base_dir: Path, 
 
 
 def assert_startup_manifest_sync() -> None:
-    assert_manifest_file_matches_directory(MODELS_DIR / "models_manifest.json", MODELS_DIR, "models", STALE_MODEL_MANIFEST_VALUE)
+    hbds_server = import_hbds_server()
+    registered = {entry["name"] for entry in hbds_server.database_store().list_structures()}
+    manifest = hbds_server.production_model_manifest()
+    assert_ok({item["value"] for item in manifest["models"]} == {"models/"+name for name in registered},
+              "Compatibility manifest does not match production registry")
+    assert_ok(not (DATA_DIR / "models").exists(), "Startup recreated the retired models directory")
+    assert_ok((TEST_MODELS_DIR / "test_models_manifest.json").read_bytes() == STARTUP_TEST_MANIFEST_BYTES,
+              "Server startup rewrote the Tests manifest")
     assert_manifest_file_matches_directory(
         TEST_MODELS_DIR / "test_models_manifest.json",
         TEST_MODELS_DIR,
@@ -226,20 +241,19 @@ def assert_manifest_generation_helpers() -> None:
     hbds_server = import_hbds_server()
     with tempfile.TemporaryDirectory() as tmp_dir:
         temp_root = Path(tmp_dir)
-        empty_manifest = hbds_server.build_model_manifest(temp_root / "empty_models", "models")
-        assert_ok(empty_manifest == {"models": []}, "Empty model directory did not produce an empty manifest")
-
-        model_dir = temp_root / "models"
-        write_minimal_model(model_dir / "alpha_beta.json")
-        write_minimal_model(model_dir / "TGV-fast_model.json")
-        write_minimal_model(model_dir / ".hidden.json")
-        (model_dir / "models_manifest.json").write_text('{"models":[]}\n', encoding="utf-8")
-        (model_dir / "notes.txt").write_text("not a model\n", encoding="utf-8")
-
-        manifest = hbds_server.build_model_manifest(model_dir, "models")
+        with patch.object(hbds_server, "DATA_DIR", temp_root):
+            empty_manifest = hbds_server.build_model_manifest(temp_root / "HBDS", "models")
+            assert_ok(empty_manifest == {"models": []}, "Empty registry did not produce an empty manifest")
+            store = hbds_server.database_store()
+            for name in ("alpha_beta.json", "TGV-fast_model.json"):
+                store.save_model(name, minimal_model_payload(label_from_file_name(name)))
+            # Valid JSON is not a structure until registered with a manifest.
+            write_minimal_model(temp_root / "HBDS" / "unregistered.json")
+            write_minimal_model(temp_root / "HBDS" / ".hidden.json")
+            manifest = hbds_server.build_model_manifest(temp_root / "HBDS", "models")
         by_value = {item["value"]: item for item in manifest["models"]}
         expected_values = {"models/alpha_beta.json", "models/TGV-fast_model.json"}
-        assert_ok(set(by_value) == expected_values, "Manifest helper did not include exactly the visible JSON model files")
+        assert_ok(set(by_value) == expected_values, "Manifest helper did not include exactly the registered structures")
         assert_ok(by_value["models/alpha_beta.json"]["label"] == "alpha beta", "Underscore label conversion failed")
         assert_ok(by_value["models/TGV-fast_model.json"]["label"] == "TGV fast model", "Dash label conversion failed")
         assert_ok(
@@ -247,7 +261,7 @@ def assert_manifest_generation_helpers() -> None:
             "Generated description did not match label",
         )
 
-        manifest_path = temp_root / "models_manifest.json"
+        manifest_path = temp_root / "compatibility_manifest.json"
         manifest_path.write_text(
             json.dumps({"models": [{"value": "models/deleted.json", "label": "deleted", "description": "deleted"}]}, indent=2) + "\n",
             encoding="utf-8",
@@ -325,9 +339,9 @@ def assert_revision_guards(base_url: str) -> None:
             request_json(base_url, endpoint, expected=(404,))
         finally:
             request_json(base_url, endpoint, method="DELETE", expected=(200, 404))
-            backup_dir = (MODELS_DIR if scope == "models" else TEST_MODELS_DIR) / ".backups"
-            for backup in backup_dir.glob(f"{Path(name).stem}.*.bak.json"):
-                backup.unlink()
+            if scope == "test_models":
+                for backup in (TEST_MODELS_DIR / ".backups").glob(f"{Path(name).stem}.*.bak.json"):
+                    backup.unlink()
 
 
 def read_until_event(base_url: str, events: queue.Queue, target_type: str = "model.updated", query: str = "") -> None:
@@ -527,7 +541,7 @@ def assert_hardened_static_surface(base_url: str) -> None:
         "/pictures/satellite_world_simple_structure.png",
         "/pictures/transportation_links.png",
         "/models/models_manifest.json",
-        "/models/human.json",
+        "/models/class_human.json",
         "/schemas/hbds-structural-diagram-profile-v1.schema.json",
         "/schemas/hbds-semantic-profile-v2.schema.json",
         "/test_models/test_models_manifest.json",
@@ -580,7 +594,7 @@ def assert_hardened_static_surface(base_url: str) -> None:
         "/js/%2e%2e/server.py",
         "/js/%5c..%5cserver.py",
         "/%2e%2e/server.py",
-        "/models/human.json/",
+        "/models/class_human.json/",
     )
     for path in denied_paths:
         for method in ("GET", "HEAD"):
@@ -609,11 +623,11 @@ def wait_for_static_server(base_url: str, process: subprocess.Popen) -> None:
 
 def assert_static_only_mode() -> None:
     watched_paths = (
-        MODELS_DIR / "models_manifest.json",
+        HBDS_DIR / "structures_manifest.json",
         TEST_MODELS_DIR / "test_models_manifest.json",
-        ROOT_DIR / ".codex_server_out.log",
-        ROOT_DIR / ".codex_server_err.log",
-        ROOT_DIR / ".codex_server_access.log",
+        DATA_DIR / ".codex_server_out.log",
+        DATA_DIR / ".codex_server_err.log",
+        DATA_DIR / ".codex_server_access.log",
     )
 
     def file_metadata(path: Path) -> tuple[bool, int, int]:
@@ -895,7 +909,9 @@ def main() -> int:
         semantic_payload["metadata"]["semanticVersion"] = 1
         semantic_payload["hypergraph"] = {
             "class": [
-                {"id": "semantic_entity", "type": "hyperclass", "attributes": []},
+                {"id": "semantic_entity", "type": "hyperclass", "attributes": [
+                    {"id": "semantic_namespace", "name": "namespace", "type": "string"}
+                ]},
                 {"id": "semantic_source", "type": "class", "attributes": [{"id": "semantic_label", "name": "label"}]},
                 {"id": "semantic_target", "type": "class", "attributes": []},
             ],
@@ -910,7 +926,10 @@ def main() -> int:
                 {
                     "id": "semantic_source_1",
                     "classId": "semantic_source",
-                    "attributeValues": [{"attributeId": "semantic_label", "value": "Source"}],
+                    "attributeValues": [
+                        {"attributeId": "semantic_label", "value": "Source"},
+                        {"attributeId": "semantic_namespace", "value": "geo"},
+                    ],
                 },
                 {"id": "semantic_target_1", "classId": "semantic_target", "attributeValues": []},
             ],
@@ -930,10 +949,14 @@ def main() -> int:
             payload=semantic_payload,
         )
         assert_ok(semantic_saved.get("ok") is True, "Semantic model was not saved")
-        semantic_reloaded = request_json(base_url, f"/api/models/{SMOKE_MODEL_NAME}")
+        semantic_reloaded = request_json(base_url, f"/api/models/{SMOKE_MODEL_NAME}/database")
         semantic_hypergraph = semantic_reloaded.get("model", {}).get("hypergraph", {})
         assert_ok(len(semantic_hypergraph.get("object", [])) == 2, "Semantic objects were not preserved")
         assert_ok(len(semantic_hypergraph.get("objectLink", [])) == 1, "Semantic object links were not preserved")
+        assert_ok(
+            {"attributeId": "semantic_namespace", "value": "geo"} in semantic_hypergraph["object"][0]["attributeValues"],
+            "Inherited hyperattribute value was not preserved through save/reload",
+        )
         invalid_semantic_payload = json.loads(json.dumps(semantic_payload))
         invalid_semantic_payload["hypergraph"]["objectLink"][0]["targetObjectId"] = "missing_object"
         invalid_semantic = request_json(
@@ -1272,5 +1295,23 @@ def main() -> int:
     return 0
 
 
+def isolated_main() -> int:
+    global DATA_DIR, HBDS_DIR, TEST_MODELS_DIR
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+    from hbds_database import registered_assets
+    with tempfile.TemporaryDirectory(prefix="hbds-server-smoke-") as directory:
+        DATA_DIR = Path(directory).resolve()
+        HBDS_DIR = DATA_DIR / "HBDS"
+        TEST_MODELS_DIR = DATA_DIR / "test_models"
+        for source in registered_assets(ROOT_DIR):
+            target = DATA_DIR / source.relative_to(ROOT_DIR)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+        shutil.copytree(ROOT_DIR / "test_models", TEST_MODELS_DIR)
+        with patch.dict(os.environ, {"HBDS_DATA_DIR":str(DATA_DIR), "PYTHONDONTWRITEBYTECODE":"1"}):
+            return main()
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(isolated_main())

@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_dataset",
+  "classId": "obgeo_dataset",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_earthquake_dataset",
+      "name": "earthquake materialized path",
+      "attributes": {
+        "namespace": "earthquake",
+        "target_path": "/data/earthquake/yyyy/mm/dd",
+        "format": "timeline JSON",
+        "contentsInspected": false
+      }
+    },
+    {
+      "id": "obgeo_obj_volcano_dataset",
+      "name": "volcano materialized path",
+      "attributes": {
+        "namespace": "volcano",
+        "target_path": "/data/volcano/yyyy/mm/dd",
+        "format": "timeline JSON",
+        "contentsInspected": false
+      }
+    }
+  ]
+}

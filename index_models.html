@@ -4,7 +4,7 @@
     <title>HDBS Graphic Simulator</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
-    <link rel="stylesheet" href="css/style.css?v=release-2.7">
+    <link rel="stylesheet" href="css/style.css?v=release-2.7.1">
     <link rel="stylesheet" href="css/hbds_query_diagram.css?v=query-panel-v2">
     <link rel="stylesheet" href="css/hbds_panels.css?v=panels-v1">
 </head>
@@ -48,13 +48,12 @@
     import * as THREE from 'three';
     import { installQuerySource } from './js/hbds_query_bridge.js?v=panels-v1';
     import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-    import {DragControls} from 'three/addons/controls/DragControls.js';
     import {CSS2DRenderer} from 'three/addons/renderers/CSS2DRenderer.js';
-    import {updateLabelFontSizes} from './js/hbds_class.js?v=release-2.7';
-    import {updateLabelFontSizes as updateHyperClassLabelFontSizes} from './js/hbds_hyperclass_class.js?v=release-2.7';
-    import { updateLinkFontSizes, recalculateAllLinks } from './js/hbds_class_link.js?v=release-2.7';
-    import { updateLinkFontSizes as updateHyperClassLinkFontSizes } from './js/hbds_hyperclass_link.js?v=release-2.7';
-    import { getData, setData, loadAndRenderScene, saveScene, prepareSceneSnapshot, optimizeAndRefreshLayout, fitModelToCanvas, initModelOverview, updateModelOverview, setupCanvasPanControls, listAvailableModels, getSceneSettings, setSceneSettings, normalizeSceneSettings, getLayoutSettings, setLayoutSettings, getFontSettings, normalizeFontSettings, getFitQualityMetrics } from './js/hbds_model.js?v=release-2.7';
+    import {updateLabelFontSizes} from './js/hbds_class.js?v=release-2.7.1';
+    import {updateLabelFontSizes as updateHyperClassLabelFontSizes} from './js/hbds_hyperclass_class.js?v=release-2.7.1';
+    import { updateLinkFontSizes, recalculateAllLinks } from './js/hbds_class_link.js?v=release-2.7.1';
+    import { updateLinkFontSizes as updateHyperClassLinkFontSizes } from './js/hbds_hyperclass_link.js?v=release-2.7.1';
+    import { getData, setData, loadAndRenderScene, saveScene, prepareSceneSnapshot, optimizeAndRefreshLayout, fitModelToCanvas, initModelOverview, updateModelOverview, setupCanvasPanControls, listAvailableModels, getSceneSettings, setSceneSettings, normalizeSceneSettings, getLayoutSettings, setLayoutSettings, getFontSettings, normalizeFontSettings, getFitQualityMetrics, modelNeedsLayoutPlacement } from './js/hbds_model.js?v=release-2.7.1';
     import { checkServerConnection, clearServerDraft, configureClientDebug, getServerClientId, listServerDrafts, listServerModels, loadServerModel, publishServerDraft, recordClientUserAction, saveServerModel, subscribeServerEvents, trackClientFunction, isServerModelValue, modelFileNameFromValue, modelNameFromValue, serverModelValue } from './js/hbds_server_api.js?v=server-api-20260718a';
 
     const queryPreview = new URLSearchParams(location.search).get('queryPreview') === '1';
@@ -65,9 +64,9 @@
     }
 
     /* ---------- Globals ---------- */
-    let scene, camera, renderer, css2DRenderer, orbitControls, dragControls;
+    import { updateDiagramDetail } from './js/hbds_diagram_detail.js';
+    let scene, camera, renderer, css2DRenderer, orbitControls;
     let diagramGroup = new THREE.Group();
-    const draggableObjects = [];
     const LIGHT_CIRCLE_RADIUS = 16;
     const LIGHT_CIRCLE_ELEVATION = 7;
     const DEFAULT_HORIZONTAL_LIGHT_INTENSITY = 1;
@@ -92,7 +91,7 @@
     const DEBUG_STORAGE_KEY = `hbds.debug.enabled.${DEBUG_UI_NAME}`;
     const CANVAS_LOAD_PROGRESS_SHOW_AFTER_MS = 700;
     const CANVAS_LOAD_PROGRESS_LARGE_SHOW_AFTER_MS = 120;
-    const LARGE_MODEL_NAME_PATTERN = /satellite_world_complete_structure2\.json$/i;
+    const LARGE_MODEL_NAME_PATTERN = /(?:openbexi_geo|complex_hyperclass_mail_Carrier_with_links)\.json$/i;
     const DEFAULT_MODEL_FILE_NAME = 'satellite_world_simple_structure.json';
     let debugModeEnabled = readStoredDebugMode();
     let canvasLoadProgressTimer = null;
@@ -421,8 +420,8 @@
             }
             try {
                 const models = await listAvailableModels({
-                    manifestPath: 'models/models_manifest.json',
-                    modelsPath: 'models/',
+                    manifestPath: 'HBDS/structures_manifest.json',
+                    modelsPath: 'HBDS/',
                     discover: false
                 });
                 if (!models.length) {
@@ -473,7 +472,7 @@
                         model = setData(result.data.model, { context: getModelContext(), refresh: true, optimizeLayout: true });
                         updateCanvasModelTitle(result.data.metadata?.label || label);
                     } else {
-                        model = await loadAndRenderScene(modelPath, getModelContext(), { allowedBasePath: 'models/', optimizeLayout: true });
+                        model = await loadAndRenderScene(modelPath, getModelContext(), { allowedBasePath: 'HBDS/', optimizeLayout: true });
                         updateCanvasModelTitle();
                     }
                     progress.update(78, `Fitting ${label}`);
@@ -637,7 +636,7 @@
     }
 
     function bindCollaborationControls() {
-        // Models is a read-only view; collaboration UI is available only in Edit and Tests.
+        // Model updates and collaboration actions belong to Edit.
     }
 
     function getRemoteDraftList() {
@@ -1001,6 +1000,7 @@
 
     function renderSceneNow() {
         if (!renderer || !css2DRenderer || !scene || !camera) return;
+        updateDiagramDetail(diagramGroup, camera, renderer.domElement);
         renderer.render(scene, camera);
         css2DRenderer.render(scene, camera);
         window.HBDSQuerySource?.refreshHighlights();
@@ -1056,12 +1056,9 @@
             renderer,
             css2DRenderer,
             orbitControls,
-            dragControls,
             diagramGroup,
-            draggableObjects,
             setDiagramGroup: group => { diagramGroup = group; },
-            setDragControls: controls => { dragControls = controls; },
-            setupDragControls: setupViewOnlyControls,
+            setupDragControls: () => toggleView({target:document.getElementById('view-toggle')}),
             setCamera2D,
             applyModelSceneSettings,
             applyModelLayoutSettings,
@@ -1105,6 +1102,24 @@
                 layout: getLayoutSettings()
             }),
             getLabelMetrics: collectModelLabelMetrics,
+            getProjectedClassBounds: () => {
+                const result = {};
+                const {width,height} = renderer.domElement.getBoundingClientRect();
+                diagramGroup.updateMatrixWorld(true);
+                diagramGroup.traverseVisible(mesh => {
+                    if (!mesh.userData.isClassLike || !mesh.geometry) return;
+                    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+                    const {min,max}=mesh.geometry.boundingBox;
+                    const box=new THREE.Box2();
+                    for (let i=0;i<8;i++) {
+                        const p=new THREE.Vector3(i&1?max.x:min.x,i&2?max.y:min.y,i&4?max.z:min.z)
+                            .applyMatrix4(mesh.matrixWorld).project(camera);
+                        box.expandByPoint(new THREE.Vector2((1+p.x)*width/2,(1-p.y)*height/2));
+                    }
+                    result[mesh.userData.hbdsId]=[box.min.x,box.min.y,box.max.x,box.max.y];
+                });
+                return result;
+            },
             getFitQuality: () => getFitQualityMetrics(getModelContext()),
             getRenderState: () => ({
                 completedRenderCount,
@@ -1378,68 +1393,6 @@
         fontState = normalizeFontSettings(settings || getFontSettings());
     }
 
-    function setupViewOnlyControls() {
-        if (dragControls) {
-            dragControls.dispose?.();
-            dragControls = null;
-        }
-        toggleView({target: document.getElementById('view-toggle')});
-    }
-
-    function setupDragControls() {
-        dragControls = new DragControls(draggableObjects, camera, css2DRenderer.domElement); // unified target
-        dragControls.transformGroup = false;
-        let selectedObject = null;
-        let selectedOrder = 1;
-        let dragObjectsBackup = null;
-
-        const setObjectRenderOrder = (object, order) => {
-            object.traverse?.(child => {
-                if (child.isMesh || child.isLine) {
-                    child.renderOrder = order;
-                }
-            });
-        };
-
-        dragControls.addEventListener('dragstart', ev => {
-            dragObjectsBackup = dragControls.objects.slice();
-            dragControls.objects = [ev.object];
-            if (selectedObject && selectedObject !== ev.object) {
-                setObjectRenderOrder(selectedObject, 1);
-            }
-            selectedObject = ev.object;
-            selectedOrder += 1;
-            setObjectRenderOrder(selectedObject, selectedOrder);
-            orbitControls.enabled = false;
-
-            const is3D = document.getElementById('view-toggle').checked;
-            if (!is3D) {
-                ev.object.userData.dragStartZ = ev.object.position.z;
-            }
-        });
-
-        dragControls.addEventListener('drag', ev => {
-            const is3D = document.getElementById('view-toggle').checked;
-            if (!is3D && ev.object?.userData?.dragStartZ !== undefined) {
-                ev.object.position.z = ev.object.userData.dragStartZ;
-            }
-            recalculateAllLinks();
-            renderOnce();
-            updateModelOverview(getModelContext());
-        });
-
-        dragControls.addEventListener('dragend', ev => {
-            if (dragObjectsBackup) dragControls.objects = dragObjectsBackup;
-            if (ev.object?.userData) {
-                delete ev.object.userData.dragStartZ;
-            }
-            orbitControls.enabled = true;
-            updateModelOverview(getModelContext());
-            scheduleLocalDraftPublish('Moved element');
-        });
-
-        toggleView({target: document.getElementById('view-toggle')});
-    }
 
     /* ---------- Utility functions ---------- */
     function getCanvasSize() {
@@ -1475,7 +1428,6 @@
         const is3D = e.target.checked;
         orbitControls.enableRotate = is3D;
         orbitControls.enabled = true;
-        if (dragControls) dragControls.enabled = !is3D;
         if (!is3D) setCamera2D();
         updateModelOverview(getModelContext());
     }
@@ -1498,15 +1450,15 @@
 
     /* ---------- START ---------- */
     init().then(() => installQuerySource({
-        read: () => queryPreview ? (previewSource && { ...previewSource, model: getData() }) : ({ model: getData(), name: document.getElementById('model-select')?.selectedOptions[0]?.textContent || 'Current model', scope: 'models', source: 'Current Models view' }),
+        browseModels: true,
+        read: () => queryPreview ? (previewSource && { ...previewSource, model: getData() }) : ({ model: getData(), modelName: modelNameFromValue(document.getElementById('model-select')?.value), name: document.getElementById('model-select')?.selectedOptions[0]?.textContent || 'Current model', scope: 'models', source: 'Current Models view' }),
         showModel: queryPreview ? (model, source) => {
             window.HBDSQuerySource.clearHighlights();
             onResize();
-            setData(structuredClone(model), { context: getModelContext(), refresh: true, optimizeLayout: true });
+            setData(structuredClone(model), { context: getModelContext(), refresh: true, optimizeLayout: modelNeedsLayoutPlacement(model) });
             previewSource = source;
             updateCanvasModelTitle(source.name);
-            // A different model gets its own initial view. Locate only adds
-            // highlights and never changes this camera afterward.
+            // The new diagram starts with its own fitted view and return point.
             fitModelToCanvas(getModelContext(), { padding: 1.08, updateOverview: true });
             renderSceneNow();
         } : null,

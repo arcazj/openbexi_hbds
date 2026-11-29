@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_workspace",
+  "classId": "obgeo_workspace",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_workspace",
+      "name": "GEO Workspace",
+      "attributes": {
+        "schemaVersion": 1,
+        "name": "GEO_Workspace",
+        "service": "service.yml",
+        "namespace_files": [
+          "yaml/volcano_geoscience.yml",
+          "yaml/earthquake_geoscience.yml"
+        ],
+        "tabs": [
+          {
+            "enabled": true,
+            "id": "tab_volcano",
+            "namespaceId": "volcano",
+            "order": 0,
+            "title": "volcano"
+          },
+          {
+            "enabled": true,
+            "id": "tab_earthquake",
+            "namespaceId": "earthquake",
+            "order": 1,
+            "title": "earthquake"
+          }
+        ],
+        "default_namespace_id": "volcano"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_bands:obgeo_display:obgeo_band",
+  "classLinkId": "obgeo_link_bands",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_bands",
+      "id": "obgeo_ol_bands_display_band_0",
+      "sourceObjectId": "obgeo_obj_display",
+      "targetObjectId": "obgeo_obj_band_0"
+    },
+    {
+      "classLinkId": "obgeo_link_bands",
+      "id": "obgeo_ol_bands_display_band_1",
+      "sourceObjectId": "obgeo_obj_display",
+      "targetObjectId": "obgeo_obj_band_1"
+    }
+  ]
+}

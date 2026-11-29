@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_params:obgeo_display:obgeo_params",
+  "classLinkId": "obgeo_link_params",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_params",
+      "id": "obgeo_ol_params_display_params_0",
+      "sourceObjectId": "obgeo_obj_display",
+      "targetObjectId": "obgeo_obj_params_0"
+    }
+  ]
+}

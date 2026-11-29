@@ -1,0 +1,2564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hbds-typed-graph-v1.schema.json",
+  "title": "HBDS typed persistent graph version 1",
+  "description": "Representation contract, not a declaration of executable functor support. Semantic reference/cardinality/cycle checks are enforced by hbds_typed_graph.validate_typed_graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "entities",
+    "associations"
+  ],
+  "properties": {
+    "formatVersion": {
+      "const": 1
+    },
+    "structureId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requiredFeatures": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "class-inclusion",
+          "concept-mappings",
+          "embryon-provenance",
+          "group-attributes",
+          "inherited-correspondence",
+          "multilinks",
+          "o-structures",
+          "prototype-structure",
+          "typed-values"
+        ]
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/association"
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "attributeEmbryon",
+            "class",
+            "classAttribute",
+            "classEmbryon",
+            "classLink",
+            "hyperattribute",
+            "hyperattributeEmbryon",
+            "hyperclass",
+            "hyperclassEmbryon",
+            "hyperlink",
+            "hyperlinkEmbryon",
+            "linkEmbryon",
+            "mixedLink",
+            "oStructure",
+            "object",
+            "objectAttribute",
+            "objectLink",
+            "property",
+            "prototype",
+            "relation",
+            "set",
+            "structure"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structureId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "forward",
+            "reverse"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "direction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "classLink",
+                  "hyperlink",
+                  "hyperlinkEmbryon",
+                  "linkEmbryon",
+                  "mixedLink",
+                  "objectLink"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "attributeEmbryon",
+            "class",
+            "classAttribute",
+            "classEmbryon",
+            "classLink",
+            "hyperattribute",
+            "hyperattributeEmbryon",
+            "hyperclass",
+            "hyperclassEmbryon",
+            "hyperlink",
+            "hyperlinkEmbryon",
+            "linkEmbryon",
+            "mixedLink",
+            "oStructure",
+            "object",
+            "objectAttribute",
+            "objectLink",
+            "property",
+            "prototype",
+            "relation",
+            "set",
+            "structure"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "native": {
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "scalar",
+            "group",
+            "binary",
+            "multilink"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "class",
+                  "classAttribute",
+                  "classLink",
+                  "hyperattribute",
+                  "hyperclass",
+                  "hyperlink",
+                  "mixedLink",
+                  "object",
+                  "objectAttribute",
+                  "objectLink"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "native"
+            ],
+            "properties": {
+              "native": {
+                "const": true
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "native": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "association": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "source",
+        "target"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "attributeComponent",
+            "attributeCorrespondence",
+            "attributeDefinition",
+            "attributeOwner",
+            "componentObject",
+            "conceptMapping",
+            "embryonOrigin",
+            "inclusion",
+            "inverseRelation",
+            "kernel",
+            "linkComponent",
+            "linkCorrespondence",
+            "linkSource",
+            "linkTarget",
+            "oStructureComponent",
+            "objectAttributeOwner",
+            "objectClass",
+            "objectLinkDefinition",
+            "ordinaryAttributeOrigin",
+            "ordinaryInheritance",
+            "prototypeComponent",
+            "prototypeEmbryon",
+            "prototypeStructure",
+            "structureComponent",
+            "structureMember",
+            "structureOccurrence"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        },
+        "target": {
+          "$ref": "#/$defs/reference"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "attributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "attributeEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattributeEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "objectAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeCorrespondence"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeCorrespondence"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "attributeEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeDefinition"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeOwner"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "attributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeOwner"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeOwner"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "attributeOwner"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "componentObject"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "oStructure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "property"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "attributeEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "property"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "property"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "property"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattributeEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "relation"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "relation"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "relation"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "relation"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "relation"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "set"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "set"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "set"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "conceptMapping"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "set"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "embryonOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "attributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "embryonOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "embryonOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattributeEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperattribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "embryonOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "embryonOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "embryonOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inclusion"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inverseRelation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inverseRelation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inverseRelation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inverseRelation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inverseRelation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "inverseRelation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "kernel"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "oStructure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkCorrespondence"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkCorrespondence"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkSource"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlinkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "linkEmbryon"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "linkTarget"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "oStructureComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "oStructure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "oStructure"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "objectAttributeOwner"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "objectClass"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "objectLinkDefinition"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "objectLinkDefinition"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperlink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "objectLinkDefinition"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "mixedLink"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "ordinaryAttributeOrigin"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "ordinaryInheritance"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "prototypeComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "prototype"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "prototype"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "prototypeEmbryon"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "prototype"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "classEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "prototypeEmbryon"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "prototype"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclassEmbryon"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "prototypeStructure"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "prototype"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "structure"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "structureComponent"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "structure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "structure"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "structureMember"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "structure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "structureMember"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "structure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "structureOccurrence"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "structure"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "oStructure"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "enum": [
+                  "attributeComponent",
+                  "linkComponent"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "position"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "position"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "typedValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "value"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "null"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "value"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "boolean"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "value"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "string"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "value"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "integer"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^(0|-[1-9][0-9]*|[1-9][0-9]*)$",
+              "maxLength": 10000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "value"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "float"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$",
+              "maxLength": 10000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "numerator",
+            "denominator"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "rational"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "numerator": {
+              "type": "string",
+              "pattern": "^(0|-[1-9][0-9]*|[1-9][0-9]*)$",
+              "maxLength": 10000
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^(0|-[1-9][0-9]*|[1-9][0-9]*)$",
+              "maxLength": 10000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "real",
+            "imaginary"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "complex"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "real": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$",
+              "maxLength": 10000
+            },
+            "imaginary": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$",
+              "maxLength": 10000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "real",
+            "imaginary"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "gaussianComplex"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "real": {
+              "type": "string",
+              "pattern": "^(0|-[1-9][0-9]*|[1-9][0-9]*)$",
+              "maxLength": 10000
+            },
+            "imaginary": {
+              "type": "string",
+              "pattern": "^(0|-[1-9][0-9]*|[1-9][0-9]*)$",
+              "maxLength": 10000
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "components"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "quaternion"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "components": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$",
+                "maxLength": 10000
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "components"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "octonion"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "components": {
+              "type": "array",
+              "minItems": 8,
+              "maxItems": 8,
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?$",
+                "maxLength": 10000
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "items"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "list"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typedValue"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "members"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "group"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "attribute",
+                  "value"
+                ],
+                "properties": {
+                  "attribute": {
+                    "$ref": "#/$defs/reference"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/typedValue"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "encodingId",
+            "payload"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "fuzzy"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "encodingId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "payload": {
+              "$ref": "#/$defs/jsonValue"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "shape",
+            "components"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "vector"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxItems": 1
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typedValue"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "shape",
+            "components"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "matrix"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "maxItems": 2
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typedValue"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "encoding",
+            "domain",
+            "shape",
+            "components"
+          ],
+          "properties": {
+            "encoding": {
+              "const": "hbds-value-v1"
+            },
+            "domain": {
+              "const": "tensor"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/typedValue"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "jsonValue": {
+      "oneOf": [
+        {
+          "type": [
+            "null",
+            "boolean",
+            "string",
+            "number"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      ]
+    }
+  }
+}

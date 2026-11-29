@@ -1,2 +1,7 @@
 # Preserve upstream browser dependencies exactly, including their whitespace.
 js/vendor/** -text -whitespace linguist-vendored
+
+# Database checksums pin exact stored bytes across Windows/Linux checkouts.
+HBDS/** -text whitespace=cr-at-eol
+HBDS/**/*.gz -diff
+migration_archives/** -text

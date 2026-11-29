@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_uses_service:obgeo_workspace:obgeo_service",
+  "classLinkId": "obgeo_link_uses_service",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_uses_service",
+      "id": "obgeo_ol_uses_service_workspace_service",
+      "sourceObjectId": "obgeo_obj_workspace",
+      "targetObjectId": "obgeo_obj_service"
+    }
+  ]
+}

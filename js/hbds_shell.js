@@ -11,11 +11,12 @@ const connectionValue = document.getElementById('connection-value');
 const appVersion = document.getElementById('app-version');
 const viewButtons = Array.from(document.querySelectorAll('.mode-button[data-view]'));
 const helpSections = Array.from(document.querySelectorAll('.help-section'));
-const HBDS_APP_VERSION = '2.7';
+const HBDS_APP_VERSION = '2.7.1';
 let activeView = 'models';
 let sourceView = 'models';
 let queryReady = false;
 let snapshotSerial = '', snapshotTicket = 0, pendingSnapshot = false;
+let pendingClassQuery = null;
 let queryModels = [], selectedQueryModel = '@current', queryModelRequest = 0, queryModelsRequest = 0;
 let queryModelLoading = false, previewReady = null, resolvePreview = null;
 let requestedQueryModel = '@current';
@@ -23,21 +24,22 @@ let serverConnectionState = 'not_connected';
 let serverConnectionPollTimer = null;
 const views = {
   models: {
-    src: 'index_models.html?embeddedShell=1&appVersion=release-2.7',
+    src: 'index_models.html?embeddedShell=1&appVersion=release-2.7.1',
     title: 'HBDS Models view'
   },
   edit: {
-    src: 'test_dynamic_hbds_layout.html?embeddedShell=1&modelsPath=models/&manifestPath=models/models_manifest.json&appVersion=release-2.7',
+    src: 'test_dynamic_hbds_layout.html?embeddedShell=1&scope=models&modelsPath=HBDS/&manifestPath=HBDS/structures_manifest.json&appVersion=release-2.7.1',
     title: 'HBDS Edit view'
   },
   tests: {
-    src: 'test_dynamic_hbds_layout.html?embeddedShell=1&modelsPath=test_models/&manifestPath=test_models/test_models_manifest.json&appVersion=release-2.7',
+    src: 'test_dynamic_hbds_layout.html?embeddedShell=1&modelsPath=test_models/&manifestPath=test_models/test_models_manifest.json&appVersion=release-2.7.1',
     title: 'HBDS Tests view'
   }
 };
 appVersion.textContent = `v${HBDS_APP_VERSION}`;
 
 function setServerConnectionState(state) {
+  const wasConnected = serverConnectionState === 'connected';
   serverConnectionState = state === 'connected' || state === 'connecting' ? state : 'not_connected';
   const labels = {
     not_connected: 'Not connected',
@@ -50,6 +52,10 @@ function setServerConnectionState(state) {
   connectionValue.textContent = labels[serverConnectionState];
   connectionIcon.src = serverConnectionState === 'connected' ? 'icons/power_green.png' : 'icons/power_red.png';
   window.HBDS_SERVER_STATE = serverConnectionState;
+  const connected = serverConnectionState === 'connected';
+  if (activeView === 'query' && queryReady && wasConnected !== connected) {
+    sendQueryMessage({type:'hbds-query-connection', connected});
+  }
   broadcastServerConnectionState();
 }
 
@@ -81,6 +87,8 @@ function startServerConnectionPolling() {
 }
 
 function selectView(name, options = {}) {
+  if (name !== 'help') document.body.dataset.workspace = name;
+  if (activeView==='tests' && name!=='tests') frame.contentWindow?.dispatchEvent(new Event('hbds-leave-tests'));
   if (name === 'help') {
     viewButtons.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.view === 'help'));
@@ -106,6 +114,7 @@ function selectView(name, options = {}) {
     if (!options.skipHash) history.replaceState(null, '', '#query');
     return;
   }
+  pendingClassQuery = null;
   queryFrame.hidden = true;
   ++queryModelRequest;
   queryModelLoading = false;
@@ -159,6 +168,9 @@ function querySourceApi() {
   return selectedQueryModel === '@current' ? sourceApi() : previewFrame.contentWindow?.HBDSQuerySource;
 }
 function showQueryPreview(show) {
+  const hiddenSource=show ? sourceApi() : previewFrame.contentWindow?.HBDSQuerySource;
+  hiddenSource?.cancelCameraMotion?.();
+  hiddenSource?.instances?.({open:false});
   previewFrame.hidden = !show;
   document.body.classList.toggle('query-preview', show);
   frame.inert = show;
@@ -203,7 +215,9 @@ async function selectQueryModel(value) {
     return;
   }
   const request = ++queryModelRequest;
+  querySourceApi()?.cancelCameraMotion?.();
   querySourceApi()?.clearHighlights();
+  querySourceApi()?.instances?.({open:false});
   queryModelLoading = true;
   requestedQueryModel = value;
   sendQueryMessage({ type: 'hbds-query-waiting' });
@@ -215,14 +229,15 @@ async function selectQueryModel(value) {
     return;
   }
   try {
-    const model = await loadQueryModel(entry);
+    let savedRevision;
+    const model = await loadQueryModel(entry, revision=>{savedRevision=revision;});
     if (request !== queryModelRequest || activeView !== 'query') return;
     const preview = await ensurePreview();
     if (request !== queryModelRequest || activeView !== 'query') return;
     showQueryPreview(true);
     try {
-      preview.showModel(model, { name: entry.label, scope: entry.scope, view: entry.scope === 'models' ? 'models' : 'tests',
-        source: 'Query model preview', selectionKey: value });
+      preview.showModel(model, { name: entry.label, modelName: entry.name, scope: entry.scope, view: entry.scope === 'models' ? 'models' : 'tests',
+        source: 'Query model preview', selectionKey: value, savedRevision });
     } catch (error) {
       selectedQueryModel = '@current'; showQueryPreview(false); throw error;
     }
@@ -256,11 +271,33 @@ function sendSnapshot() {
   snapshotTicket += 1;
   sendModelChoices();
   sendQueryMessage({ type: 'hbds-query-snapshot', ticket: snapshotTicket, source: {
-    ...source, view: selectedQueryModel === '@current' ? sourceView : source.view, selectionKey: selectedQueryModel
+    ...source, view: selectedQueryModel === '@current' ? sourceView : source.view, selectionKey: selectedQueryModel,
+    serverConnected: serverConnectionState === 'connected'
   } });
+  if (pendingClassQuery) {
+    if (pendingClassQuery.model===(source.modelName||source.name))
+      sendQueryMessage({type:'hbds-query-node-selected',ticket:snapshotTicket,id:pendingClassQuery.id});
+    pendingClassQuery=null;
+  }
 }
 window.addEventListener('message', event => {
   if (event.origin !== location.origin) return;
+  if (event.data?.type==='hbds-diagram-class' && ['models','query'].includes(activeView) && !queryModelLoading) {
+    const activeFrame=selectedQueryModel==='@current'?frame:previewFrame;
+    if (event.source!==activeFrame.contentWindow) return;
+    const source=querySourceApi()?.read(), {id,model}=event.data;
+    if (!source || model!==(source.modelName||source.name)) return;
+    const node=source.model.hypergraph.class.find(n=>String(n.id)===id);
+    if (!node || (node.type!=='hyperclass' && source.scope!=='models')) return;
+    if (activeView==='models') { pendingClassQuery={id,model};selectView('query'); }
+    else if (!queryReady || sourceSerial(source)!==snapshotSerial) { pendingClassQuery={id,model};sendSnapshot(); }
+    else sendQueryMessage({type:'hbds-query-node-selected',ticket:snapshotTicket,id});
+    return;
+  }
+  if (activeView === 'query' && ['hbds-instance-selected','hbds-instance-revision'].includes(event.data?.type) && event.data.ticket === snapshotTicket &&
+      event.source === (selectedQueryModel === '@current' ? frame : previewFrame).contentWindow) {
+    sendQueryMessage({type:event.data.type,ticket:snapshotTicket,revision:event.data.revision,ref:event.data.ref}); return;
+  }
   if (event.source === previewFrame.contentWindow && event.data?.type === 'hbds-query-source-ready') {
     resolvePreview?.(previewFrame.contentWindow.HBDSQuerySource);
     resolvePreview = null;
@@ -273,6 +310,13 @@ window.addEventListener('message', event => {
     return;
   }
   if (event.source !== queryFrame.contentWindow) return;
+  if (activeView==='query' && !queryModelLoading && event.data.ticket===snapshotTicket) {
+    if (event.data.type==='hbds-query-focus') { querySourceApi()?.focus(event.data.ids,event.data.options); return; }
+    if (event.data.type==='hbds-query-restore') { querySourceApi()?.restoreCamera(); return; }
+  }
+  if (event.data?.type === 'hbds-instance-diagram' && activeView === 'query' && !queryModelLoading && event.data.ticket === snapshotTicket) {
+    querySourceApi()?.instances?.({...event.data.payload,ticket:snapshotTicket}); return;
+  }
   if (event.data?.type === 'hbds-query-ready') { queryReady = true; if (activeView === 'query') sendSnapshot(); }
   if (event.data?.type === 'hbds-query-select-model') selectQueryModel(event.data.value);
   if (event.data?.type === 'hbds-query-refresh') sendSnapshot();

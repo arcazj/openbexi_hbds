@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_profile_user:obgeo_profile:obgeo_user",
+  "classLinkId": "obgeo_link_profile_user",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_profile_user",
+      "id": "obgeo_ol_profile_user_profile_0_user_local_user_1",
+      "sourceObjectId": "obgeo_obj_profile_0",
+      "targetObjectId": "obgeo_obj_user_local_user_1"
+    }
+  ]
+}

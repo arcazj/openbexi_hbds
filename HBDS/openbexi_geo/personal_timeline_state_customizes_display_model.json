@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_profile_model:obgeo_timeline_profile:obgeo_display",
+  "classLinkId": "obgeo_link_profile_model",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_profile_model",
+      "id": "obgeo_ol_profile_model_profile_0_timeline_0_display",
+      "sourceObjectId": "obgeo_obj_profile_0_timeline_0",
+      "targetObjectId": "obgeo_obj_display"
+    }
+  ]
+}

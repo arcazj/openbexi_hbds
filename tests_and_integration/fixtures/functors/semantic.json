@@ -1,0 +1,29 @@
+{
+  "metadata":{"semanticVersion":1,"name":"Synthetic inheritance diamond"},
+  "hypergraph":{
+    "class":[
+      {"id":"outer","type":"hyperclass","attributes":[{"id":"common","name":"common","type":"string"}]},
+      {"id":"left","type":"hyperclass","attributes":[{"id":"leftValue","name":"leftValue","type":"string"}]},
+      {"id":"right","type":"hyperclass","attributes":[{"id":"rightValue","name":"rightValue","type":"number"}]},
+      {"id":"visual","type":"hyperclass","attributes":[{"id":"visualValue","name":"visualValue"}],"children":["child"]},
+      {"id":"base","attributes":[{"id":"baseValue","name":"baseValue"}]},
+      {"id":"child","parentClassId":"visual","attributes":[{"id":"localValue","name":"localValue"}]},
+      {"id":"siteGroup","type":"hyperclass","attributes":[]},
+      {"id":"site","attributes":[]}
+    ],
+    "link":[{"id":"serves","sourceClassId":"outer","targetClassId":"siteGroup"}],
+    "membership":[
+      {"id":"m-base","classId":"base","hyperclassId":"left"},
+      {"id":"m-child","classId":"child","hyperclassId":"right"},
+      {"id":"m-left","classId":"left","hyperclassId":"outer"},
+      {"id":"m-right","classId":"right","hyperclassId":"outer"},
+      {"id":"m-site","classId":"site","hyperclassId":"siteGroup"}
+    ],
+    "inheritance":[{"id":"i-child","subClassId":"child","superClassId":"base"}],
+    "object":[
+      {"id":"child-1","classId":"child","attributeValues":[{"attributeId":"common","value":"shared"},{"attributeId":"baseValue","value":1}]},
+      {"id":"site-1","classId":"site","attributeValues":[]}
+    ],
+    "objectLink":[{"id":"serves-1","classLinkId":"serves","sourceObjectId":"child-1","targetObjectId":"site-1"}]
+  }
+}

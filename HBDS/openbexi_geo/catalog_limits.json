@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_limits",
+  "classId": "obgeo_limits",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_limits",
+      "name": "earthquake catalog policy",
+      "attributes": {
+        "maxValues": 1000,
+        "minSamples": 200,
+        "uniqueRatio": 0.9
+      }
+    },
+    {
+      "id": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_limits",
+      "name": "volcano catalog policy",
+      "attributes": {
+        "maxValues": 1000,
+        "minSamples": 200,
+        "uniqueRatio": 0.9
+      }
+    }
+  ]
+}

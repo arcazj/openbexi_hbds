@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "transportation_links",
+  "collectionId": "transportation_links_link_103_to_102_023:transportation_links_air_network:transportation_links_rail_network",
+  "classLinkId": "transportation_links_link_103_to_102_023",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

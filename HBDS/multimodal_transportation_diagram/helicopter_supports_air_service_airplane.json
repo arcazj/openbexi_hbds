@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_air_support_service:multimodal_transportation_diagram_helicopter:multimodal_transportation_diagram_airplane",
+  "classLinkId": "multimodal_transportation_diagram_link_air_support_service",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

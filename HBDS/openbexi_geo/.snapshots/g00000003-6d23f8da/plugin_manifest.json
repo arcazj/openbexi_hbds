@@ -1,0 +1,86 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_plugin",
+  "classId": "obgeo_plugin",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_earthquake_plugin",
+      "name": "earthquake plugin",
+      "attributes": {
+        "id": "earthquake",
+        "version": "1.0.1",
+        "api_version": "1",
+        "runtime": "java",
+        "capabilities": [
+          "source",
+          "converter"
+        ],
+        "visibility": "public",
+        "entry_point": "timeline_plugin_earthquake:Plugin",
+        "cli": "timeline-convert-earthquake",
+        "config_schema": "schemas/options.schema.json",
+        "supported_modes": [
+          "once",
+          "interval"
+        ],
+        "options_schema": {
+          "additionalProperties": true,
+          "properties": {
+            "archive": {
+              "type": "boolean"
+            },
+            "input_file": {
+              "type": "string"
+            },
+            "timeout_seconds": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        }
+      }
+    },
+    {
+      "id": "obgeo_obj_volcano_plugin",
+      "name": "volcano plugin",
+      "attributes": {
+        "id": "volcano",
+        "version": "1.0.1",
+        "api_version": "1",
+        "runtime": "java",
+        "capabilities": [
+          "source",
+          "converter"
+        ],
+        "visibility": "public",
+        "entry_point": "timeline_plugin_volcano:Plugin",
+        "cli": "timeline-convert-volcano",
+        "config_schema": "schemas/options.schema.json",
+        "supported_modes": [
+          "once",
+          "interval"
+        ],
+        "options_schema": {
+          "additionalProperties": true,
+          "properties": {
+            "archive": {
+              "type": "boolean"
+            },
+            "input_file": {
+              "type": "string"
+            },
+            "timeout_seconds": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

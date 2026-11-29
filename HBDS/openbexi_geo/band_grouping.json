@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_grouping",
+  "classId": "obgeo_grouping",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_band_0_group_0",
+      "name": "ob_band_1 grouping",
+      "attributes": {
+        "sortBy": "NONE",
+        "alternateColor": "#BCD9DB"
+      }
+    }
+  ]
+}

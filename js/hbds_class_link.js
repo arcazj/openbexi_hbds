@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { productionModelPath } from './hbds_structure_registry.js?v=release-2.7.1';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { findOrthogonalPath, routeSeparationPenalty } from './hbds_routing.js?v=release-2.7';
-import { fitTextSize, linkLabelSize } from './hbds_text_metrics.js?v=release-2.7';
+import { findOrthogonalPath, routeSeparationPenalty, hasInlineLabelSpace } from './hbds_routing.js?v=release-2.7.1';
+import { fitTextSize, linkLabelSize } from './hbds_text_metrics.js?v=release-2.7.1';
 
 const linkLabels = [];
 const activeLinks = [];
@@ -50,7 +51,7 @@ export const LINK_ARROW_DIRECTIONS = [
 
 export const Loader = {
   async load(modelName) {
-    const res = await fetch(`./models/${modelName}.json`);
+    const res = await fetch(`./${productionModelPath(modelName)}`);
     if (!res.ok) throw new Error(`Model not found: ${modelName}`);
     return await res.json();
   }
@@ -659,6 +660,10 @@ function chooseSeparatedPortPair(link, parent, sources, targets, obstacleBoxes, 
     if (sourceInside || targetInside) borders.push(...getHyperclassBorders(object,parent,sourceInside!==targetInside));
   });
   const separation={borders, lanes:occupiedLanes, clearance:SEPARATED_BORDER_CLEARANCE, laneGap:SEPARATED_ROUTE_GAP};
+  const labelSize=link.labelObj.userData.collisionSize;
+  const labelObstacles=[...(parent?getStaticContentBounds(parent,true):[]), ...occupiedLanes.map(lane=>lane.orientation==='horizontal'
+    ? {minX:lane.min,maxX:lane.max,minY:lane.coord-0.025,maxY:lane.coord+0.025}
+    : {minX:lane.coord-0.025,maxX:lane.coord+0.025,minY:lane.min,maxY:lane.max})];
   const pairs=[];
   for (const source of sources) for (const target of targets) {
     if (link.sourceClass===link.targetClass && source.side===target.side) continue;
@@ -666,9 +671,9 @@ function chooseSeparatedPortPair(link, parent, sources, targets, obstacleBoxes, 
   }
   pairs.sort((a,b)=>a.lowerBound-b.lowerBound);
   let best=null;
-  // Compare inexpensive clear routes first. If a detour is needed, search port
-  // pairs in distance order and keep the first valid separated path. Searching
-  // the entire visibility grid for every port pair freezes large diagrams.
+  // Compare inexpensive clear routes first. A narrow route corridor can force
+  // its label far away, so prefer paths that leave room for both. Full searches
+  // stop at the first suitable path instead of exploring every visibility grid.
   for (const simpleOnly of [true,false]) {
     for (const pair of pairs) {
       if (best && pair.lowerBound>best.score) continue;
@@ -678,11 +683,12 @@ function chooseSeparatedPortPair(link, parent, sources, targets, obstacleBoxes, 
       if (!path) continue;
       const points=compactPoints([pair.source.point,...path.map(p=>new THREE.Vector3(p.x,p.y,start.z)),pair.target.point]);
       if (countRouteObstacleIntersections(points,obstacleBoxes)) continue;
-      const score=getRouteLength(points)+Math.max(0,points.length-2)*0.35+routeSeparationPenalty(points,occupiedLanes,SEPARATED_ROUTE_GAP);
-      if (!best || score<best.score) best={...pair,points,score};
-      if (!simpleOnly) break;
+      const labelPenalty=hasInlineLabelSpace(points,labelSize,labelObstacles) ? 0 : labelSize.width*10;
+      const score=getRouteLength(points)+Math.max(0,points.length-2)*0.35+routeSeparationPenalty(points,occupiedLanes,SEPARATED_ROUTE_GAP)+labelPenalty;
+      if (!best || score<best.score) best={...pair,points,score,labelPenalty};
+      if (!simpleOnly && !best?.labelPenalty) break;
     }
-    if (best) return best;
+    if (best && (!simpleOnly || !best.labelPenalty)) return best;
   }
   return best;
 }

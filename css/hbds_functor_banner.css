@@ -1,0 +1,27 @@
+.hbds-functor-banner {
+  flex: none;
+  min-width: 0;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid #c1c66a;
+  border-left: 4px solid #d7eb19;
+  border-radius: 5px;
+  background: #f8ffb8;
+  color: #2c3018;
+  font: 13px/1.4 "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+.hbds-functor-banner[hidden], .hbds-functor-banner [hidden] { display: none !important; }
+.hbds-functor-banner .hf-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.hbds-functor-banner .hf-heading strong { font-size: 15px; }
+.hbds-functor-banner .hf-heading > span { flex: 1; color: #4c522e; font-size: 11px; }
+.hbds-functor-banner details { display: contents; }
+.hbds-functor-banner summary { cursor: pointer; font-size: 11px; }
+.hbds-functor-banner details div { order: 5; flex-basis: 100%; color: #4c522e; }
+:is(#dynamic-test-panel,#metamodel-workspace) .hbds-functor-banner button {
+  min-height: 24px; width: 24px; padding: 0; background: transparent; border: 1px solid #80874a; color: #3b4122;
+}
+.hbds-functor-banner p { margin: 3px 0 0; }
+.hbds-functor-banner .hf-operands { color: #4c522e; }
+.hbds-functor-banner .hf-reason { font-weight: 600; }
+.hbds-functor-banner .hf-verification { border-top: 1px solid #c1c66a; padding-top: 4px; }

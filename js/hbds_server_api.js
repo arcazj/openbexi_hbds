@@ -205,6 +205,18 @@ export async function loadServerModel(modelName, options = {}) {
   return apiRequest(`/api/models/${name}`, options);
 }
 
+// Database snapshots include normalized semantic definitions and canonical instances.
+// Keep this explicit: the existing Models/Query panel uses structural diagrams.
+export async function loadServerDatabase(modelName, options = {}) {
+  const name = encodeURIComponent(modelFileNameFromValue(modelName));
+  return apiRequest(`/api/models/${name}/database`, options);
+}
+
+export async function queryServerDatabase(modelName, query, options = {}) {
+  const name = encodeURIComponent(modelFileNameFromValue(modelName));
+  return apiRequest(`/api/models/${name}/query`, { ...options, method: 'POST', body: query });
+}
+
 export async function loadScopedModel(modelName, options = {}) {
   const scope = normalizeDraftScope(options.modelScope || options.scope);
   if (!scope) return loadServerModel(modelName, options);
@@ -350,6 +362,7 @@ export function subscribeServerEvents(handlers = {}, options = {}) {
   const params = new URLSearchParams({ clientId });
   if (options.clientName) params.set('clientName', String(options.clientName));
   const source = new EventSource(`${apiBase}/api/events?${params.toString()}`);
+  let lastSequence = 0;
   const dispatch = event => {
     let data = {};
     try {
@@ -357,6 +370,11 @@ export function subscribeServerEvents(handlers = {}, options = {}) {
     } catch {
       handlers.onError?.({ code: 'invalid_event', message: 'Server event was not JSON' });
       return;
+    }
+    const sequence = data?.sequence;
+    if (Number.isSafeInteger(sequence) && sequence > 0) {
+      if (sequence <= lastSequence) return;
+      lastSequence = sequence;
     }
     handlers.onEvent?.(data, event);
     if (data?.type) {
@@ -372,7 +390,12 @@ export function subscribeServerEvents(handlers = {}, options = {}) {
     'draft.cleared'
   ].forEach(eventType => source.addEventListener(eventType, dispatch));
   source.onmessage = dispatch;
-  source.onopen = event => handlers.onOpen?.(event);
+  source.onopen = event => {
+    // A restarted server begins a new sequence. Reconnect callers recover
+    // authoritative state; this connection must accept its new event epoch.
+    lastSequence = 0;
+    handlers.onOpen?.(event);
+  };
   source.onerror = event => handlers.onError?.(event);
 
   return {

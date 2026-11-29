@@ -1,0 +1,2264 @@
+{
+  "metadata": {
+    "sceneSettings": {
+      "background": "#eef2f6",
+      "ambient": 0,
+      "front": 0,
+      "sources": [
+        {
+          "intensity": 1,
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          }
+        },
+        {
+          "intensity": 0.6,
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          }
+        }
+      ]
+    },
+    "layout": {
+      "algorithm": "grid"
+    },
+    "name": "Transportation Links",
+    "purpose": "Reference HBDS model for Transportation Links.",
+    "regressionTags": [
+      "model",
+      "transportation",
+      "links"
+    ],
+    "font": {
+      "size": 18,
+      "family": "Arial, sans-serif",
+      "bold": false,
+      "titleBold": true,
+      "italic": false,
+      "underline": false,
+      "classSize": 44,
+      "hyperclassSize": 42,
+      "attributeSize": 30,
+      "linkSize": null
+    },
+    "preserveLayout": false,
+    "semanticVersion": 1
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "transportation_links_100",
+        "name": "Road Transport",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "transportation_links_1",
+          "transportation_links_2",
+          "transportation_links_4"
+        ],
+        "position": {
+          "x": -12.815000000000001,
+          "y": -5.605,
+          "z": 0
+        },
+        "size": {
+          "width": 6.010000000000001,
+          "height": 9.160000000000002
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_1",
+        "name": "Car",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Make",
+            "id": "transportation_links_1_attr_001"
+          },
+          {
+            "name": "Model",
+            "id": "transportation_links_1_attr_002"
+          },
+          {
+            "name": "Year",
+            "id": "transportation_links_1_attr_003"
+          },
+          {
+            "name": "VIN",
+            "id": "transportation_links_1_attr_004"
+          },
+          {
+            "name": "Color",
+            "id": "transportation_links_1_attr_005"
+          },
+          {
+            "name": "Engine type",
+            "id": "transportation_links_1_attr_006"
+          },
+          {
+            "name": "Fuel type",
+            "id": "transportation_links_1_attr_007"
+          },
+          {
+            "name": "Transmission",
+            "id": "transportation_links_1_attr_008"
+          },
+          {
+            "name": "Mileage",
+            "id": "transportation_links_1_attr_009"
+          },
+          {
+            "name": "License plate",
+            "id": "transportation_links_1_attr_010"
+          }
+        ],
+        "parentClassId": "transportation_links_100",
+        "position": {
+          "x": -14.335000000000003,
+          "y": -5.78,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2.1500000000000004
+        },
+        "rendering": {
+          "class": {
+            "color": "#00BFFF",
+            "borderColor": "#000080",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_2",
+        "name": "Motorcycle",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Brand",
+            "id": "transportation_links_2_attr_001"
+          },
+          {
+            "name": "Model",
+            "id": "transportation_links_2_attr_002"
+          },
+          {
+            "name": "Year",
+            "id": "transportation_links_2_attr_003"
+          },
+          {
+            "name": "Engine size",
+            "id": "transportation_links_2_attr_004"
+          },
+          {
+            "name": "Type",
+            "id": "transportation_links_2_attr_005"
+          },
+          {
+            "name": "License plate",
+            "id": "transportation_links_2_attr_006"
+          }
+        ],
+        "parentClassId": "transportation_links_100",
+        "position": {
+          "x": -14.335000000000003,
+          "y": -8.635000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 1.6700000000000002,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FF4500",
+            "borderColor": "#8B0000",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_4",
+        "name": "Bus",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Operator",
+            "id": "transportation_links_4_attr_001"
+          },
+          {
+            "name": "Route number",
+            "id": "transportation_links_4_attr_002"
+          },
+          {
+            "name": "Capacity",
+            "id": "transportation_links_4_attr_003"
+          },
+          {
+            "name": "Fuel type",
+            "id": "transportation_links_4_attr_004"
+          },
+          {
+            "name": "Length",
+            "id": "transportation_links_4_attr_005"
+          },
+          {
+            "name": "License plate",
+            "id": "transportation_links_4_attr_006"
+          }
+        ],
+        "parentClassId": "transportation_links_100",
+        "position": {
+          "x": -14.335000000000003,
+          "y": -2.925,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFA500",
+            "borderColor": "#FF8C00",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_101",
+        "name": "Active Mobility",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "transportation_links_3",
+          "transportation_links_13"
+        ],
+        "position": {
+          "x": -12.815000000000001,
+          "y": 5.6800000000000015,
+          "z": 0
+        },
+        "size": {
+          "width": 6.010000000000001,
+          "height": 6.23
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_3",
+        "name": "Bicycle",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Type",
+            "id": "transportation_links_3_attr_001"
+          },
+          {
+            "name": "Brand",
+            "id": "transportation_links_3_attr_002"
+          },
+          {
+            "name": "Frame size",
+            "id": "transportation_links_3_attr_003"
+          },
+          {
+            "name": "Gears",
+            "id": "transportation_links_3_attr_004"
+          },
+          {
+            "name": "Color",
+            "id": "transportation_links_3_attr_005"
+          }
+        ],
+        "parentClassId": "transportation_links_101",
+        "position": {
+          "x": -14.335000000000003,
+          "y": 6.895000000000001,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#32CD32",
+            "borderColor": "#006400",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_13",
+        "name": "Skateboard",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Type",
+            "id": "transportation_links_13_attr_001"
+          },
+          {
+            "name": "Deck length",
+            "id": "transportation_links_13_attr_002"
+          },
+          {
+            "name": "Brand",
+            "id": "transportation_links_13_attr_003"
+          }
+        ],
+        "parentClassId": "transportation_links_101",
+        "position": {
+          "x": -14.335000000000003,
+          "y": 4.115000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 1.6700000000000002,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FF69B4",
+            "borderColor": "#C71585",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_102",
+        "name": "Rail Transport",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "transportation_links_5",
+          "transportation_links_10",
+          "transportation_links_11"
+        ],
+        "position": {
+          "x": 10.065000000000001,
+          "y": 5.6800000000000015,
+          "z": 0
+        },
+        "size": {
+          "width": 5.69,
+          "height": 9.010000000000002
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_5",
+        "name": "Train",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Train type",
+            "id": "transportation_links_5_attr_001"
+          },
+          {
+            "name": "Operator",
+            "id": "transportation_links_5_attr_002"
+          },
+          {
+            "name": "Route",
+            "id": "transportation_links_5_attr_003"
+          },
+          {
+            "name": "Number of carriages",
+            "id": "transportation_links_5_attr_004"
+          },
+          {
+            "name": "Power source",
+            "id": "transportation_links_5_attr_005"
+          }
+        ],
+        "parentClassId": "transportation_links_102",
+        "position": {
+          "x": 8.545,
+          "y": 5.505000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#A52A2A",
+            "borderColor": "#800000",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_10",
+        "name": "Subway",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Operator",
+            "id": "transportation_links_10_attr_001"
+          },
+          {
+            "name": "Line name",
+            "id": "transportation_links_10_attr_002"
+          },
+          {
+            "name": "Capacity",
+            "id": "transportation_links_10_attr_003"
+          },
+          {
+            "name": "Station",
+            "id": "transportation_links_10_attr_004"
+          }
+        ],
+        "parentClassId": "transportation_links_102",
+        "position": {
+          "x": 8.545,
+          "y": 8.285000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#800080",
+            "borderColor": "#4B0082",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_11",
+        "name": "Tram",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Operator",
+            "id": "transportation_links_11_attr_001"
+          },
+          {
+            "name": "Route",
+            "id": "transportation_links_11_attr_002"
+          },
+          {
+            "name": "Capacity",
+            "id": "transportation_links_11_attr_003"
+          }
+        ],
+        "parentClassId": "transportation_links_102",
+        "position": {
+          "x": 8.545,
+          "y": 2.7250000000000014,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFD700",
+            "borderColor": "#B8860B",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_103",
+        "name": "Air Transport",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "transportation_links_6",
+          "transportation_links_9"
+        ],
+        "position": {
+          "x": -1.295,
+          "y": 5.6800000000000015,
+          "z": 0
+        },
+        "size": {
+          "width": 6.010000000000001,
+          "height": 6.23
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_6",
+        "name": "Airplane",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Airline",
+            "id": "transportation_links_6_attr_001"
+          },
+          {
+            "name": "Flight number",
+            "id": "transportation_links_6_attr_002"
+          },
+          {
+            "name": "Aircraft type",
+            "id": "transportation_links_6_attr_003"
+          },
+          {
+            "name": "Seat capacity",
+            "id": "transportation_links_6_attr_004"
+          },
+          {
+            "name": "Engine type",
+            "id": "transportation_links_6_attr_005"
+          }
+        ],
+        "parentClassId": "transportation_links_103",
+        "position": {
+          "x": -2.815,
+          "y": 6.895000000000001,
+          "z": 0
+        },
+        "size": {
+          "width": 1.44,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#87CEEB",
+            "borderColor": "#4682B4",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_9",
+        "name": "Helicopter",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Operator",
+            "id": "transportation_links_9_attr_001"
+          },
+          {
+            "name": "Helicopter type",
+            "id": "transportation_links_9_attr_002"
+          },
+          {
+            "name": "Capacity",
+            "id": "transportation_links_9_attr_003"
+          },
+          {
+            "name": "Tail number",
+            "id": "transportation_links_9_attr_004"
+          }
+        ],
+        "parentClassId": "transportation_links_103",
+        "position": {
+          "x": -2.815,
+          "y": 4.115000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 1.6700000000000002,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#708090",
+            "borderColor": "#2F4F4F",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_104",
+        "name": "Water Transport",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "transportation_links_7",
+          "transportation_links_8"
+        ],
+        "position": {
+          "x": 10.065000000000001,
+          "y": -5.605,
+          "z": 0
+        },
+        "size": {
+          "width": 5.69,
+          "height": 6.23
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_7",
+        "name": "Boat",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Boat type",
+            "id": "transportation_links_7_attr_001"
+          },
+          {
+            "name": "Operator",
+            "id": "transportation_links_7_attr_002"
+          },
+          {
+            "name": "Capacity",
+            "id": "transportation_links_7_attr_003"
+          },
+          {
+            "name": "Length",
+            "id": "transportation_links_7_attr_004"
+          },
+          {
+            "name": "Engine type",
+            "id": "transportation_links_7_attr_005"
+          }
+        ],
+        "parentClassId": "transportation_links_104",
+        "position": {
+          "x": 8.545,
+          "y": -4.390000000000001,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#20B2AA",
+            "borderColor": "#008B8B",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_8",
+        "name": "Ferry",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Operator",
+            "id": "transportation_links_8_attr_001"
+          },
+          {
+            "name": "Route",
+            "id": "transportation_links_8_attr_002"
+          },
+          {
+            "name": "Passenger capacity",
+            "id": "transportation_links_8_attr_003"
+          },
+          {
+            "name": "Vehicle capacity",
+            "id": "transportation_links_8_attr_004"
+          }
+        ],
+        "parentClassId": "transportation_links_104",
+        "position": {
+          "x": 8.545,
+          "y": -7.17,
+          "z": 0
+        },
+        "size": {
+          "width": 1.35,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#40E0D0",
+            "borderColor": "#008080",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_105",
+        "name": "Space Transport",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "transportation_links_12"
+        ],
+        "position": {
+          "x": -1.295,
+          "y": -5.605,
+          "z": 0
+        },
+        "size": {
+          "width": 5.8950000000000005,
+          "height": 3.45
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_12",
+        "name": "Spaceship",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Operator",
+            "id": "transportation_links_12_attr_001"
+          },
+          {
+            "name": "Mission type",
+            "id": "transportation_links_12_attr_002"
+          },
+          {
+            "name": "Launch site",
+            "id": "transportation_links_12_attr_003"
+          },
+          {
+            "name": "Payload capacity",
+            "id": "transportation_links_12_attr_004"
+          }
+        ],
+        "parentClassId": "transportation_links_105",
+        "position": {
+          "x": -2.815,
+          "y": -5.78,
+          "z": 0
+        },
+        "size": {
+          "width": 1.5550000000000002,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#DC143C",
+            "borderColor": "#8B0000",
+            "borderWidth": 1,
+            "cornerRadius": 0.25
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 1
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "transportation_links_road_network",
+        "name": "Road Network",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Network ID",
+            "id": "transportation_links_100_attr_001"
+          },
+          {
+            "name": "Road type",
+            "id": "transportation_links_100_attr_002"
+          },
+          {
+            "name": "Traffic capacity",
+            "id": "transportation_links_100_attr_003"
+          },
+          {
+            "name": "Average speed",
+            "id": "transportation_links_100_attr_004"
+          },
+          {
+            "name": "Regulation zone",
+            "id": "transportation_links_100_attr_005"
+          },
+          {
+            "name": "Signal priority",
+            "id": "transportation_links_100_attr_006"
+          },
+          {
+            "name": "Lane policy",
+            "id": "transportation_links_100_attr_007"
+          }
+        ],
+        "position": {
+          "x": 25,
+          "y": 14,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "transportation_links_rail_network",
+        "name": "Rail Network",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Network ID",
+            "id": "transportation_links_102_attr_001"
+          },
+          {
+            "name": "Track type",
+            "id": "transportation_links_102_attr_002"
+          },
+          {
+            "name": "Operator",
+            "id": "transportation_links_102_attr_003"
+          },
+          {
+            "name": "Service frequency",
+            "id": "transportation_links_102_attr_004"
+          },
+          {
+            "name": "Station count",
+            "id": "transportation_links_102_attr_005"
+          },
+          {
+            "name": "Signal system",
+            "id": "transportation_links_102_attr_006"
+          },
+          {
+            "name": "Power system",
+            "id": "transportation_links_102_attr_007"
+          }
+        ],
+        "position": {
+          "x": 34,
+          "y": 14,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "transportation_links_air_network",
+        "name": "Air Network",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Airspace region",
+            "id": "transportation_links_103_attr_001"
+          },
+          {
+            "name": "Airport hub",
+            "id": "transportation_links_103_attr_002"
+          },
+          {
+            "name": "Operator",
+            "id": "transportation_links_103_attr_003"
+          },
+          {
+            "name": "Flight range",
+            "id": "transportation_links_103_attr_004"
+          },
+          {
+            "name": "Safety class",
+            "id": "transportation_links_103_attr_005"
+          },
+          {
+            "name": "Runway access",
+            "id": "transportation_links_103_attr_006"
+          }
+        ],
+        "position": {
+          "x": 25,
+          "y": 8,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "transportation_links_waterway_network",
+        "name": "Waterway Network",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Waterway region",
+            "id": "transportation_links_104_attr_001"
+          },
+          {
+            "name": "Port authority",
+            "id": "transportation_links_104_attr_002"
+          },
+          {
+            "name": "Route type",
+            "id": "transportation_links_104_attr_003"
+          },
+          {
+            "name": "Passenger capacity",
+            "id": "transportation_links_104_attr_004"
+          },
+          {
+            "name": "Cargo support",
+            "id": "transportation_links_104_attr_005"
+          },
+          {
+            "name": "Weather restriction",
+            "id": "transportation_links_104_attr_006"
+          }
+        ],
+        "position": {
+          "x": 34,
+          "y": 8,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "transportation_links_active_mobility_network",
+        "name": "Active Mobility Network",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Mobility zone",
+            "id": "transportation_links_101_attr_001"
+          },
+          {
+            "name": "Lane type",
+            "id": "transportation_links_101_attr_002"
+          },
+          {
+            "name": "Safety equipment",
+            "id": "transportation_links_101_attr_003"
+          },
+          {
+            "name": "Distance range",
+            "id": "transportation_links_101_attr_004"
+          },
+          {
+            "name": "User type",
+            "id": "transportation_links_101_attr_005"
+          },
+          {
+            "name": "Parking policy",
+            "id": "transportation_links_101_attr_006"
+          }
+        ],
+        "position": {
+          "x": 25,
+          "y": 2,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "transportation_links_space_mission",
+        "name": "Space Mission",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Mission ID",
+            "id": "transportation_links_105_attr_001"
+          },
+          {
+            "name": "Launch site",
+            "id": "transportation_links_105_attr_002"
+          },
+          {
+            "name": "Orbit type",
+            "id": "transportation_links_105_attr_003"
+          },
+          {
+            "name": "Payload capacity",
+            "id": "transportation_links_105_attr_004"
+          },
+          {
+            "name": "Mission operator",
+            "id": "transportation_links_105_attr_005"
+          },
+          {
+            "name": "Recovery plan",
+            "id": "transportation_links_105_attr_006"
+          }
+        ],
+        "position": {
+          "x": 34,
+          "y": 2,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      }
+    ],
+    "link": [
+      {
+        "sourceClassId": "transportation_links_1",
+        "targetClassId": "transportation_links_2",
+        "rendering": {
+          "labelText": "shares road with",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.45,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_1_to_2_001"
+      },
+      {
+        "sourceClassId": "transportation_links_2",
+        "targetClassId": "transportation_links_4",
+        "rendering": {
+          "labelText": "shares road with",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.55,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -7.22045827416302,
+              "y": 8.252547424463256,
+              "z": 0
+            },
+            {
+              "x": -7.22045827416302,
+              "y": 6.201297348169311,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_2_to_4_002"
+      },
+      {
+        "sourceClassId": "transportation_links_3",
+        "targetClassId": "transportation_links_4",
+        "rendering": {
+          "labelText": "feeds public transit",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_3_to_4_003"
+      },
+      {
+        "sourceClassId": "transportation_links_13",
+        "targetClassId": "transportation_links_3",
+        "rendering": {
+          "labelText": "supports last-mile mobility",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_13_to_3_004"
+      },
+      {
+        "sourceClassId": "transportation_links_4",
+        "targetClassId": "transportation_links_5",
+        "rendering": {
+          "labelText": "transfers passengers to",
+          "orthogonalStyle": "auto",
+          "lineColor": "#6a1b9a",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#3b0a57",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.48,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_4_to_5_005"
+      },
+      {
+        "sourceClassId": "transportation_links_4",
+        "targetClassId": "transportation_links_10",
+        "rendering": {
+          "labelText": "interchanges with",
+          "orthogonalStyle": "auto",
+          "lineColor": "#6a1b9a",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#3b0a57",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -8.32295827904315,
+              "y": 3.2365173054744263,
+              "z": 0
+            },
+            {
+              "x": -6.042915155520102,
+              "y": 3.2365173054744263,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_4_to_10_006"
+      },
+      {
+        "sourceClassId": "transportation_links_10",
+        "targetClassId": "transportation_links_11",
+        "rendering": {
+          "labelText": "interchanges with",
+          "orthogonalStyle": "auto",
+          "lineColor": "#6a1b9a",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#3b0a57",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_10_to_11_007"
+      },
+      {
+        "sourceClassId": "transportation_links_5",
+        "targetClassId": "transportation_links_11",
+        "rendering": {
+          "labelText": "shares rail corridor",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_5_to_11_008"
+      },
+      {
+        "sourceClassId": "transportation_links_5",
+        "targetClassId": "transportation_links_rail_network",
+        "rendering": {
+          "labelText": "uses",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.42,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_5_to_102_009",
+        "name": "uses"
+      },
+      {
+        "sourceClassId": "transportation_links_10",
+        "targetClassId": "transportation_links_rail_network",
+        "rendering": {
+          "labelText": "uses",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.58,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_10_to_102_010",
+        "name": "uses"
+      },
+      {
+        "sourceClassId": "transportation_links_11",
+        "targetClassId": "transportation_links_rail_network",
+        "rendering": {
+          "labelText": "uses",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_11_to_102_011",
+        "name": "uses"
+      },
+      {
+        "sourceClassId": "transportation_links_6",
+        "targetClassId": "transportation_links_air_network",
+        "rendering": {
+          "labelText": "uses",
+          "orthogonalStyle": "auto",
+          "lineColor": "#00838f",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#004d56",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.45,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_6_to_103_012",
+        "name": "uses"
+      },
+      {
+        "sourceClassId": "transportation_links_9",
+        "targetClassId": "transportation_links_air_network",
+        "rendering": {
+          "labelText": "uses",
+          "orthogonalStyle": "auto",
+          "lineColor": "#00838f",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#004d56",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.55,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_9_to_103_013",
+        "name": "uses"
+      },
+      {
+        "sourceClassId": "transportation_links_6",
+        "targetClassId": "transportation_links_9",
+        "rendering": {
+          "labelText": "supports regional transfer",
+          "orthogonalStyle": "auto",
+          "lineColor": "#00838f",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#004d56",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_6_to_9_014"
+      },
+      {
+        "sourceClassId": "transportation_links_7",
+        "targetClassId": "transportation_links_8",
+        "rendering": {
+          "labelText": "shares waterways with",
+          "orthogonalStyle": "auto",
+          "lineColor": "#00838f",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#004d56",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_7_to_8_015"
+      },
+      {
+        "sourceClassId": "transportation_links_8",
+        "targetClassId": "transportation_links_1",
+        "rendering": {
+          "labelText": "carries vehicles",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ef6c00",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#4a2500",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.45,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -7.308137634281626,
+              "y": -8.333172481683716,
+              "z": 0
+            },
+            {
+              "x": -7.308137634281626,
+              "y": 8.252547424463256,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_8_to_1_016"
+      },
+      {
+        "sourceClassId": "transportation_links_8",
+        "targetClassId": "transportation_links_4",
+        "rendering": {
+          "labelText": "transfers passengers to",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ef6c00",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#4a2500",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.55,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_8_to_4_017",
+        "name": "transfers passengers to"
+      },
+      {
+        "sourceClassId": "transportation_links_waterway_network",
+        "targetClassId": "transportation_links_road_network",
+        "rendering": {
+          "labelText": "connects ports to roads",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ad1457",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#5c0030",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_104_to_100_018"
+      },
+      {
+        "sourceClassId": "transportation_links_road_network",
+        "targetClassId": "transportation_links_rail_network",
+        "rendering": {
+          "labelText": "interchanges with",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_100_to_102_019"
+      },
+      {
+        "sourceClassId": "transportation_links_active_mobility_network",
+        "targetClassId": "transportation_links_road_network",
+        "rendering": {
+          "labelText": "shares urban corridors",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -1.8957193901630203,
+              "y": 7.942154938316287,
+              "z": 0
+            },
+            {
+              "x": -1.8957193901630203,
+              "y": 7.501922386316284,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_101_to_100_020"
+      },
+      {
+        "sourceClassId": "transportation_links_rail_network",
+        "targetClassId": "transportation_links_active_mobility_network",
+        "rendering": {
+          "labelText": "feeds last-mile mobility",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.52,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -6.39541519616302,
+              "y": 3.722258605316286,
+              "z": 0
+            },
+            {
+              "x": 2.6040194938369794,
+              "y": 3.722258605316286,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_102_to_101_021"
+      },
+      {
+        "sourceClassId": "transportation_links_air_network",
+        "targetClassId": "transportation_links_road_network",
+        "rendering": {
+          "labelText": "connects airports to roads",
+          "orthogonalStyle": "auto",
+          "lineColor": "#00838f",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#004d56",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 8.13512320579887,
+              "y": 4.511054102766306,
+              "z": 0
+            },
+            {
+              "x": -6.39545827416302,
+              "y": 4.511054102766306,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_103_to_100_022"
+      },
+      {
+        "sourceClassId": "transportation_links_air_network",
+        "targetClassId": "transportation_links_rail_network",
+        "rendering": {
+          "labelText": "connects airports to rail",
+          "orthogonalStyle": "auto",
+          "lineColor": "#00838f",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#004d56",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 0.8698540048179249,
+              "y": 1.5201858192163282,
+              "z": 0
+            },
+            {
+              "x": 0.8698540048179249,
+              "y": -0.4976377276837155,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_103_to_102_023"
+      },
+      {
+        "sourceClassId": "transportation_links_space_mission",
+        "targetClassId": "transportation_links_air_network",
+        "rendering": {
+          "labelText": "uses launch airspace",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ad1457",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#5c0030",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_105_to_103_024"
+      },
+      {
+        "sourceClassId": "transportation_links_12",
+        "targetClassId": "transportation_links_space_mission",
+        "rendering": {
+          "labelText": "participates in",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ad1457",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#5c0030",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_12_to_105_025",
+        "name": "participates in"
+      },
+      {
+        "sourceClassId": "transportation_links_space_mission",
+        "targetClassId": "transportation_links_road_network",
+        "rendering": {
+          "labelText": "requires ground logistics",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ad1457",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#5c0030",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -1.3021484514062824,
+              "y": -6.550577469885334,
+              "z": 0
+            },
+            {
+              "x": -1.3021484514062824,
+              "y": 7.501922386316284,
+              "z": 0
+            }
+          ],
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "transportation_links_link_105_to_100_026"
+      },
+      {
+        "id": "transportation_links_link_100_road_network",
+        "name": "operates on",
+        "sourceClassId": "transportation_links_100",
+        "targetClassId": "transportation_links_road_network",
+        "rendering": {
+          "labelText": "operates on"
+        }
+      },
+      {
+        "id": "transportation_links_link_102_rail_network",
+        "name": "operates on",
+        "sourceClassId": "transportation_links_102",
+        "targetClassId": "transportation_links_rail_network",
+        "rendering": {
+          "labelText": "operates on"
+        }
+      },
+      {
+        "id": "transportation_links_link_103_air_network",
+        "name": "operates on",
+        "sourceClassId": "transportation_links_103",
+        "targetClassId": "transportation_links_air_network",
+        "rendering": {
+          "labelText": "operates on"
+        }
+      },
+      {
+        "id": "transportation_links_link_104_waterway_network",
+        "name": "operates on",
+        "sourceClassId": "transportation_links_104",
+        "targetClassId": "transportation_links_waterway_network",
+        "rendering": {
+          "labelText": "operates on"
+        }
+      },
+      {
+        "id": "transportation_links_link_101_active_mobility_network",
+        "name": "operates on",
+        "sourceClassId": "transportation_links_101",
+        "targetClassId": "transportation_links_active_mobility_network",
+        "rendering": {
+          "labelText": "operates on"
+        }
+      },
+      {
+        "id": "transportation_links_link_105_space_mission",
+        "name": "participates in",
+        "sourceClassId": "transportation_links_105",
+        "targetClassId": "transportation_links_space_mission",
+        "rendering": {
+          "labelText": "participates in"
+        }
+      }
+    ],
+    "membership": [
+      {
+        "classId": "transportation_links_1",
+        "hyperclassId": "transportation_links_100",
+        "id": "membership:bc4e31f687add53d8d038498"
+      },
+      {
+        "classId": "transportation_links_10",
+        "hyperclassId": "transportation_links_102",
+        "id": "membership:663ed69a539a280c7b21aa60"
+      },
+      {
+        "classId": "transportation_links_11",
+        "hyperclassId": "transportation_links_102",
+        "id": "membership:acc75ec0c3ecbc5367e732af"
+      },
+      {
+        "classId": "transportation_links_12",
+        "hyperclassId": "transportation_links_105",
+        "id": "membership:e509881bdec83be97f3e22b9"
+      },
+      {
+        "classId": "transportation_links_13",
+        "hyperclassId": "transportation_links_101",
+        "id": "membership:f8c53c9d1c5d868b5783eb19"
+      },
+      {
+        "classId": "transportation_links_2",
+        "hyperclassId": "transportation_links_100",
+        "id": "membership:5a450cadb24c013e1259e1fc"
+      },
+      {
+        "classId": "transportation_links_3",
+        "hyperclassId": "transportation_links_101",
+        "id": "membership:044846af01bc564201661ddf"
+      },
+      {
+        "classId": "transportation_links_4",
+        "hyperclassId": "transportation_links_100",
+        "id": "membership:38ccaecc663e89b24e48e996"
+      },
+      {
+        "classId": "transportation_links_5",
+        "hyperclassId": "transportation_links_102",
+        "id": "membership:f7a7aab31a560c7e00e19a61"
+      },
+      {
+        "classId": "transportation_links_6",
+        "hyperclassId": "transportation_links_103",
+        "id": "membership:15bfd2385280453c9b965c73"
+      },
+      {
+        "classId": "transportation_links_7",
+        "hyperclassId": "transportation_links_104",
+        "id": "membership:9653260653ccd63c11fb0f67"
+      },
+      {
+        "classId": "transportation_links_8",
+        "hyperclassId": "transportation_links_104",
+        "id": "membership:d944bfd273275491934b1ffc"
+      },
+      {
+        "classId": "transportation_links_9",
+        "hyperclassId": "transportation_links_103",
+        "id": "membership:cb1751b07b61cdfc0971124b"
+      }
+    ],
+    "inheritance": []
+  }
+}

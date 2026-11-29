@@ -41,15 +41,44 @@ def run_query_regression(base_url, debug_port):
     def count(expected):
         wait_for(page, f"return queryDoc.querySelector('#mq-result-count').textContent === '{expected}' && !queryDoc.querySelector('#mq-copy').disabled;", f'automatic result count {expected}')
 
+    def copied_result():
+        # Capture the real Copy JSON handler without changing the host clipboard.
+        page.evaluate("""(() => {
+          window.queryCopiedText = null;
+          const navigator = queryDoc.defaultView.navigator;
+          window.queryClipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+          Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{
+            writeText: async value => { window.queryCopiedText = value; }
+          }});
+          queryDoc.querySelector('#mq-copy').click();
+        })()""")
+        try:
+            wait_for(page, "return typeof queryCopiedText === 'string';", 'Copy JSON payload')
+            result = page.evaluate('JSON.parse(queryCopiedText)')
+            assert result['profile'] == 'hbds-legacy-metamodel-query-v2'
+            assert result['snapshot']['revision'].startswith('snapshot-')
+            assert result['snapshot']['capturedAt']
+            return result
+        finally:
+            page.evaluate("""(() => {
+              const navigator = queryDoc.defaultView.navigator;
+              if (queryClipboardDescriptor) Object.defineProperty(navigator, 'clipboard', queryClipboardDescriptor);
+              else delete navigator.clipboard;
+            })()""")
+
     def compact_builder():
-        check("""(() => {
+        layout = page.evaluate("""(() => {
           const fields=[...queryDoc.querySelectorAll('#mq-query-row input')].map(input=>input.getBoundingClientRect());
           const heading=queryDoc.querySelector('.mq-heading'), title=heading.querySelector('h1').getBoundingClientRect();
-          return fields.length>=2 && fields[0].width<=100 && fields.every(field=>Math.abs(field.top-fields[0].top)<1) &&
-            title.height<=25 && heading.getBoundingClientRect().height<=31 && heading.children.length===2 && !queryDoc.querySelector('#mq-expression, #mq-snapshot, #mq-locate-status, .mq-live, .mq-badge') &&
-            !queryDoc.querySelector('#mq-description').hidden && queryDoc.querySelector('#mq-description').textContent.length>10 &&
-            queryDoc.querySelector('.mq-builder').getBoundingClientRect().height<=215;
-        })()""", 'Query header and builder must stay compact, with all selectors on one row')
+          const description=queryDoc.querySelector('#mq-description');
+          return {fields:fields.map(r=>[r.top,r.width]),title:title.height,heading:heading.getBoundingClientRect().height,
+            headingChildren:heading.children.length,extras:!!queryDoc.querySelector('#mq-expression, #mq-snapshot, #mq-locate-status, #mq-locate-all, .mq-live, .mq-badge'),
+            description:description.hidden?'':description.textContent,builder:queryDoc.querySelector('.mq-builder').getBoundingClientRect().height};
+        })()""")
+        fields=layout['fields']
+        assert (len(fields)>=2 and fields[0][1]<=100 and all(abs(top-fields[0][0])<1 for top,_ in fields)
+                and layout['title']<=25 and layout['heading']<=31 and layout['headingChildren']==2 and not layout['extras']
+                and len(layout['description'])>10 and layout['builder']<=215), f'Query builder layout: {layout}'
         check("""(() => {
           const colors=['.mq-builder > .mq-section-heading','.mq-results > .mq-section-heading','.mq-catalog > summary'].map(selector=>queryDoc.defaultView.getComputedStyle(queryDoc.querySelector(selector)).backgroundColor);
           return new Set(colors).size===3 && colors.every(color=>!['rgba(0, 0, 0, 0)','rgb(255, 255, 255)'].includes(color));
@@ -58,22 +87,23 @@ def run_query_regression(base_url, debug_port):
     def record_key(record_type, identifier):
         return json.dumps([record_type, identifier], separators=(',', ':'))
 
-    def locate(selector='#mq-locate-all'):
+    def save_camera():
         wait_for(page, """const view=(document.querySelector('#query-preview-frame:not([hidden])') || document.querySelector('#view-frame')).contentWindow;
 const camera=JSON.stringify((view.__hbdsDynamicTest || view.__hbdsModelsTest).getState().camera);
 window.queryCameraStableTicks = camera===window.queryCameraStable ? (window.queryCameraStableTicks || 0)+1 : 0;
 window.queryCameraStable=camera;
 return window.queryCameraStableTicks>=2;""", 'settled diagram before highlighting', interval=.1)
-        page.evaluate("window.queryCameraBeforeLocate=queryCameraStable; queryDoc.querySelector("+json.dumps(selector)+").click()")
+        page.evaluate("window.queryCameraBeforeLocate=queryCameraStable")
 
-    def highlights(expected, result_type=None):
+    def highlights(expected, result_type=None, check_camera=False):
         wait_for(page, "const doc=(document.querySelector('#query-preview-frame:not([hidden])') || document.querySelector('#view-frame')).contentDocument; return doc.querySelector('#hbds-query-highlights')?.dataset.count==="+json.dumps(str(expected))+";", f'{expected} diagram query highlights')
         if expected:
             check("!document.querySelector('#query-frame').hidden && !(document.querySelector('#query-preview-frame:not([hidden])') || document.querySelector('#view-frame')).inert", 'Locate closed Query or disabled the diagram')
-            check("""(() => {
-              const view=(document.querySelector('#query-preview-frame:not([hidden])') || document.querySelector('#view-frame')).contentWindow;
-              return JSON.stringify((view.__hbdsDynamicTest || view.__hbdsModelsTest).getState().camera)===queryCameraBeforeLocate;
-            })()""", 'Highlighting moved, centered or zoomed the diagram')
+            if check_camera:
+                check("""(() => {
+                  const view=(document.querySelector('#query-preview-frame:not([hidden])') || document.querySelector('#view-frame')).contentWindow;
+                  return JSON.stringify((view.__hbdsDynamicTest || view.__hbdsModelsTest).getState().camera)===queryCameraBeforeLocate;
+                })()""", 'Highlighting moved, centered or zoomed the diagram')
             wait_for(page, """return (() => {
               const view=(document.querySelector('#query-preview-frame:not([hidden])') || document.querySelector('#view-frame')).contentWindow, labels=[...view.document.querySelectorAll('.hbds-query-highlight')];
               return labels.length>0 && labels.every(label=>view.getComputedStyle(label).backgroundColor==='rgb(238, 255, 0)') &&
@@ -132,12 +162,14 @@ return window.queryStableTicks >= 4;
         compact_builder()
         check("""(() => {
           const query=document.querySelector('#query-frame').getBoundingClientRect(), source=document.querySelector('#view-frame').getBoundingClientRect();
-          return query.width===400 && source.right<=query.left && source.width>700 && source.height>600 && getComputedStyle(document.querySelector('#view-frame')).visibility==='visible';
-        })()""", 'Query must share the existing 400px sidebar width and leave the diagram visible')
+          return query.width>=310 && query.width<=350 && source.right<=query.left && source.width>700 && source.height>600 && getComputedStyle(document.querySelector('#view-frame')).visibility==='visible';
+        })()""", 'Query should fit its controls in a compact sidebar and leave the diagram visible')
         check("[...queryDoc.querySelectorAll('thead th')].map(th=>th.textContent).join(',')==='Type,Name,Locate' && [...queryDoc.querySelectorAll('#mq-results tr')].every(row=>row.cells.length===3)", 'Results must have exactly Type, Name and Locate columns')
         check("queryDoc.querySelector('.mq-result-name').title.includes('Identifier:') && queryDoc.querySelector('.mq-result-name').title.includes('/hypergraph/class/')", 'Result names must expose identifiers and paths in tooltips')
-        locate('#mq-results td:last-child button')
-        highlights(1, 'classAttribute')
+        highlights(initial_attributes, 'classAttribute')
+        save_camera()
+        page.evaluate("queryDoc.querySelector('#mq-results td:last-child button').click()")
+        highlights(1, 'classAttribute', check_camera=True)
         check("editor.document.querySelectorAll('.attribute-label.hbds-query-highlight').length===1 && editor.document.querySelectorAll('.class-label.hbds-query-highlight').length===0", 'Locating an attribute highlighted its class instead')
         check("editor.__hbdsDynamicTest.getState().selectedElementId===selectionBeforeQuery && JSON.stringify(editor.__hbdsDynamicTest.getData())===sourceBeforeQuery", 'Attribute location changed editor selection or model data')
         screenshot('query-attribute-highlight.png')
@@ -148,13 +180,17 @@ return window.queryStableTicks >= 4;
         catalog_names = [entry['name'] for entry in json.loads((ROOT_DIR/'js/hbds_functor_catalog.json').read_text(encoding='utf-8'))['functors']]
         page.evaluate("window.canonicalFunctors=" + json.dumps(catalog_names))
         page.evaluate("queryDoc.querySelector('#mq-functor').click()")
-        check("[...queryDoc.querySelectorAll('#mq-functor-list [role=option]')].every(option=>!option.dataset.value || canonicalFunctors.includes(option.dataset.value))", 'The builder contains an invented functor')
+        page.evaluate("window.metaChoices=[...queryDoc.querySelectorAll('#mq-functor-list [role=option]')].map(o=>o.dataset.value)")
+        check("metaChoices.filter(v=>canonicalFunctors.includes(v)).length===21 && metaChoices.filter(v=>v==='').length===1", 'Expected 21 canonical structural functors and a placeholder')
+        app_choices=['app.effectiveClassAttributes','app.effectiveClassLinks','app.effectiveHyperattributes',
+                     'app.effectiveHyperlinks','app.effectiveMixedLinks','app.incomingMixed','app.outgoingMixed',
+                     'app.sourceClass','app.sourceHyperclass','app.targetClass','app.targetHyperclass']
+        assert page.evaluate("metaChoices.filter(v=>v&&!canonicalFunctors.includes(v)).sort()")==app_choices
+        check("[...queryDoc.querySelectorAll('#mq-functor-list .mq-combo-group')].some(n=>n.textContent==='OpenBEXI mixed relationships')", 'Mixed relationship extensions need their own group')
         check("[...queryDoc.querySelectorAll('#mq-functor-list [role=option]')].every(option=>!option.dataset.value || option.querySelector('span').textContent===option.dataset.value)", 'Functor labels must keep the exact legacy names')
-        check("queryDoc.querySelectorAll('#mq-functor-list [role=option]').length===22", 'Expected 21 implemented canonical functors and a placeholder')
         choose('mq-functor', 'CARD')
         count(1)
         highlights(0)
-        check("queryDoc.querySelector('#mq-locate-all').disabled", 'Scalar results must disable Locate all')
         choose('mq-element', '*')
         count(page.evaluate("editor.__hbdsDynamicTest.getData().hypergraph.class.filter(node => node.type !== 'hyperclass').length"))
         check("JSON.stringify(editor.__hbdsDynamicTest.getData()) === sourceBeforeQuery", 'Query changed the source model')
@@ -165,14 +201,17 @@ return window.queryStableTicks >= 4;
         check("document.querySelector('#view-frame').contentWindow === editor && editor.__hbdsDynamicTest.getState().selectedElementId === selectionBeforeQuery && editor.__hbdsDynamicTest.getState().dirty", 'Returning from Query lost editor state')
         page.click('[data-view="query"]')
         count(initial_attributes)
-        locate()
         highlights(initial_attributes, 'classAttribute')
+        check("editor.document.querySelector('#selected-name-input').disabled", 'Query must lock the shared editor')
+        page.click('[data-view="edit"]')
         page.evaluate("""(() => {
           const input = [...editor.document.querySelectorAll('[data-property-path]')].find(input => input.dataset.propertyPath === '["name"]');
           input.value = 'Query changed live'; input.dispatchEvent(new editor.Event('change', {bubbles:true}));
         })()""")
-        wait_for(page, "return queryDoc.querySelector('.mq-result-name')?.title.includes('Query changed live') && queryDoc.querySelector('#mq-element').value === 'Query changed live';", 'automatic live refresh', timeout=8)
-        highlights(0)
+        wait_for(page, "return editor.__hbdsDynamicTest.getData().hypergraph.class.some(n=>n.name==='Query changed live');", 'rename in Edit')
+        page.click('[data-view="query"]')
+        wait_for(page, "return queryDoc.querySelector('.mq-result-name')?.title.includes('Query changed live') && queryDoc.querySelector('#mq-element').value === 'Query changed live';", 'automatic refresh from Edit', timeout=8)
+        highlights(initial_attributes, 'classAttribute')
         page.evaluate("""(() => {
           const current = Number(queryDoc.querySelector('#metamodel-workspace').dataset.ticket);
           const source = editor.HBDSQuerySource.read();
@@ -182,7 +221,6 @@ return window.queryStableTicks >= 4;
         page.evaluate("queryDoc.querySelector('#mq-add').click()")
         choose('mq-step-0', 'ATTOF')
         count(1)
-        locate('#mq-results td:last-child button')
         highlights(1, 'class')
         check("document.querySelector('#view-frame').contentWindow === editor", 'Locate replaced the source frame')
         check("editor.__hbdsDynamicTest.getState().selectedElementId===selectionBeforeQuery", 'Locate changed the editing selection')
@@ -208,8 +246,13 @@ return window.queryStableTicks >= 4;
         count(len(forward))
         compact_builder()
         check("!queryDoc.querySelector('#mq-direction') && queryDoc.querySelector('#mq-functor').value==='COUPLE'", 'COUPLE must retain its original name and direction')
-        locate()
-        highlights(len(forward), 'classLink')
+        # Selecting an operand may frame its class. Filtering and locating the
+        # resulting links must preserve the camera the reader now has.
+        save_camera()
+        page.evaluate("(()=>{const f=queryDoc.querySelector('#mq-result-filter');f.value='__no_such_link__';f.dispatchEvent(new Event('input'));})()")
+        highlights(0)
+        page.evaluate("(()=>{const f=queryDoc.querySelector('#mq-result-filter');f.value='';f.dispatchEvent(new Event('input'));})()")
+        highlights(len(forward), 'classLink', check_camera=True)
         check("editor.document.querySelectorAll('#hbds-query-highlights .query-route').length===2 && editor.document.querySelectorAll('.link-label.hbds-query-highlight').length===2", 'COUPLE must highlight actual link routes and labels')
         screenshot('query-couple.png')
         choose('mq-element', record_key('class', target_id))
@@ -220,7 +263,6 @@ return window.queryStableTicks >= 4;
         choose('mq-target', record_key('class', page.evaluate('queryIsolatedId')))
         count(0)
         highlights(0)
-        check("queryDoc.querySelector('#mq-locate-all').disabled", 'Empty results must disable Locate all')
         check("queryDoc.querySelector('#mq-result-summary').textContent.includes('No matching')", 'Empty results were not explained')
         choose('mq-functor', 'PSC')
         check("queryDoc.querySelector('#mq-element').dataset.value === " + json.dumps(record_key('class', source_id)), 'Compatible source selection was lost')
@@ -255,21 +297,28 @@ return window.queryStableTicks >= 4;
         check("queryDoc.querySelector('#mq-functor').value === 'COUPLE'", 'Escape did not restore the committed selection')
         choose('mq-functor', 'ATT')
         choose('mq-element', '*')
-        count(8)
-        locate()
-        highlights(8, 'classAttribute')
+        attribute_count = sum(len(node.get('attributes', [])) for node in model['hypergraph']['class']
+                              if node.get('type') != 'hyperclass')
+        count(attribute_count)
+        highlights(attribute_count, 'classAttribute')
         compact_builder()
         screenshot('query-desktop.png')
         # Query-local switching keeps the live editor (and its undo history)
         # untouched, while the preview, query results and Locate change together.
-        wait_for(page, "queryDoc.querySelector('#mq-model').click(); return [...queryDoc.querySelectorAll('#mq-model-list [role=option]')].some(option=>option.dataset.value==='models/openbexi_timeline.json') && [...queryDoc.querySelectorAll('#mq-model-list .mq-combo-group')].map(group=>group.textContent).join(',')==='Current session,Models,Tests';", 'grouped model catalog')
+        wait_for(page, "queryDoc.querySelector('#mq-model').click(); return [...queryDoc.querySelectorAll('#mq-model-list [role=option]')].some(option=>option.dataset.value==='HBDS/openbexi_geo/openbexi_geo.json') && [...queryDoc.querySelectorAll('#mq-model-list .mq-combo-group')].map(group=>group.textContent).join(',')==='Current session,Models,Tests';", 'grouped model catalog')
         page.evaluate("queryDoc.querySelector('#mq-model').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); window.editorBeforeSwitch=JSON.stringify(editor.__hbdsDynamicTest.getData()); window.editorCameraBeforeSwitch=JSON.stringify(editor.__hbdsDynamicTest.getState().camera)")
-        choose('mq-model', 'models/openbexi_timeline.json')
-        wait_for(page, "return !document.querySelector('#query-preview-frame').hidden && document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource?.read()?.model.metadata.id==='openbexi_timeline' && !queryDoc.querySelector('#mq-copy').disabled;", 'Query model preview', timeout=60)
+        wait_for(page, "const button=queryDoc.getElementById('mq-open-revision'); return button && !button.hidden && /[0-9a-f]{64}$/.test(button.title);", 'saved Human revision offered alongside the unsaved draft')
+        page.evaluate("window.offeredRevision=queryDoc.getElementById('mq-open-revision').title.match(/[0-9a-f]{64}$/)[0]; queryDoc.getElementById('mq-open-revision').click()")
+        wait_for(page, "const preview=document.querySelector('#query-preview-frame'); return !preview.hidden && preview.contentWindow.HBDSQuerySource?.read()?.savedRevision===offeredRevision && !queryDoc.querySelector('#mq-copy').disabled;", 'explicit switch to the advertised revision')
+        check("!document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource.read().model.hypergraph.class.some(node=>node.name==='Query unsaved class')", 'A draft class appeared in the saved revision')
+        choose('mq-model', '@current')
+        wait_for(page, "return document.querySelector('#query-preview-frame').hidden && !queryDoc.querySelector('#mq-copy').disabled;", 'return from the saved revision to the draft')
+        check("JSON.stringify(editor.__hbdsDynamicTest.getData())===editorBeforeSwitch && editor.__hbdsDynamicTest.getState().dirty", 'Returning from the saved revision lost the draft')
+        choose('mq-model', 'HBDS/openbexi_geo/openbexi_geo.json')
+        wait_for(page, "return !document.querySelector('#query-preview-frame').hidden && document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource?.read()?.model.metadata.id==='obgeo_model' && !queryDoc.querySelector('#mq-copy').disabled;", 'Query model preview', timeout=60)
         check("queryDoc.querySelector('#mq-functor').dataset.value==='ATT' && queryDoc.querySelector('#mq-element').dataset.value==='*' && queryDoc.querySelector('#mq-model').value===document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource.read().name", 'Model switch did not preserve the functor and synchronize the header and diagram')
-        count(103)
-        locate()
-        highlights(103, 'classAttribute')
+        count(223)
+        highlights(223, 'classAttribute')
         check("JSON.stringify(editor.__hbdsDynamicTest.getData())===editorBeforeSwitch && JSON.stringify(editor.__hbdsDynamicTest.getState().camera)===editorCameraBeforeSwitch && editor.__hbdsDynamicTest.getState().dirty", 'Preview modified the original editing session or camera')
         screenshot('query-model-preview.png')
         page.evaluate("queryDoc.querySelector('#mq-more').click(); queryDoc.querySelector('#mq-result-filter').value='Record'; queryDoc.querySelector('#mq-result-filter').dispatchEvent(new Event('input'))")
@@ -279,7 +328,6 @@ return window.queryStableTicks >= 4;
         choose('mq-functor', 'CONT')
         choose('mq-element', record_key('hyperclass', 'hyper_sales'))
         count(2)
-        locate()
         highlights(2, 'class')
         screenshot('query-test-preview.png')
         # An older fetch must not replace the latest selection. A failed load
@@ -289,21 +337,22 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
   ? new Promise(resolve=>{window.releaseQueryLoad=async()=>{const response=await originalQueryFetch(url,options);resolve(response);window.queryDelayedFinished=true;};})
   : originalQueryFetch(url,options);""")
         choose('mq-model', 'test_models/layout_007_nested_hyperclasses.json')
-        wait_for(page, "return typeof releaseQueryLoad==='function' && queryDoc.querySelector('#mq-locate-all').disabled;", 'disabled results during a pending model load')
-        choose('mq-model', 'models/openbexi_timeline.json')
-        wait_for(page, "return document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource.read()?.model.metadata.id==='openbexi_timeline' && !queryDoc.querySelector('#mq-functor').disabled;", 'latest model wins')
+        wait_for(page, "return typeof releaseQueryLoad==='function' && queryDoc.querySelector('#mq-copy').disabled && !queryDoc.querySelector('#mq-results tr');", 'empty results during a pending model load')
+        highlights(0)
+        choose('mq-model', 'HBDS/openbexi_geo/openbexi_geo.json')
+        wait_for(page, "return document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource.read()?.model.metadata.id==='obgeo_model' && !queryDoc.querySelector('#mq-functor').disabled;", 'latest model wins')
         page.evaluate("releaseQueryLoad(); window.fetch=originalQueryFetch")
         wait_for(page, "return queryDelayedFinished;", 'older model request completed')
-        check("queryDoc.querySelector('#mq-model').dataset.value==='models/openbexi_timeline.json' && queryDoc.querySelector('#mq-element').dataset.value===''", 'Older load replaced the newest model, or retained an element from another model')
+        check("queryDoc.querySelector('#mq-model').dataset.value==='HBDS/openbexi_geo/openbexi_geo.json' && queryDoc.querySelector('#mq-element').dataset.value===''", 'Older load replaced the newest model, or retained an element from another model')
         page.evaluate("window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses.json') ? Promise.resolve(new Response('{}',{status:503})) : originalQueryFetch(url,options)")
         choose('mq-model', 'test_models/layout_007_nested_hyperclasses.json')
-        wait_for(page, "return queryDoc.querySelector('#mq-notice').textContent.includes('503') && queryDoc.querySelector('#mq-model').dataset.value==='models/openbexi_timeline.json';", 'recoverable model load error')
+        wait_for(page, "return queryDoc.querySelector('#mq-notice').textContent.includes('503') && queryDoc.querySelector('#mq-model').dataset.value==='HBDS/openbexi_geo/openbexi_geo.json';", 'recoverable model load error')
         page.evaluate("window.fetch=originalQueryFetch")
         choose('mq-model', '@current')
         wait_for(page, "return document.querySelector('#query-preview-frame').hidden && !document.querySelector('#view-frame').inert && !queryDoc.querySelector('#mq-functor').disabled;", 'restored live editor model')
         choose('mq-functor', 'ATT')
         choose('mq-element', '*')
-        count(8)
+        count(attribute_count)
         check("document.querySelector('#view-frame').contentWindow===editor && JSON.stringify(editor.__hbdsDynamicTest.getData())===editorBeforeSwitch", 'Returning to the current model lost unsaved edits')
         page.cdp.send('Emulation.setDeviceMetricsOverride', {'width':390,'height':844,'deviceScaleFactor':1,'mobile':False})
         check("""(() => {
@@ -311,47 +360,43 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
           return connection.right<tree.left && tree.right<menu.left && queryDoc.documentElement.scrollWidth<=392;
         })()""", 'Mobile utilities overlap navigation or Query overflows')
         wait_for(page, "const diagram=document.querySelector('#view-frame').getBoundingClientRect(), query=document.querySelector('#query-frame').getBoundingClientRect(), header=document.querySelector('.shell-header').getBoundingClientRect(); return diagram.top>=header.bottom && diagram.height>=250 && diagram.bottom<=query.top+1 && query.height>=350 && query.width===390;", 'stacked mobile diagram and Query panel')
-        locate()
-        highlights(8, 'classAttribute')
+        highlights(attribute_count, 'classAttribute')
         screenshot('query-mobile.png')
         compact_builder()
-        choose('mq-model', 'models/openbexi_timeline.json')
-        count(103)
+        choose('mq-model', 'HBDS/openbexi_geo/openbexi_geo.json')
+        count(223)
         check("document.querySelector('#query-preview-frame').getBoundingClientRect().bottom<=document.querySelector('#query-frame').getBoundingClientRect().top+1", 'Model preview overlaps the mobile Query panel')
         page.click('[data-view="edit"]')
         check("document.querySelector('#query-preview-frame').hidden && document.querySelector('#view-frame').contentWindow===editor && JSON.stringify(editor.__hbdsDynamicTest.getData())===editorBeforeSwitch && editor.__hbdsDynamicTest.getState().dirty", 'Closing a preview did not restore the unsaved editor session')
         page.cdp.send('Emulation.setDeviceMetricsOverride', {'width':1600,'height':1000,'deviceScaleFactor':1,'mobile':False})
         wait_for(page, "return editor.document.querySelector('#diagram-viewport').getBoundingClientRect().top-editor.document.querySelector('#canvas-model-title').getBoundingClientRect().bottom>=8;", 'title clearance after mobile Query')
 
-        for mode, scope in [('models','models'), ('tests','test_models')]:
+        for mode, source_label in [('models','Current Models view'), ('tests','Tests diagram')]:
             page.click(f'[data-view="{mode}"]')
-            source_label = 'Current Models view' if mode == 'models' else 'Editor state (includes unsaved changes)'
-            wait_for(page, "const source=document.querySelector('#view-frame').contentWindow?.HBDSQuerySource?.read(); return source?.scope==="+json.dumps(scope)+" && source.source==="+json.dumps(source_label)+";", f'{mode} source', timeout=50)
+            wait_for(page, "const source=document.querySelector('#view-frame').contentWindow?.HBDSQuerySource?.read(); return source?.scope==='models' && source.source==="+json.dumps(source_label)+";", f'{mode} source', timeout=50)
             check("""(() => { const view=document.querySelector('#view-frame').contentWindow, doc=view.document, input=doc.querySelector('#test-model-select') || doc.querySelector('#model-select'); const style=view.getComputedStyle(input); return style.fontSize==='12px' && style.borderRadius==='4px' && style.minHeight==='30px'; })()""", 'Models and Tests must use the shared compact control styles')
             screenshot(f'panels-{mode}.png')
             if mode == 'models':
-                page.evaluate("""(() => { const view=document.querySelector('#view-frame').contentWindow, select=view.document.querySelector('#model-select'); select.value=[...select.options].find(option=>option.value.endsWith('openbexi_timeline.json')).value; select.dispatchEvent(new view.Event('change',{bubbles:true})); })()""")
-                wait_for(page, "return document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model.metadata.id==='openbexi_timeline';", 'large model for pagination', timeout=50)
+                page.evaluate("""(() => { const view=document.querySelector('#view-frame').contentWindow, select=view.document.querySelector('#model-select'); select.value=[...select.options].find(option=>option.value.endsWith('openbexi_geo.json')).value; select.dispatchEvent(new view.Event('change',{bubbles:true})); })()""")
+                wait_for(page, "return document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model.metadata.id==='obgeo_model';", 'large model for pagination', timeout=50)
             else:
                 page.evaluate("""(() => { const view=document.querySelector('#view-frame').contentWindow, select=view.document.querySelector('#test-model-select'); select.value=[...select.options].find(option=>option.value.endsWith('layout_007_nested_hyperclasses.json')).value; select.dispatchEvent(new view.Event('change',{bubbles:true})); })()""")
-                wait_for(page, "return document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model.hypergraph.class.some(node=>node.id==='hyper_enterprise');", 'nested containment fixture', timeout=50)
+                wait_for(page, "const source=document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read(); return source.scope==='test_models' && source.model.hypergraph.class.some(node=>node.id==='hyper_enterprise');", 'nested containment fixture', timeout=50)
             page.evaluate("window.expectedQuerySource=document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read()")
             page.click('[data-view="query"]')
             wait_for(page, "return queryDoc.querySelector('#mq-model-name').textContent===expectedQuerySource.name && !queryDoc.querySelector('#mq-functor').disabled;", f'{mode} snapshot')
             choose('mq-functor', 'CONT')
-            choose('mq-element', record_key('hyperclass', 'obt_model' if mode == 'models' else 'hyper_enterprise'))
-            count(11 if mode == 'models' else 0)
+            choose('mq-element', record_key('hyperclass', 'obgeo_configuration' if mode == 'models' else 'hyper_enterprise'))
+            count(6 if mode == 'models' else 0)
             check("queryDoc.querySelector('#mq-functor').value==='CONT' && queryDoc.querySelector('#mq-functor').title.includes('directly')", 'CONT must be the direct class inclusion functor')
             if mode == 'models':
-                locate()
-                highlights(11, 'class')
+                highlights(6, 'class')
                 screenshot('query-cont.png')
             choose('mq-functor', 'CONTN')
-            count(11 if mode == 'models' else 4)
+            count(6 if mode == 'models' else 4)
             choose('mq-functor', 'HCONT')
             count(0 if mode == 'models' else 2)
             if mode == 'tests':
-                locate()
                 highlights(2, 'hyperclass')
                 screenshot('query-hcont.png')
                 page.evaluate("queryDoc.querySelector('#mq-add').click()")
@@ -363,10 +408,13 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
                 count(1)
                 check("queryDoc.querySelector('.mq-result-name').title.includes('hyper_enterprise')", 'HCONTOF returned the wrong containing hyperclass')
             choose('mq-functor', 'CONTOF')
-            choose('mq-element', record_key('class', 'obt_record' if mode == 'models' else 'class_account'))
+            choose('mq-element', record_key('class', 'obgeo_workspace' if mode == 'models' else 'class_account'))
             count(1)
-            check("queryDoc.querySelector('.mq-result-name').title.includes("+json.dumps('obt_source' if mode == 'models' else 'hyper_sales')+")", 'CONTOF returned the wrong direct parent')
+            check("queryDoc.querySelector('.mq-result-name').title.includes("+json.dumps('obgeo_configuration' if mode == 'models' else 'hyper_sales')+")", 'CONTOF returned the wrong direct parent')
             choose('mq-functor', 'ATT')
+            if mode == 'models':
+                save_camera()
+                page.evaluate("window.queryModelBeforeLocate=JSON.stringify(document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model)")
             choose('mq-element', '*')
             total = page.evaluate("expectedQuerySource.model.hypergraph.class.filter(node=>node.type!=='hyperclass').reduce((sum,node)=>sum+(node.attributes||[]).length,0)")
             count(total)
@@ -375,32 +423,122 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
                 check("queryDoc.querySelectorAll('#mq-results tr').length===25 && queryDoc.querySelector('#mq-page').textContent.includes('Page 1')", 'Default pagination is not 25 rows')
                 page.evaluate("window.firstQueryRow=queryDoc.querySelector('#mq-results tr').textContent; queryDoc.querySelector('#mq-more').click()")
                 check("queryDoc.querySelector('#mq-results tr').textContent!==firstQueryRow && queryDoc.querySelector('#mq-page').textContent.includes('Page 2')", 'Pagination did not change rows')
-                page.evaluate("window.queryModelBeforeLocate=JSON.stringify(document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model)")
-                locate()
-                highlights(total, 'classAttribute')
-                check("queryDoc.querySelector('#mq-page').textContent.includes('Page 2') && JSON.stringify(document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model)===queryModelBeforeLocate", 'Locate all changed pagination or source data')
+                copied = copied_result()
+                assert copied['query']['type'] == 'class' and copied['result']['type'] == 'classAttribute'
+                assert len(copied['result']['items']) == total, 'Copy JSON exported only the visible page'
+                expected_attribute_ids = page.evaluate("expectedQuerySource.model.hypergraph.class.filter(node=>node.type!=='hyperclass').flatMap(node=>(node.attributes||[]).map(attribute=>attribute.id)).sort()")
+                assert sorted(item['id'] for item in copied['result']['items']) == expected_attribute_ids, 'Copied attribute identities differ from the complete source definitions'
+                highlights(total, 'classAttribute', check_camera=True)
+                check("queryDoc.querySelector('#mq-page').textContent.includes('Page 2') && JSON.stringify(document.querySelector('#view-frame').contentWindow.HBDSQuerySource.read().model)===queryModelBeforeLocate", 'Automatic highlighting changed pagination or source data')
                 screenshot('query-all-pages.png')
-                page.evaluate("queryDoc.querySelector('#mq-result-filter').value='obt_record_attr_'; queryDoc.querySelector('#mq-result-filter').dispatchEvent(new Event('input'))")
-                highlights(0)
+                page.evaluate("queryDoc.querySelector('#mq-result-filter').value='obgeo_workspace_a_'; queryDoc.querySelector('#mq-result-filter').dispatchEvent(new Event('input'))")
                 wait_for(page, "return queryDoc.querySelector('#mq-page').textContent.includes('Page 1') && queryDoc.querySelectorAll('#mq-results tr').length>0;", 'filtered result page')
-                filtered_count = page.evaluate("expectedQuerySource.model.hypergraph.class.find(node=>node.id==='obt_record').attributes.length")
-                locate()
-                highlights(filtered_count, 'classAttribute')
-                check("[...document.querySelector('#view-frame').contentDocument.querySelectorAll('#hbds-query-highlights g')].every(group=>group.dataset.id.startsWith('obt_record_attr_'))", 'Locate all ignored the Results filter')
+                filtered_count = page.evaluate("expectedQuerySource.model.hypergraph.class.find(node=>node.id==='obgeo_workspace').attributes.length")
+                copied = copied_result()
+                assert len(copied['result']['items']) == total, 'Display filtering changed the complete exported query result'
+                highlights(filtered_count, 'classAttribute', check_camera=True)
+                check("[...document.querySelector('#view-frame').contentDocument.querySelectorAll('#hbds-query-highlights g')].every(group=>group.dataset.id.startsWith('obgeo_workspace_a_'))", 'Highlights ignored the Results filter')
                 screenshot('query-filtered-highlights.png')
                 page.evaluate("queryDoc.querySelector('#mq-result-filter').value='__no_matching_result__'; queryDoc.querySelector('#mq-result-filter').dispatchEvent(new Event('input'))")
                 highlights(0)
-                wait_for(page, "return queryDoc.querySelector('#mq-locate-all').disabled && !queryDoc.querySelector('#mq-results tr');", 'disabled Locate all for empty filtered results')
+                wait_for(page, "return !queryDoc.querySelector('#mq-results tr');", 'empty filtered results')
                 page.evaluate("queryDoc.querySelector('#mq-result-filter').value=''; queryDoc.querySelector('#mq-result-filter').dispatchEvent(new Event('input'))")
                 wait_for(page, "return queryDoc.querySelectorAll('#mq-results tr').length===25;", 'restored unfiltered results')
+                highlights(total, 'classAttribute')
                 page.evaluate("queryDoc.querySelector('#mq-page-size').value='50'; queryDoc.querySelector('#mq-page-size').dispatchEvent(new Event('change'))")
                 check("queryDoc.querySelectorAll('#mq-results tr').length===50 && queryDoc.querySelector('#mq-page').textContent.includes('Page 1')", 'Page-size change did not reset pagination')
                 page.evaluate("queryDoc.querySelector('#mq-add').click()")
                 choose('mq-step-0', 'CARD')
                 count(total)
                 check("queryDoc.querySelector('#mq-add').disabled && queryDoc.querySelector('#mq-result-summary').textContent.includes('complete query result')", 'Count was paginated or allowed another step')
+                highlights(0)
+                page.evaluate("const stage=queryDoc.querySelector('#mq-stage'); stage.value='1'; stage.dispatchEvent(new Event('change'))")
+                highlights(total, 'classAttribute')
+                page.evaluate("stage.value='2'; stage.dispatchEvent(new Event('change'))")
+                highlights(0)
+                copied = copied_result()
+                assert copied['result']['kind'] == 'scalar' and copied['result']['value'] == total, 'Copy JSON lost the complete scalar result'
                 page.evaluate("queryDoc.querySelector('#mq-clear').click()")
                 count(total)
+        # Use the real transient preview API with a controlled semantic fixture.
+        # Its visual parent deliberately disagrees with its explicit memberships.
+        # No test model is saved and the original editor remains untouched.
+        choose('mq-model', 'HBDS/openbexi_geo/openbexi_geo.json')
+        wait_for(page, "return !document.querySelector('#query-preview-frame').hidden && document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource?.showModel && !queryDoc.querySelector('#mq-functor').disabled;", 'semantic qualification preview', timeout=60)
+        semantic_fixture = json.loads((ROOT_DIR / 'tests_and_integration/fixtures/functors/semantic.json').read_text(encoding='utf-8'))
+        # This UI scenario changes classifications below; object instance values
+        # belong to the dedicated semantic suite and would become invalid here.
+        semantic_fixture['hypergraph']['object'] = []
+        semantic_fixture['hypergraph']['objectLink'] = []
+        for record in semantic_fixture['hypergraph']['class'] + semantic_fixture['hypergraph']['link']:
+            record['name'] = record['id']
+        page.evaluate("window.querySemanticFixture=" + json.dumps(semantic_fixture))
+        page.evaluate("""(() => {
+          const preview=document.querySelector('#query-preview-frame').contentWindow;
+          window.querySavedPreview=preview.HBDSQuerySource.read();
+          preview.HBDSQuerySource.showModel(querySemanticFixture, {
+            name:'Synthetic hyperclass qualification', scope:'test_models', view:'tests',
+            source:'Qualification fixture', selectionKey:'HBDS/openbexi_geo/openbexi_geo.json'
+          });
+        })()""")
+        wait_for(page, "return queryDoc.querySelector('#mq-model-name').textContent==='Synthetic hyperclass qualification' && !queryDoc.querySelector('#mq-functor').disabled;", 'semantic snapshot refresh')
+        choose('mq-functor', 'HATT')
+        choose('mq-element', record_key('hyperclass', 'outer'))
+        count(1)
+        copied = copied_result()
+        assert [(item['id'], item['type'], item['ownerId']) for item in copied['result']['items']] == [('common', 'hyperattribute', 'outer')]
+        highlights(1, 'hyperattribute')
+        page.evaluate("queryDoc.querySelector('#mq-add').click()")
+        choose('mq-step-0', 'HATTOF')
+        count(1)
+        assert [item['id'] for item in copied_result()['result']['items']] == ['outer']
+        choose('mq-functor', 'ATT')
+        choose('mq-element', record_key('class', 'child'))
+        count(1)
+        assert [item['id'] for item in copied_result()['result']['items']] == ['localValue'], 'Structural ATT incorrectly materialized inherited hyperattributes'
+        choose('mq-functor', 'HPSC')
+        choose('mq-element', record_key('hyperclass', 'outer'))
+        count(1)
+        copied = copied_result()
+        assert [(item['id'], item['type'], item['direction']) for item in copied['result']['items']] == [('serves', 'hyperlink', 'forward')]
+        highlights(1, 'hyperlink')
+        page.evaluate("queryDoc.querySelector('#mq-add').click()")
+        choose('mq-step-0', 'HINV')
+        count(1)
+        assert copied_result()['result']['items'][0]['direction'] == 'reverse'
+        page.evaluate("queryDoc.querySelector('#mq-add').click()")
+        choose('mq-step-1', 'HFIN')
+        count(1)
+        assert [item['id'] for item in copied_result()['result']['items']] == ['outer'], 'Reverse hyperlink endpoint is wrong'
+        page.evaluate("queryDoc.querySelector('#mq-clear').click()")
+        page.evaluate("queryDoc.querySelector('#mq-add').click()")
+        choose('mq-step-0', 'HFIN')
+        count(1)
+        assert [item['id'] for item in copied_result()['result']['items']] == ['siteGroup']
+        choose('mq-functor', 'CONT')
+        choose('mq-element', record_key('hyperclass', 'visual'))
+        count(0)
+        choose('mq-element', record_key('hyperclass', 'right'))
+        count(1)
+        assert [item['id'] for item in copied_result()['result']['items']] == ['child'], 'Explicit membership lost to presentation nesting'
+        choose('mq-functor', 'CONTN')
+        choose('mq-element', record_key('hyperclass', 'outer'))
+        count(2)
+        assert [item['id'] for item in copied_result()['result']['items']] == ['base', 'child']
+        # Empty membership remains authoritative, even though children/parentClassId persist.
+        page.evaluate("""(() => {
+          const preview=document.querySelector('#query-preview-frame').contentWindow;
+          const source=preview.HBDSQuerySource.read(), model=structuredClone(source.model);
+          model.hypergraph.membership=[];
+          preview.HBDSQuerySource.showModel(model, source);
+        })()""")
+        count(0)
+        choose('mq-element', record_key('hyperclass', 'visual'))
+        count(0)
+        page.evaluate("document.querySelector('#query-preview-frame').contentWindow.HBDSQuerySource.showModel(querySavedPreview.model,querySavedPreview)")
+        wait_for(page, "return queryDoc.querySelector('#mq-model-name').textContent===querySavedPreview.name;", 'restored preview after semantic qualification')
+        choose('mq-model', '@current')
+        print('PASS Query semantics: positive hyperattributes and hyperlinks, reversed endpoints, explicit membership precedence, and complete copied JSON')
         page.click('[data-view="help"]')
         check("""(() => { const help=document.querySelector('#shell-help'), rect=help.getBoundingClientRect(); return !help.hidden && help.contains(document.elementFromPoint(rect.left+20,rect.top+20)); })()""", 'Help is hidden behind Query')
         check("""(() => { const summaries=[...document.querySelectorAll('#shell-help .help-section > summary')]; return new Set(summaries.map(element=>getComputedStyle(element).backgroundColor)).size===3 && summaries.every(element=>getComputedStyle(element).fontSize==='13px'); })()""", 'Help must share the compact section headers and soft palette')
@@ -432,9 +570,9 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
         page.evaluate("window.queryDoc=document.querySelector('#query-frame').contentDocument")
         choose('mq-element','*')
         check("Number(queryDoc.querySelector('#mq-result-count').textContent)>0",'Static active-model query returned no attributes')
-        wait_for(page, "queryDoc.querySelector('#mq-model').click(); return Boolean(queryDoc.querySelector('#mq-model-list [data-value=\"models/openbexi_timeline.json\"]'));", 'static model catalog')
-        choose('mq-model', 'models/openbexi_timeline.json')
-        count(103)
+        wait_for(page, "queryDoc.querySelector('#mq-model').click(); return Boolean(queryDoc.querySelector('#mq-model-list [data-value=\"HBDS/openbexi_geo/openbexi_geo.json\"]'));", 'static model catalog')
+        choose('mq-model', 'HBDS/openbexi_geo/openbexi_geo.json')
+        count(223)
         page.evaluate("queryDoc.querySelector('#mq-catalog-search').value='OATT';queryDoc.querySelector('#mq-catalog-search').dispatchEvent(new Event('input'))")
         check("queryDoc.querySelector('#mq-catalog-list').textContent.includes('Unavailable')",'Unavailable capabilities were not explained')
         # The shell's connection probe correctly receives 404 from static-only hosting.

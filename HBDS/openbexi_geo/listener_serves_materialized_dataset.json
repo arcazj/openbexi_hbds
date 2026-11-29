@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_serves:obgeo_listener:obgeo_dataset",
+  "classLinkId": "obgeo_link_serves",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_serves",
+      "id": "obgeo_ol_serves_java_api_earthquake_dataset",
+      "sourceObjectId": "obgeo_obj_java_api",
+      "targetObjectId": "obgeo_obj_earthquake_dataset"
+    },
+    {
+      "classLinkId": "obgeo_link_serves",
+      "id": "obgeo_ol_serves_java_api_volcano_dataset",
+      "sourceObjectId": "obgeo_obj_java_api",
+      "targetObjectId": "obgeo_obj_volcano_dataset"
+    },
+    {
+      "classLinkId": "obgeo_link_serves",
+      "id": "obgeo_ol_serves_python_api_earthquake_dataset",
+      "sourceObjectId": "obgeo_obj_python_api",
+      "targetObjectId": "obgeo_obj_earthquake_dataset"
+    },
+    {
+      "classLinkId": "obgeo_link_serves",
+      "id": "obgeo_ol_serves_python_api_volcano_dataset",
+      "sourceObjectId": "obgeo_obj_python_api",
+      "targetObjectId": "obgeo_obj_volcano_dataset"
+    }
+  ]
+}

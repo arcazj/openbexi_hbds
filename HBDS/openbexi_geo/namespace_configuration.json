@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_namespace",
+  "classId": "obgeo_namespace",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_earthquake",
+      "name": "earthquake live configuration",
+      "attributes": {
+        "config_version": 3,
+        "namespace": "earthquake",
+        "model": "models/geoscience.json",
+        "enable": true,
+        "target_path": "/data/earthquake/yyyy/mm/dd",
+        "connectors": [
+          "java_api",
+          "python_api"
+        ],
+        "sources": [
+          {
+            "converter_plugin": "earthquake",
+            "execution": {
+              "mode": "once",
+              "resume_on_restart": false
+            },
+            "id": "input",
+            "source_plugin": "earthquake"
+          }
+        ],
+        "render": {},
+        "filter": {}
+      }
+    },
+    {
+      "id": "obgeo_obj_volcano",
+      "name": "volcano live configuration",
+      "attributes": {
+        "config_version": 3,
+        "namespace": "volcano",
+        "model": "models/geoscience.json",
+        "enable": true,
+        "target_path": "/data/volcano/yyyy/mm/dd",
+        "connectors": [
+          "java_api",
+          "python_api"
+        ],
+        "sources": [
+          {
+            "converter_plugin": "volcano",
+            "execution": {
+              "mode": "once",
+              "resume_on_restart": false
+            },
+            "id": "input",
+            "source_plugin": "volcano"
+          }
+        ],
+        "render": {},
+        "filter": {}
+      }
+    }
+  ]
+}

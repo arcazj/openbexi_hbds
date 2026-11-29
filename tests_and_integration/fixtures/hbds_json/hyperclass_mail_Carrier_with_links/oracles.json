@@ -1,0 +1,487 @@
+{
+  "source": "prompts/hbds2json.md appendix A.3-A.4; explicitly enumerated expectations",
+  "counts": {
+    "objects": 13,
+    "objectLinks": 11,
+    "attributeValues": 104
+  },
+  "classes": {
+    "carrier": [
+      "carrier_001",
+      "carrier_002",
+      "carrier_003"
+    ],
+    "person": [
+      "person_001",
+      "person_002",
+      "person_003",
+      "person_004"
+    ],
+    "letter": [
+      "letter_001",
+      "letter_002",
+      "letter_003"
+    ],
+    "package": [
+      "package_001",
+      "package_002",
+      "package_003"
+    ]
+  },
+  "isolated": [
+    "carrier_003",
+    "person_004",
+    "letter_003",
+    "package_003"
+  ],
+  "edges": {
+    "sends_001": [
+      "sends",
+      "carrier_001",
+      "letter_001"
+    ],
+    "sends_002": [
+      "sends",
+      "carrier_001",
+      "letter_002"
+    ],
+    "sends_003": [
+      "sends",
+      "carrier_001",
+      "package_001"
+    ],
+    "sends_004": [
+      "sends",
+      "carrier_002",
+      "letter_002"
+    ],
+    "sends_005": [
+      "sends",
+      "carrier_002",
+      "package_001"
+    ],
+    "sends_006": [
+      "sends",
+      "carrier_002",
+      "package_002"
+    ],
+    "receives_001": [
+      "receives",
+      "letter_001",
+      "person_001"
+    ],
+    "receives_002": [
+      "receives",
+      "letter_002",
+      "person_001"
+    ],
+    "receives_003": [
+      "receives",
+      "letter_002",
+      "person_002"
+    ],
+    "receives_004": [
+      "receives",
+      "package_001",
+      "person_002"
+    ],
+    "receives_005": [
+      "receives",
+      "package_002",
+      "person_003"
+    ]
+  },
+  "traversals": [
+    {
+      "start": "carrier_001",
+      "steps": [
+        [
+          "direct",
+          "sends"
+        ]
+      ],
+      "objects": [
+        "letter_001",
+        "letter_002",
+        "package_001"
+      ],
+      "pathCount": 3,
+      "paths": [
+        [
+          "sends_001"
+        ],
+        [
+          "sends_002"
+        ],
+        [
+          "sends_003"
+        ]
+      ]
+    },
+    {
+      "start": "letter_002",
+      "steps": [
+        [
+          "inverse",
+          "sends"
+        ]
+      ],
+      "objects": [
+        "carrier_001",
+        "carrier_002"
+      ],
+      "pathCount": 2,
+      "paths": [
+        [
+          "sends_002"
+        ],
+        [
+          "sends_004"
+        ]
+      ]
+    },
+    {
+      "start": "carrier_001",
+      "steps": [
+        [
+          "direct",
+          "sends"
+        ],
+        [
+          "direct",
+          "receives"
+        ]
+      ],
+      "objects": [
+        "person_001",
+        "person_002"
+      ],
+      "pathCount": 4,
+      "paths": [
+        [
+          "sends_001",
+          "receives_001"
+        ],
+        [
+          "sends_002",
+          "receives_002"
+        ],
+        [
+          "sends_002",
+          "receives_003"
+        ],
+        [
+          "sends_003",
+          "receives_004"
+        ]
+      ]
+    },
+    {
+      "start": "carrier_002",
+      "steps": [
+        [
+          "direct",
+          "sends"
+        ],
+        [
+          "direct",
+          "receives"
+        ]
+      ],
+      "objects": [
+        "person_001",
+        "person_002",
+        "person_003"
+      ],
+      "pathCount": 4,
+      "paths": [
+        [
+          "sends_004",
+          "receives_002"
+        ],
+        [
+          "sends_004",
+          "receives_003"
+        ],
+        [
+          "sends_005",
+          "receives_004"
+        ],
+        [
+          "sends_006",
+          "receives_005"
+        ]
+      ]
+    },
+    {
+      "start": "person_002",
+      "steps": [
+        [
+          "inverse",
+          "receives"
+        ],
+        [
+          "inverse",
+          "sends"
+        ]
+      ],
+      "objects": [
+        "carrier_001",
+        "carrier_002"
+      ],
+      "pathCount": 4,
+      "paths": [
+        [
+          "receives_003",
+          "sends_002"
+        ],
+        [
+          "receives_003",
+          "sends_004"
+        ],
+        [
+          "receives_004",
+          "sends_003"
+        ],
+        [
+          "receives_004",
+          "sends_005"
+        ]
+      ]
+    },
+    {
+      "start": "carrier_001",
+      "steps": [
+        [
+          "direct",
+          "sends"
+        ],
+        [
+          "inverse",
+          "sends"
+        ]
+      ],
+      "objects": [
+        "carrier_001",
+        "carrier_002"
+      ],
+      "pathCount": 5,
+      "paths": [
+        [
+          "sends_001",
+          "sends_001"
+        ],
+        [
+          "sends_002",
+          "sends_002"
+        ],
+        [
+          "sends_002",
+          "sends_004"
+        ],
+        [
+          "sends_003",
+          "sends_003"
+        ],
+        [
+          "sends_003",
+          "sends_005"
+        ]
+      ]
+    },
+    {
+      "start": "carrier_003",
+      "steps": [
+        [
+          "direct",
+          "sends"
+        ]
+      ],
+      "objects": [],
+      "pathCount": 0,
+      "paths": []
+    }
+  ],
+  "values": {
+    "carrier_001": {
+      "local": [
+        "North",
+        "Avery",
+        "EMP-001",
+        "R-01",
+        "Test Central",
+        "+1-202-555-0101"
+      ]
+    },
+    "carrier_002": {
+      "local": [
+        "South",
+        "Morgan",
+        "EMP-002",
+        "R-02",
+        "Test Central",
+        "+1-202-555-0102"
+      ]
+    },
+    "carrier_003": {
+      "local": [
+        "West",
+        "Riley",
+        "EMP-003",
+        "R-03",
+        "Test Annex",
+        "+1-202-555-0103"
+      ]
+    },
+    "person_001": {
+      "local": [
+        "Reed",
+        "Alex",
+        "1 Example Lane, Testville",
+        "+1-202-555-0111",
+        "alex@example.invalid"
+      ]
+    },
+    "person_002": {
+      "local": [
+        "Lake",
+        "Sam",
+        "2 Example Lane, Testville",
+        "+1-202-555-0112",
+        "sam@example.invalid"
+      ]
+    },
+    "person_003": {
+      "local": [
+        "Hill",
+        "Robin",
+        "3 Example Lane, Testville",
+        "+1-202-555-0113",
+        "robin@example.invalid"
+      ]
+    },
+    "person_004": {
+      "local": [
+        "Field",
+        "Taylor",
+        "4 Example Lane, Testville",
+        "+1-202-555-0114",
+        "taylor@example.invalid"
+      ]
+    },
+    "letter_001": {
+      "inherited": [
+        "M-L001",
+        "2026-01-10",
+        "2026-01-11",
+        "delivered",
+        0.02,
+        "normal",
+        "TR-L001"
+      ],
+      "local": [
+        "DL",
+        "standard",
+        "10 Sender Road, Testville",
+        "1 Example Lane, Testville"
+      ]
+    },
+    "letter_002": {
+      "inherited": [
+        "M-L002",
+        "2026-01-10",
+        "2026-01-12",
+        "delivered",
+        0.03,
+        "urgent",
+        "TR-L002"
+      ],
+      "local": [
+        "C5",
+        "priority",
+        "20 Sender Road, Testville",
+        "2 Example Lane, Testville"
+      ]
+    },
+    "letter_003": {
+      "inherited": [
+        "M-L003",
+        null,
+        null,
+        "draft",
+        0.01,
+        "normal",
+        null
+      ],
+      "local": [
+        "DL",
+        "none",
+        "30 Sender Road, Testville",
+        "4 Example Lane, Testville"
+      ]
+    },
+    "package_001": {
+      "inherited": [
+        "M-P001",
+        "2026-01-10",
+        "2026-01-11",
+        "delivered",
+        1.2,
+        "normal",
+        "TR-P001"
+      ],
+      "local": [
+        [
+          20,
+          15,
+          10
+        ],
+        "Books",
+        false,
+        0
+      ]
+    },
+    "package_002": {
+      "inherited": [
+        "M-P002",
+        "2026-01-11",
+        "2026-01-12",
+        "delivered",
+        0.8,
+        "urgent",
+        "TR-P002"
+      ],
+      "local": [
+        [
+          15,
+          10,
+          8
+        ],
+        "Glass sample",
+        true,
+        100
+      ]
+    },
+    "package_003": {
+      "inherited": [
+        "M-P003",
+        null,
+        null,
+        "draft",
+        2.0,
+        "normal",
+        null
+      ],
+      "local": [
+        [
+          30,
+          20,
+          15
+        ],
+        "Test materials",
+        false,
+        0
+      ]
+    }
+  }
+}

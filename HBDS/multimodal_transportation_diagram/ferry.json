@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_ferry",
+  "classId": "multimodal_transportation_diagram_ferry",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": []
+}

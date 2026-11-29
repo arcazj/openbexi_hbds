@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_user_filter",
+  "classId": "obgeo_user_filter",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_ref_guest_0",
+      "name": "guest: volcano/ALL",
+      "attributes": {
+        "namespace": "volcano",
+        "name": "ALL",
+        "access": "view",
+        "workspace": "GEO_Workspace"
+      }
+    },
+    {
+      "id": "obgeo_obj_ref_guest_1",
+      "name": "guest: _all/ALL",
+      "attributes": {
+        "namespace": "_all",
+        "name": "ALL",
+        "access": "view",
+        "workspace": "GEO_Workspace"
+      }
+    },
+    {
+      "id": "obgeo_obj_ref_local_user_1_0",
+      "name": "local_user_1: volcano/ALL",
+      "attributes": {
+        "namespace": "volcano",
+        "name": "ALL",
+        "access": "owner",
+        "workspace": "GEO_Workspace"
+      }
+    },
+    {
+      "id": "obgeo_obj_ref_local_user_1_1",
+      "name": "local_user_1: _all/ALL",
+      "attributes": {
+        "namespace": "_all",
+        "name": "ALL",
+        "access": "owner",
+        "workspace": "GEO_Workspace"
+      }
+    },
+    {
+      "id": "obgeo_obj_ref_local_user_1_2",
+      "name": "local_user_1: _all/by_namespace",
+      "attributes": {
+        "namespace": "_all",
+        "name": "by_namespace",
+        "access": "owner",
+        "workspace": "GEO_Workspace"
+      }
+    },
+    {
+      "id": "obgeo_obj_ref_local_user_1_3",
+      "name": "local_user_1: _all/By_mag",
+      "attributes": {
+        "namespace": "_all",
+        "name": "By_mag",
+        "access": "owner",
+        "workspace": "GEO_Workspace"
+      }
+    }
+  ]
+}

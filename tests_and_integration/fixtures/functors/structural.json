@@ -1,0 +1,26 @@
+{
+  "metadata": {"name": "Synthetic qualification topology", "purpose": "Hand-reasoned identities; not observed business data."},
+  "hypergraph": {
+    "class": [
+      {"id": "h", "name": "Container", "type": "hyperclass", "attributes": [{"id": "ha", "name": "Shared"}], "children": ["a", "inner", "shared"]},
+      {"id": "h2", "name": "Container", "type": "hyperclass", "attributes": [{"id": "h2a", "name": "Shared"}]},
+      {"id": "inner", "type": "hyperclass", "parentClassId": "h", "children": ["b", "shared"]},
+      {"id": "a", "name": "Homonym", "parentClassId": "h", "attributes": [{"id": "aa", "name": "Value"}, {"id": "aa2", "name": "Value"}, "Legacy"], "children": ["deep"]},
+      {"id": "b", "name": "Homonym", "attributes": [{"id": "ba", "name": "Value"}]},
+      {"id": "c", "name": "Empty"},
+      {"id": "shared", "name": "Shared descendant"},
+      {"id": "deep", "name": "Nested in an ordinary class"}
+    ],
+    "link": [
+      {"id": "ab", "sourceClassId": "a", "targetClassId": "b"},
+      {"id": "ab2", "sourceClassId": "a", "targetClassId": "b"},
+      {"id": "ba-link", "sourceClassId": "b", "targetClassId": "a"},
+      {"id": "self", "sourceClassId": "a", "targetClassId": "a"},
+      {"id": "hh", "sourceClassId": "h", "targetClassId": "h2"},
+      {"id": "hh2", "sourceClassId": "h", "targetClassId": "h2"},
+      {"id": "hback", "sourceClassId": "h2", "targetClassId": "h"},
+      {"id": "hself", "sourceClassId": "h", "targetClassId": "h"},
+      {"id": "mixed", "sourceClassId": "h", "targetClassId": "a"}
+    ]
+  }
+}

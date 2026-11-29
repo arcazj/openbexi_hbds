@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_record_render",
+  "classId": "obgeo_record_render",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": []
+}

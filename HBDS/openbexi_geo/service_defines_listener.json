@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_listeners:obgeo_service:obgeo_listener",
+  "classLinkId": "obgeo_link_listeners",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_listeners",
+      "id": "obgeo_ol_listeners_service_java_api",
+      "sourceObjectId": "obgeo_obj_service",
+      "targetObjectId": "obgeo_obj_java_api"
+    },
+    {
+      "classLinkId": "obgeo_link_listeners",
+      "id": "obgeo_ol_listeners_service_python_api",
+      "sourceObjectId": "obgeo_obj_service",
+      "targetObjectId": "obgeo_obj_python_api"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_service",
+  "classId": "obgeo_service",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_service",
+      "name": "GEO shared service",
+      "attributes": {
+        "config_version": 3,
+        "collector_ui": {
+          "host": "127.0.0.1",
+          "port": 8765
+        },
+        "server": {
+          "log_level": "INFO",
+          "poll_seconds": 5,
+          "settle_seconds": 0,
+          "verify_seconds": 300
+        },
+        "timeline_server": {
+          "poll_seconds": 5
+        },
+        "connectors": [
+          {
+            "host": "127.0.0.1",
+            "id": "java_api",
+            "owner": "java",
+            "port": 8080,
+            "type": "http"
+          },
+          {
+            "host": "127.0.0.1",
+            "id": "python_api",
+            "owner": "python",
+            "port": 8783,
+            "type": "http"
+          }
+        ],
+        "plugins": {
+          "roots": [
+            "plugins"
+          ]
+        },
+        "state_root": "../.local-private/timeline-collector"
+      }
+    }
+  ]
+}

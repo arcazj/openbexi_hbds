@@ -2,6 +2,8 @@
 
 This tutorial creates a conservative v1 structural diagram that the current simulator can render and edit. It deliberately avoids claiming TAD, functor, inheritance, prototype, unit, or fuzzy semantics that are outside the v1 contract.
 
+Use the reusable modeling prompt when creating a structure or auditing an existing model. It covers the twelve errors in chapter 10.12 and the evidence needed to verify each one. [Create or audit an HBDS structure](../prompts/hbds_structure_creation_and_audit_prompt.md)
+
 ## Goal
 
 Model a small parcel-delivery domain with one visual domain container, two classes, attributes, and a relationship.

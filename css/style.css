@@ -33,7 +33,7 @@
   --hbds-menu-session-accent: #be123c;
   --hbds-menu-session-soft: #fff0f4;
   --shell-menu-height: 76px;
-  --shell-menu-width: 400px;
+  --shell-menu-width: var(--hbds-model-panel-width);
   --models-side-panel-width: 305px;
   --models-collab-width: min(38vw, 480px);
 }
@@ -61,6 +61,12 @@ body.has-collaboration-split #container {
 
 body.embedded-shell-menu.has-collaboration-split #container {
   right: 0;
+}
+
+@media (min-width: 901px) {
+  body.embedded-shell-menu:not(.hbds-editor):not(.hbds-query-diagram) #container {
+    right: var(--hbds-model-panel-width);
+  }
 }
 
 #canvas-model-title {
@@ -686,6 +692,56 @@ select {
 #model-overview.is-dragging #model-overview-canvas,
 #model-overview.is-dragging #model-overview-viewport {
   cursor: grabbing;
+}
+
+/* Query uses the same overview geometry as Edit. Both follow the shell breakpoint,
+   even when the diagram is hosted in a narrower iframe beside the query pane. */
+body:is(.hbds-editor, .hbds-query-diagram) #model-overview {
+  position: fixed;
+  box-sizing: border-box;
+  left: 116px;
+  width: 224px;
+  height: 150px;
+}
+body:is(.hbds-editor, .hbds-query-diagram) #model-overview-viewport { box-sizing: border-box; }
+body.hbds-editor:not(.model-tree-collapsed) #model-overview {
+  left: calc(var(--tree-width) + 16px);
+}
+body.hbds-editor.hbds-query-diagram:not(.model-tree-collapsed) #model-overview,
+body.hbds-compact-overview:is(.hbds-editor, .hbds-query-diagram) #model-overview { left: 16px; }
+body.hbds-compact-overview:is(.hbds-editor, .hbds-query-diagram) #model-overview {
+  width: 168px;
+  height: 112px;
+}
+
+@media (max-width: 900px) {
+  body.embedded-shell-menu #canvas-model-title {
+    width: max-content;
+    max-width: calc(100% - 24px);
+  }
+  body.embedded-shell-menu:not(.hbds-query-diagram) #model-overview {
+    top: calc(var(--shell-menu-height) + var(--hbds-diagram-top, 68px) + 12px);
+  }
+  body.embedded-shell-menu:not(.hbds-editor):not(.hbds-query-diagram) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding-top: var(--shell-menu-height);
+  }
+  body.embedded-shell-menu:not(.hbds-editor):not(.hbds-query-diagram) #container {
+    position: relative;
+    inset: auto;
+    grid-row: 1;
+  }
+  body.embedded-shell-menu:not(.hbds-editor):not(.hbds-query-diagram) #controls-panel {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    width: 100%;
+    max-height: 40vh;
+    border-top: 1px solid var(--hbds-panel-border);
+  }
 }
 
 .editor-tools button,

@@ -63,6 +63,8 @@ The implemented browser subset maps legacy `parentClassId`/`children` declaratio
 
 Geometrical container overlap is neither necessary nor sufficient for HBDS intersection. A UI may display semantic intersections without overlapping rectangles. Layout policies never rewrite model membership.
 
+In a registered workspace, native memberships and typed inclusion associations contribute to the same containment graph. An intermediate ordinary class passes its hyperclass memberships to its contained classes. Ordinary class declarations pass through ordinary inheritance. Projected attributes and links retain their declaration's group or multilink kind. Query identifies each concrete owner or directed endpoint pair and highlights these elements together with the declaring attribute or link.
+
 The adapter exposes inherited class-level attributes and links as identifiable TADs with correspondence back to their hyperattributes/hyperlinks. It must retain provenance and avoid collapsing homonymous inherited definitions. Conflicting incompatible definitions produce `MODEL_INVARIANT_VIOLATION` until the model is resolved. The slides warn about homonymy and incompatibilities (10.1, page 36) but do not define conflict-resolution precedence; this API does not invent one.
 
 `ACOMP`, `OACOMP`, `HACOMP` and their embryon analogs return immediate grouped-attribute components. Direct `MLCOMP` operations require a composite link input. Structure/prototype/O-structure composition is also immediate unless closure is requested. Reverse containment/composition functions return immediate parents; use repeated explicit calls when a higher-level ancestor traversal is needed.
@@ -86,6 +88,8 @@ The page 13 diagram in 10.4 mirrors the class/hypercomponent operations on the s
 `OSTRUCT`/`OSTRUCTOF` connect structures and existing O-structures. `OSKER` returns kernel objects. `OSCOMPOBJ` returns the **other**, non-kernel component objects, following 10.4 page 18. Each valid O-structure has one kernel in this profile; missing or multiple kernels are model errors. The inverse operations are transcribed from the page 18 diagram.
 
 ## 7. General concepts and source naming variants
+
+OpenBEXI defines `APROP(p)` as the union of directly mapped class attributes and the class correspondences of hyperattributes mapped to property `p`. Identity and type determine uniqueness. With only a hyperattribute mapping, `HAPROP → IATT` gives exactly the same results. This propagation rule is an application decision based on the navigation directions in chapter 10.4, pp. 20–22. The Query selectors, reference search and Tests navigator recognize the earlier diagram spellings and execute the corresponding page 22 name.
 
 The general functions are one-way mappings from relation/property/set concepts to the corresponding TADs. The source explicitly says these have no inverse functors (10.4, pages 19–21). No `...OF` counterparts are invented.
 

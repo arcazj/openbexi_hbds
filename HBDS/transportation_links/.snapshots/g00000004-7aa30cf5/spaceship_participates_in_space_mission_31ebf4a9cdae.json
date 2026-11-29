@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "transportation_links",
+  "collectionId": "transportation_links_link_105_space_mission:transportation_links_12:transportation_links_space_mission",
+  "classLinkId": "transportation_links_link_105_space_mission",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

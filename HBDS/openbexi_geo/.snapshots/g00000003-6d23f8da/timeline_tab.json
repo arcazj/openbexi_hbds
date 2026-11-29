@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_tab",
+  "classId": "obgeo_tab",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_tab_earthquake",
+      "name": "earthquake tab",
+      "attributes": {
+        "id": "tab_earthquake",
+        "namespaceId": "earthquake",
+        "title": "earthquake",
+        "order": 1,
+        "enabled": true
+      }
+    },
+    {
+      "id": "obgeo_obj_tab_volcano",
+      "name": "volcano tab",
+      "attributes": {
+        "id": "tab_volcano",
+        "namespaceId": "volcano",
+        "title": "volcano",
+        "order": 0,
+        "enabled": true
+      }
+    }
+  ]
+}

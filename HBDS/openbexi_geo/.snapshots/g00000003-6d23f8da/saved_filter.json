@@ -1,0 +1,70 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_filter",
+  "classId": "obgeo_filter",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_filter_all_all",
+      "name": "_all/ALL",
+      "attributes": {
+        "name": "ALL",
+        "backgroundColor": "#eef1f2",
+        "filter_value": "",
+        "sortBy": "NONE",
+        "current": "yes",
+        "owners": [
+          "local_user_1",
+          "guest"
+        ],
+        "namespace": "_all"
+      }
+    },
+    {
+      "id": "obgeo_obj_filter_all_by_mag",
+      "name": "_all/By_mag",
+      "attributes": {
+        "name": "By_mag",
+        "namespace": "_all",
+        "owners": [
+          "local_user_1"
+        ],
+        "filter_value": "expr: (namespace = \"earthquake\") OR (namespace = \"volcano\")",
+        "sortBy": "mag",
+        "backgroundColor": "@eef1f2"
+      }
+    },
+    {
+      "id": "obgeo_obj_filter_all_by_namespace",
+      "name": "_all/by_namespace",
+      "attributes": {
+        "name": "by_namespace",
+        "namespace": "_all",
+        "owners": [
+          "local_user_1"
+        ],
+        "filter_value": "expr: (namespace = \"earthquake\") OR (namespace = \"volcano\")",
+        "sortBy": "namespace",
+        "backgroundColor": "@eef1f2"
+      }
+    },
+    {
+      "id": "obgeo_obj_filter_volcano_all",
+      "name": "volcano/ALL",
+      "attributes": {
+        "name": "ALL",
+        "backgroundColor": "#eef1f2",
+        "filter_value": "",
+        "sortBy": "NONE",
+        "current": "yes",
+        "owners": [
+          "local_user_1",
+          "guest"
+        ],
+        "namespace": "volcano"
+      }
+    }
+  ]
+}

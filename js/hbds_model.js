@@ -1,9 +1,10 @@
 ﻿import * as THREE from 'three';
-import { optimizeModelLayout } from './hbds_layout.js?v=release-2.7';
-import { Loader as ClassLoader, createClass as createClassMesh, updateLabelFontSizes, clearLabelRegistry as clearClassLabelRegistry, createClassData, updateClassData, normalizeClassData, validateClassData } from './hbds_class.js?v=release-2.7';
-import { Loader as HyperClassLoader, createHyperClass, updateLabelFontSizes as updateHyperClassLabelFontSizes, clearHyperclassLabelRegistry, createHyperclassData, updateHyperclassData, normalizeHyperclassData, validateHyperclassData, addChildData, removeChildData } from './hbds_hyperclass_class.js?v=release-2.7';
-import { createLinkBetweenClass, updateLinkFontSizes, recalculateAllLinks, clearLinkRegistry, createLinkData, updateLinkData, normalizeLinkData, validateLinkData } from './hbds_class_link.js?v=release-2.7';
-import { createLinkBetweenHyperClass, updateLinkFontSizes as updateHyperClassLinkFontSizes } from './hbds_hyperclass_link.js?v=release-2.7';
+import { PRODUCTION_ROOT, PRODUCTION_MANIFEST, productionModelPath, structureRegistryEntries } from './hbds_structure_registry.js?v=release-2.7.1';
+import { optimizeModelLayout } from './hbds_layout.js?v=release-2.7.1';
+import { Loader as ClassLoader, createClass as createClassMesh, updateLabelFontSizes, clearLabelRegistry as clearClassLabelRegistry, createClassData, updateClassData, normalizeClassData, validateClassData } from './hbds_class.js?v=release-2.7.1';
+import { Loader as HyperClassLoader, createHyperClass, updateLabelFontSizes as updateHyperClassLabelFontSizes, clearHyperclassLabelRegistry, createHyperclassData, updateHyperclassData, normalizeHyperclassData, validateHyperclassData, addChildData, removeChildData } from './hbds_hyperclass_class.js?v=release-2.7.1';
+import { createLinkBetweenClass, updateLinkFontSizes, recalculateAllLinks, clearLinkRegistry, createLinkData, updateLinkData, normalizeLinkData, validateLinkData } from './hbds_class_link.js?v=release-2.7.1';
+import { createLinkBetweenHyperClass, updateLinkFontSizes as updateHyperClassLinkFontSizes } from './hbds_hyperclass_link.js?v=release-2.7.1';
 import { initModelOverview as initModelOverviewPanel, updateModelOverview as updateModelOverviewPanel } from './hbds_model_overview.js?v=overview-module-20260530a';
 import {
   normalizeSemanticModel,
@@ -78,7 +79,7 @@ const SMALL_MODEL_FIT_PADDING = 1.35;
 const SAVED_VIEW_FIT_MODE = 'userView';
 
 let data = { hypergraph: { class: [], link: [] } };
-const modelRuntime={ classById:new Map(), linkGroups:[], diagramGroup:null, draggableObjects:[], sceneGeneration:0 };
+const modelRuntime={ classById:new Map(), linkGroups:[], diagramGroup:null, draggableObjects:[], sceneGeneration:0, optimizedLayout:false };
 
 function disposeDiagramResources(root) {
   const disposedGeometries=new Set();
@@ -112,8 +113,8 @@ function disposeDiagramResources(root) {
   });
 }
 const HIDDEN_MODEL_VALUES = new Set([
-  'models/hyperclasse_human_and_car.json',
-  'models/hyperclasse_link_human_and_car.json'
+  'HBDS/hyperclasse_human_and_car/hyperclasse_human_and_car.json',
+  'HBDS/hyperclasse_link_human_and_car/hyperclasse_link_human_and_car.json'
 ]);
 const CLASS_BODY_TYPES = new Set(['rectangle','image','shape']);
 const CLASS_IMAGE_FITS = new Set(['contain','cover']);
@@ -507,6 +508,7 @@ function isAllowedClassImageSource(value){
 }
 export function refreshSceneFromData(context){ if(!context) return; const {scene,setDiagramGroup,diagramGroup,setDragControls,dragControls,draggableObjects=[]}=context; const sceneGeneration=++modelRuntime.sceneGeneration; const modelFont=getFontSettings(); const classFont=getFontSettingsForTextType(modelFont,'class'); const hyperclassFont=getFontSettingsForTextType(modelFont,'hyperclass'); const attributeFont=getFontSettingsForTextType(modelFont,'attribute'); const linkFont=getFontSettingsForTextType(modelFont,'link'); clearClassLabelRegistry(); clearHyperclassLabelRegistry(); clearLinkRegistry(); if(diagramGroup){scene?.remove(diagramGroup); disposeDiagramResources(diagramGroup);}
   if(dragControls){dragControls.dispose(); setDragControls?.(null);} const dg=new THREE.Group(); scene?.add(dg); setDiagramGroup?.(dg); modelRuntime.diagramGroup=dg; modelRuntime.classById.clear(); modelRuntime.linkGroups=[];
+  dg.userData.optimizedLayout=modelRuntime.optimizedLayout;
   const classLifecycle={
     isActive:()=>modelRuntime.sceneGeneration===sceneGeneration,
     onAsyncVisualChange:()=>{
@@ -821,7 +823,7 @@ export function setupCanvasPanControls(context){
     const inOverviewPanel = event.target instanceof Element
       ? Boolean(event.target.closest('#model-overview'))
       : false;
-    const editable = document.getElementById('editable-toggle')?.checked ?? true;
+    const editable = context.dragControls?.enabled;
     if (is3D || inOverviewPanel) return;
     if (editable && isPointerOverInteractiveObject(event, context)) return;
     event.preventDefault?.();
@@ -898,13 +900,14 @@ function removeObjectLinksForClassLinkIds(model,classLinkIds){
 export function commitDataChange(operationName, updater, options={}){ const before=clone(data); const result=updater(data); data=normalizeData(data); const v=validateData(data); if(!v.valid && options.rollbackOnError!==false){ data=before; throw new Error(`Invalid data after ${operationName}: ${v.errors.join('; ')}`);} if(options.refresh!==false) refreshSceneFromData(options.context); if(options.optimizeLayout===true) updateLayoutFromData(options.context); return result; }
 export function setData(nextData, options={}){
   data=normalizeData(nextData);
+  modelRuntime.optimizedLayout=false;
   const validation=validateData(data);
   if(!validation.valid) throw new Error(validation.errors.join('; '));
   // Arrange a newly loaded model before routing it. Routing obsolete saved
   // positions first can dominate load time on a dense or overlapping diagram.
   if(options.optimizeLayout===true && !data.metadata?.preserveLayout && !data.hypergraph?.metadata?.preserveLayout) {
     const algorithm=getLayoutSettings().algorithm;
-    if(algorithm!=='none') optimizeModelLayout(data,algorithm);
+    if(algorithm!=='none') { optimizeModelLayout(data,algorithm); modelRuntime.optimizedLayout=true; }
   }
   if(options.refresh!==false) refreshSceneFromData(options.context);
   applyDataMetadataToContext(options.context);
@@ -949,38 +952,39 @@ export function updateInheritance(id,patch={},options={}){return commitDataChang
 export function deleteInheritance(id,options={}){return commitDataChange('deleteInheritance',d=>{const hg=ensureSemanticCollections(d); const before=hg.inheritance.length; hg.inheritance=hg.inheritance.filter(item=>item.id!==id); return hg.inheritance.length!==before;},options);}
 export async function loadModelData(modelName, options={}){
   const value=String(modelName||'').trim();
-  const allowedBasePath=options.allowedBasePath==null?null:normalizeModelDirectoryPath(options.allowedBasePath);
-  const defaultBasePath=normalizeModelDirectoryPath(options.defaultBasePath ?? allowedBasePath ?? 'models/');
+  const allowedBasePath=options.allowedBasePath==null?null:normalizeModelDirectoryPath(options.allowedBasePath==='models/'?PRODUCTION_ROOT:options.allowedBasePath);
+  const defaultBasePath=normalizeModelDirectoryPath(options.defaultBasePath ?? allowedBasePath ?? PRODUCTION_ROOT);
   const resourcePath=normalizeModelResourcePath(value,defaultBasePath);
   if(allowedBasePath && !resourcePath.startsWith(allowedBasePath)){
     throw new Error(`Model path "${value}" is outside ${allowedBasePath}`);
   }
   return loadJsonResource(withCacheBust(`./${resourcePath}`),`Model not found: ${value}`);
 }
-export async function listAvailableModels(options='models/models_manifest.json', maybeModelsPath){
+export async function listAvailableModels(options=PRODUCTION_MANIFEST, maybeModelsPath){
   const config=typeof options==='string'
-    ? { manifestPath:options, modelsPath:maybeModelsPath ?? 'models/' }
+    ? { manifestPath:options, modelsPath:maybeModelsPath ?? PRODUCTION_ROOT }
     : (options||{});
-  const modelsPath=normalizeModelDirectoryPath(config.modelsPath ?? 'models/');
-  const manifestPath=config.manifestPath ?? `${modelsPath}models_manifest.json`;
-  const hiddenValues=config.hiddenValues ?? (modelsPath==='models/'?[...HIDDEN_MODEL_VALUES]:[]);
+  const modelsPath=normalizeModelDirectoryPath(config.modelsPath === 'models/' ? PRODUCTION_ROOT : config.modelsPath ?? PRODUCTION_ROOT);
+  const manifestPath=modelsPath===PRODUCTION_ROOT ? PRODUCTION_MANIFEST : config.manifestPath ?? `${modelsPath}test_models_manifest.json`;
+  const hiddenValues=config.hiddenValues ?? ([]);
   const hiddenSet=new Set(hiddenValues.map(value=>canonicalModelValue(value,modelsPath)));
   const manifestItems=await loadModelManifestItems(manifestPath,modelsPath);
-  const discoveredItems=config.discover === false ? [] : await discoverModelDirectoryItems(modelsPath);
+  const discoveredItems=modelsPath===PRODUCTION_ROOT || config.discover === false ? [] : await discoverModelDirectoryItems(modelsPath);
   return mergeModelItems({ hiddenValues:hiddenSet, defaultBasePath:modelsPath },manifestItems,discoveredItems);
 }
 
-async function loadModelManifestItems(manifestPath,defaultBasePath='models/'){
+async function loadModelManifestItems(manifestPath,defaultBasePath=PRODUCTION_ROOT){
   try {
     const manifest=await loadJsonResource(withCacheBust(`./${manifestPath}`),`manifest not found: ${manifestPath}`);
-    const items=Array.isArray(manifest?.models)?manifest.models:[];
+    const items=defaultBasePath===PRODUCTION_ROOT ? structureRegistryEntries(manifest) : Array.isArray(manifest?.models)?manifest.models:[];
     return items.filter(Boolean).map(item=>({
       value:normalizeModelResourcePath(item.value||item.path||item.id||'',defaultBasePath),
       label:item.label||item.name||item.value||'',
       description:item.description||'',
       tags:Array.isArray(item.tags)?item.tags:[]
     })).filter(item=>item.value);
-  } catch {
+  } catch (error) {
+    if(defaultBasePath===PRODUCTION_ROOT) throw error;
     return [];
   }
 }
@@ -1025,7 +1029,7 @@ function mergeModelItems(options={},...groups){
     options={};
   }
   const hiddenValues=options.hiddenValues || HIDDEN_MODEL_VALUES;
-  const defaultBasePath=normalizeModelDirectoryPath(options.defaultBasePath ?? 'models/');
+  const defaultBasePath=normalizeModelDirectoryPath(options.defaultBasePath ?? PRODUCTION_ROOT);
   const byKey=new Map();
   for(const group of groups){
     for(const item of group){
@@ -1038,21 +1042,22 @@ function mergeModelItems(options={},...groups){
 }
 
 function normalizeModelDirectoryPath(path){
-  const clean=String(path||'models/').trim().replace(/\\/g,'/').replace(/^\.\//,'').replace(/^\/+/,'');
-  if(!clean) return 'models/';
+  const clean=String(path||PRODUCTION_ROOT).trim().replace(/\\/g,'/').replace(/^\.\//,'').replace(/^\/+/,'');
+  if(!clean) return PRODUCTION_ROOT;
   return clean.endsWith('/')?clean:`${clean}/`;
 }
 
-function normalizeModelResourcePath(value,defaultBasePath='models/'){
+function normalizeModelResourcePath(value,defaultBasePath=PRODUCTION_ROOT){
   const basePath=normalizeModelDirectoryPath(defaultBasePath);
   const clean=String(value||'').trim().replace(/\\/g,'/').replace(/^\.\//,'').replace(/^\/+/,'');
   if(!clean) return '';
   if(clean.split('/').includes('..')) throw new Error(`Unsupported model path: ${value}`);
+  if(basePath===PRODUCTION_ROOT) return productionModelPath(clean);
   if(clean.includes('/') || /\.json$/i.test(clean)) return /\.json$/i.test(clean)?clean:`${clean}.json`;
   return `${basePath}${clean.replace(/\.json$/i,'')}.json`;
 }
 
-function canonicalModelValue(value,defaultBasePath='models/'){
+function canonicalModelValue(value,defaultBasePath=PRODUCTION_ROOT){
   return normalizeModelResourcePath(value,defaultBasePath).toLowerCase();
 }
 
@@ -1108,7 +1113,7 @@ export async function loadAndRenderScene(modelName, context, options={}){
   return getData();
 }
 
-function modelNeedsLayoutPlacement(model){
+export function modelNeedsLayoutPlacement(model){
   const nodes=Array.isArray(model?.hypergraph?.class)?model.hypergraph.class:[];
   if(!nodes.length) return false;
   return nodes.some(node=>{
@@ -1127,6 +1132,7 @@ export async function optimizeAndRefreshLayout(context, options={}){
     return { algorithm, skipped:true };
   }
   optimizeModelLayout(data,algorithm);
+  modelRuntime.optimizedLayout=true;
   refreshSceneFromData(context);
   // A refresh already calculates routes and label scales. Avoid performing
   // the more expensive separated search twice for one user action.

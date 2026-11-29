@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_ferry_carries_vehicles:multimodal_transportation_diagram_ferry:multimodal_transportation_diagram_car",
+  "classLinkId": "multimodal_transportation_diagram_link_ferry_carries_vehicles",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

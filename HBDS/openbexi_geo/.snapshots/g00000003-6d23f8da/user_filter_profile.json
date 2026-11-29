@@ -1,0 +1,95 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_profile",
+  "classId": "obgeo_profile",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_profile_0",
+      "name": "GEO personal profile 1",
+      "attributes": {
+        "dateTimeFormat": "iso8601",
+        "scene": "0",
+        "namespace": "",
+        "openbexi_timeline": [
+          {
+            "backgroundColor": "@eef1f2",
+            "camera": "Orthographic",
+            "email": "",
+            "filterAccess": {
+              "admin": false,
+              "canCreate": true,
+              "identityMode": "ui",
+              "user": "local_user_1"
+            },
+            "filters": [
+              {
+                "backgroundColor": "#eef1f2",
+                "canEdit": true,
+                "current": "no",
+                "filter_value": "",
+                "name": "ALL",
+                "namespace": "_all",
+                "owners": [
+                  "local_user_1",
+                  "guest"
+                ],
+                "sortBy": "NONE"
+              },
+              {
+                "backgroundColor": "@eef1f2",
+                "canEdit": true,
+                "current": "yes",
+                "filter_value": "expr: (namespace = \"earthquake\") OR (namespace = \"volcano\")",
+                "name": "by_namespace",
+                "namespace": "_all",
+                "owners": [
+                  "local_user_1"
+                ],
+                "sortBy": "namespace"
+              },
+              {
+                "backgroundColor": "@eef1f2",
+                "canEdit": true,
+                "current": "no",
+                "filter_value": "expr: (namespace = \"earthquake\") OR (namespace = \"volcano\")",
+                "name": "By_mag",
+                "namespace": "_all",
+                "owners": [
+                  "local_user_1"
+                ],
+                "sortBy": "mag"
+              }
+            ],
+            "height": "",
+            "left": "0",
+            "multiples": "45",
+            "name": "ob_timeline_2",
+            "sortBy": "namespace",
+            "sources": [
+              {
+                "enable": true,
+                "namespace": "volcano",
+                "render": {},
+                "type": "json_file"
+              },
+              {
+                "enable": true,
+                "namespace": "earthquake",
+                "render": {},
+                "type": "json_file"
+              }
+            ],
+            "start": "current_time",
+            "title1": "Timeline Hazard report",
+            "top": "0",
+            "user": "local_user_1",
+            "width": "1554"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_profile_source",
+  "classId": "obgeo_profile_source",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_profile_0_timeline_0_source_0",
+      "name": "Profile source volcano",
+      "attributes": {
+        "namespace": "volcano",
+        "type": "json_file",
+        "enable": true,
+        "render": {}
+      }
+    },
+    {
+      "id": "obgeo_obj_profile_0_timeline_0_source_1",
+      "name": "Profile source earthquake",
+      "attributes": {
+        "namespace": "earthquake",
+        "type": "json_file",
+        "enable": true,
+        "render": {}
+      }
+    }
+  ]
+}

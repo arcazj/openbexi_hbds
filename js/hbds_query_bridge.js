@@ -1,12 +1,53 @@
+import { createInstanceDiagram } from './hbds_instance_diagram.js';
+import { createQueryCamera } from './hbds_query_camera.js';
+import { shouldZoomSelection } from './hbds_diagram_detail.js';
+import { markOverview } from './hbds_model_overview.js?v=overview-module-20260530a';
+import { updateTitleQueryAction } from './hbds_class.js?v=release-2.7.1';
 // Same-origin bridge. Query receives model data, never editor configuration.
-export function installQuerySource({ read, diagram, tree = null, showModel = null }) {
+export function installQuerySource({ read, diagram, tree = null, showModel = null, browseModels = false, onQueryMode }) {
   const highlights = createQueryHighlights(diagram);
-  window.HBDSQuerySource = Object.freeze({ read, tree, showModel, locate: highlights.locate,
-    clearHighlights: highlights.clear, refreshHighlights: highlights.refresh,
+  const viewport=document.getElementById('diagram-viewport');
+  const instances = createInstanceDiagram(viewport, diagram);
+  const camera = createQueryCamera(viewport, diagram);
+  let layoutWindow = window;
+  try { if (window.top.document.getElementById('view-frame')) layoutWindow = window.top; } catch { /* External embedding uses its own viewport. */ }
+  const compact = layoutWindow.matchMedia('(max-width: 900px)');
+  const sizeOverview = () => document.body.classList.toggle('hbds-compact-overview', compact.matches);
+  sizeOverview(); compact.addEventListener('change', sizeOverview);
+  window.addEventListener('pagehide',e=>{if (!e.persisted) compact.removeEventListener('change',sizeOverview);});
+  const clear = () => { highlights.clear(); markOverview(undefined, []); };
+  const reset = () => { camera.reset(); clear(); markOverview([], []); instances.close(); };
+  function focus(ids,options) {
+    if (!document.body.classList.contains('hbds-query-diagram')) return;
+    markOverview(ids || []);
+    const focusHyperclasses = options?.explicit || shouldZoomSelection(diagram().diagramGroup,ids);
+    return camera.focus(ids,{...options,focusHyperclasses});
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && camera.restore()) event.preventDefault();
+  });
+  function enableClassBrowsing(open) {
+    const source=window.parent!==window && (browseModels || open) && read();
+    document.body.classList.toggle('hbds-browse-classes',source?.scope==='models');
+    document.body.classList.toggle('hbds-browse-hyperclasses',Boolean(source));
+    viewport.querySelectorAll('.class-label').forEach(updateTitleQueryAction);
+  }
+  enableClassBrowsing(document.body.classList.contains('hbds-query-diagram'));
+  installClassClicks(viewport,diagram,id=>{
+    const source=read();
+    if (source) window.parent.postMessage({type:'hbds-diagram-class',id,model:source.modelName||source.name},location.origin);
+  }, camera.restore, camera.returnFromContainer);
+  window.HBDSQuerySource = Object.freeze({ read, tree,
+    showModel:showModel && ((model,source)=>{reset();showModel(model,source);enableClassBrowsing(true);}),
+    locate(records) { markOverview(undefined, records); return highlights.locate(records); },
+    clearHighlights: clear, instances: instances.update, focus, restoreCamera:camera.restore, cancelCameraMotion:camera.cancel,
+    refreshHighlights() { highlights.refresh(); instances.refresh(); },
     setQueryOpen(open) {
       const changed = document.body.classList.contains('hbds-query-diagram') !== open;
       document.body.classList.toggle('hbds-query-diagram', open);
-      if (!open) highlights.clear();
+      if (changed) onQueryMode?.(open);
+      enableClassBrowsing(open);
+      if (!open) { camera.restore({instant:true}); reset(); }
       if (changed) {
         diagram().resize();
         requestAnimationFrame(() => diagram().resize());
@@ -17,6 +58,61 @@ export function installQuerySource({ read, diagram, tree = null, showModel = nul
 }
 export function announceQuerySource() {
   if (window.parent !== window) window.parent.postMessage({ type: 'hbds-query-source-ready' }, window.location.origin);
+}
+
+function installClassClicks(viewport,diagram,select,restore,returnFromContainer) {
+  let press=null;
+  const enabled=()=>document.body.classList.contains('hbds-browse-hyperclasses');
+  const controls='.hi-overlay,button,input,select,a,[contenteditable="true"]';
+  viewport.addEventListener('pointerdown',event=>{
+    press=enabled() && event.isPrimary && event.button===0 && !event.target.closest(controls)
+      ? {id:event.pointerId,x:event.clientX,y:event.clientY,label:event.target.closest('.label')} : null;
+  },true);
+  const checkMovement=event=>{
+    if (press && (event.pointerId!==press.id || Math.hypot(event.clientX-press.x,event.clientY-press.y)>5)) press=null;
+  };
+  viewport.addEventListener('pointermove',checkMovement,true);
+  viewport.addEventListener('pointerup',checkMovement,true);
+  viewport.addEventListener('pointercancel',()=>{press=null;},true);
+  viewport.addEventListener('click',event=>{
+    const gesture=press;press=null;
+    if (!enabled() || event.button!==0 || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.target.closest(controls)) return;
+    const label=gesture?.label || event.target.closest('.label');
+    if (label && !label.matches('.class-label[role="button"]')) return;
+    if (!gesture && !(event.detail===0 && label)) return;
+    let id=label?.dataset.classId;
+    if (!id) {
+      const {THREE,camera,diagramGroup}=diagram(),rect=viewport.getBoundingClientRect();
+      if (!camera || !diagramGroup || !rect.width || !rect.height) return;
+      const ray=new THREE.Raycaster(),bodies=[];
+      ray.setFromCamera(new THREE.Vector2(2*(event.clientX-rect.left)/rect.width-1,1-2*(event.clientY-rect.top)/rect.height),camera);
+      diagramGroup.traverseVisible(mesh=>{if(mesh.userData.isClassLike && mesh.geometry)bodies.push(mesh);});
+      const hits=ray.intersectObjects(bodies,false);
+      if (!hits.length) {
+        ray.params.Line.threshold=.06;
+        const features=[];
+        diagramGroup.traverseVisible(mesh=>{if(mesh.geometry && (mesh.name==='attribute-marker' || mesh.parent?.userData.isHbdsLink))features.push(mesh);});
+        if (!ray.intersectObjects(features,false).length) restore();
+        return;
+      }
+      let body=hits[0].object;
+      // Nested containers can share a front plane. A click belongs to the innermost visible body.
+      for (const hit of hits) {
+        if (hit.distance-hits[0].distance>0.0001) break;
+        for (let parent=hit.object.parent;parent;parent=parent.parent) {
+          if (parent===body) {body=hit.object;break;}
+        }
+      }
+      if (returnFromContainer(body)) { event.stopPropagation(); return; }
+      if (!body.userData.isHyperClass && !document.body.classList.contains('hbds-browse-classes')) return;
+      id=body.userData.hbdsId;
+    }
+    if (id!=null) {event.stopPropagation();select(String(id));}
+  },true);
+  viewport.addEventListener('keydown',event=>{
+    if (!enabled() || !['Enter',' '].includes(event.key) || !event.target.matches('.class-label[role="button"]')) return;
+    event.preventDefault();if (!event.repeat) select(event.target.dataset.classId);
+  });
 }
 // Screen-space outlines follow the actual scene geometry in 2-D and 3-D.
 // Highlighting preserves the current camera, layout, model data and selection.
@@ -85,7 +181,7 @@ function createQueryHighlights(diagram) {
       if (seen.has(key)) continue;
       seen.add(key);
       const owner = nodes.get(record.ownerId || record.id), link = links.get(record.id);
-      const attribute = ['classAttribute', 'hyperattribute'].includes(record.type), route = ['classLink', 'hyperlink'].includes(record.type);
+      const attribute = ['classAttribute', 'hyperattribute'].includes(record.type), route = ['classLink', 'hyperlink','mixedLink'].includes(record.type);
       const object = attribute ? owner?.children.find(child => child.name === 'attribute-marker' && child.userData.attributeIndex === record.attributeIndex)
         : route ? link?.getObjectByName('link-route') : owner;
       if (!object?.geometry) continue;

@@ -1,5 +1,6 @@
 ﻿import * as THREE from 'three';
-import { attachAttributesToMesh, createClassSurfaceMaterial, createIconTitleLabel, fitTitleLabel, MAX_LABEL_FONT_SIZE } from './hbds_class.js?v=release-2.7';
+import { productionModelPath } from './hbds_structure_registry.js?v=release-2.7.1';
+import { attachAttributesToMesh, createClassSurfaceMaterial, createIconTitleLabel, fitTitleLabel, MAX_LABEL_FONT_SIZE } from './hbds_class.js?v=release-2.7.1';
 
 const hyperclassLabels = [];
 let lastSizingCamera = null;
@@ -25,9 +26,7 @@ export function clearHyperclassLabelRegistry() {
 
 export const Loader = {
   async load(modelNameOrPath) {
-    const modelPath = modelNameOrPath.endsWith('.json')
-      ? `./${modelNameOrPath.replace(/^\.\//, '')}`
-      : `./models/${modelNameOrPath}.json`;
+    const modelPath = `./${productionModelPath(modelNameOrPath)}`;
     const res = await fetch(modelPath);
     if (!res.ok) throw new Error(`Model not found: ${modelNameOrPath}`);
     return await res.json();

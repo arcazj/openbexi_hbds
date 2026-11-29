@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "transportation_links",
+  "collectionId": "transportation_links_link_101_active_mobility_network:transportation_links_3:transportation_links_active_mobility_network",
+  "classLinkId": "transportation_links_link_101_active_mobility_network",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

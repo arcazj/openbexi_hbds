@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_road_rail_interchange:multimodal_transportation_diagram_bus:multimodal_transportation_diagram_train",
+  "classLinkId": "multimodal_transportation_diagram_link_road_rail_interchange",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

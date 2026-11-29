@@ -1,0 +1,443 @@
+{
+  "passed": true,
+  "modelSha256": "df069e17a5c4361be278c284226a244446601f07b26cfcd1103927a58f0b0c18",
+  "nativeSemanticValidation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "geometry": "No non-nested node/attribute-area overlaps; children within parent bounds.",
+  "scope": "Native viewer rendering of the full model and one detail projection per hyperclass. Detail projections omit cross-group links and example objects.",
+  "views": [
+    {
+      "file": "pictures/geo/openbexi_geo.png",
+      "viewport": {
+        "width": 3800,
+        "height": 2827
+      },
+      "counts": {
+        "nodes": 49,
+        "links": 51,
+        "attributes": 241,
+        "hyperclasses": 10,
+        "objects": 101,
+        "objectLinks": 139,
+        "memberships": 43,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [
+        "schemaVersion",
+        "namespace_files",
+        "default_namespace_id",
+        "allow_external_namespace_path",
+        "converter_plugin",
+        "allow_external_namespace_path",
+        "resume_on_restart",
+        "interval_seconds",
+        "lookback_hours",
+        "supported_modes",
+        "options_schema",
+        "requires_source_path",
+        "timeout_seconds",
+        "contentsInspected",
+        "subIntervalPixels",
+        "defaultEventSize",
+        "legacyMigrationCompleted",
+        "schemaVersion",
+        "backgroundColor",
+        "dateTimeFormat",
+        "openbexi_timeline",
+        "backgroundColor"
+      ],
+      "attributeWidthRatio": 2.2241379310344827,
+      "labels": 341,
+      "pixels": {
+        "width": 3800,
+        "height": 2759,
+        "step": 242,
+        "sampled": 165,
+        "nonBackground": 165,
+        "colored": 61,
+        "averageNonBackgroundLuminance": 227
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_configuration.png",
+      "viewport": {
+        "width": 4000,
+        "height": 3285
+      },
+      "counts": {
+        "nodes": 7,
+        "links": 7,
+        "attributes": 38,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 6,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 52,
+      "pixels": {
+        "width": 4000,
+        "height": 3217,
+        "step": 268,
+        "sampled": 168,
+        "nonBackground": 168,
+        "colored": 136,
+        "averageNonBackgroundLuminance": 215
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_ingestion.png",
+      "viewport": {
+        "width": 4000,
+        "height": 3855
+      },
+      "counts": {
+        "nodes": 6,
+        "links": 5,
+        "attributes": 36,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 5,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 47,
+      "pixels": {
+        "width": 4000,
+        "height": 3787,
+        "step": 291,
+        "sampled": 169,
+        "nonBackground": 169,
+        "colored": 0,
+        "averageNonBackgroundLuminance": 213
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_records.png",
+      "viewport": {
+        "width": 4000,
+        "height": 4200
+      },
+      "counts": {
+        "nodes": 10,
+        "links": 5,
+        "attributes": 61,
+        "hyperclasses": 3,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 9,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 76,
+      "pixels": {
+        "width": 4000,
+        "height": 4132,
+        "step": 304,
+        "sampled": 169,
+        "nonBackground": 169,
+        "colored": 121,
+        "averageNonBackgroundLuminance": 220
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_presentation.png",
+      "viewport": {
+        "width": 4000,
+        "height": 3001
+      },
+      "counts": {
+        "nodes": 5,
+        "links": 3,
+        "attributes": 29,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 4,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 37,
+      "pixels": {
+        "width": 4000,
+        "height": 2933,
+        "step": 256,
+        "sampled": 165,
+        "nonBackground": 165,
+        "colored": 131,
+        "averageNonBackgroundLuminance": 212
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_filtering.png",
+      "viewport": {
+        "width": 4600,
+        "height": 3760
+      },
+      "counts": {
+        "nodes": 12,
+        "links": 8,
+        "attributes": 32,
+        "hyperclasses": 3,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 11,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 52,
+      "pixels": {
+        "width": 4600,
+        "height": 3692,
+        "step": 308,
+        "sampled": 154,
+        "nonBackground": 154,
+        "colored": 144,
+        "averageNonBackgroundLuminance": 204
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_identity.png",
+      "viewport": {
+        "width": 4000,
+        "height": 2568
+      },
+      "counts": {
+        "nodes": 9,
+        "links": 7,
+        "attributes": 45,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 8,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 61,
+      "pixels": {
+        "width": 4000,
+        "height": 2500,
+        "step": 236,
+        "sampled": 160,
+        "nonBackground": 160,
+        "colored": 15,
+        "averageNonBackgroundLuminance": 209
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_record.png",
+      "viewport": {
+        "width": 4000,
+        "height": 3081
+      },
+      "counts": {
+        "nodes": 3,
+        "links": 0,
+        "attributes": 6,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 2,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 9,
+      "pixels": {
+        "width": 4000,
+        "height": 3013,
+        "step": 259,
+        "sampled": 165,
+        "nonBackground": 165,
+        "colored": 0,
+        "averageNonBackgroundLuminance": 240
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_payload.png",
+      "viewport": {
+        "width": 4000,
+        "height": 4200
+      },
+      "counts": {
+        "nodes": 3,
+        "links": 0,
+        "attributes": 45,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 2,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 48,
+      "pixels": {
+        "width": 4000,
+        "height": 4132,
+        "step": 304,
+        "sampled": 169,
+        "nonBackground": 169,
+        "colored": 75,
+        "averageNonBackgroundLuminance": 234
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_filter_spec.png",
+      "viewport": {
+        "width": 4000,
+        "height": 2568
+      },
+      "counts": {
+        "nodes": 3,
+        "links": 1,
+        "attributes": 8,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 2,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 12,
+      "pixels": {
+        "width": 4000,
+        "height": 2500,
+        "step": 236,
+        "sampled": 160,
+        "nonBackground": 160,
+        "colored": 119,
+        "averageNonBackgroundLuminance": 215
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "file": "pictures/geo/openbexi_geo_catalog_field.png",
+      "viewport": {
+        "width": 4000,
+        "height": 2541
+      },
+      "counts": {
+        "nodes": 3,
+        "links": 0,
+        "attributes": 5,
+        "hyperclasses": 1,
+        "objects": 0,
+        "objectLinks": 0,
+        "memberships": 2,
+        "inheritances": 0
+      },
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      "clipped": [],
+      "ellipsizedAttributes": [],
+      "attributeWidthRatio": 1,
+      "labels": 8,
+      "pixels": {
+        "width": 4000,
+        "height": 2473,
+        "step": 235,
+        "sampled": 170,
+        "nonBackground": 170,
+        "colored": 104,
+        "averageNonBackgroundLuminance": 221
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ]
+}

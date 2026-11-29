@@ -5,7 +5,6 @@ import hmac
 import json
 import os
 import secrets
-import shutil
 import socket
 import sys
 import threading
@@ -23,23 +22,12 @@ def workspace_path():
     return Path(os.environ.get('LOCALAPPDATA', str(Path.home() / '.local' / 'share'))) / 'OpenBEXI' / 'HBDS'
 
 def initialize_workspace(workspace):
-    workspace.mkdir(parents=True, exist_ok=True)
+    workspace = Path(workspace).resolve()
     if workspace == APP_DIR: raise ValueError('The desktop data folder must be separate from application files.')
-    # Track seeded names: user changes and intentional deletions survive upgrades.
-    seeded_path = workspace / 'seeded-models.json'
-    seeded = set(json.loads(seeded_path.read_text())) if seeded_path.exists() else set()
-    for scope in ('models', 'test_models'):
-        destination = workspace / scope
-        destination.mkdir(exist_ok=True)
-        for source in (APP_DIR / scope).glob('*.json'):
-            if source.name.endswith('manifest.json'): continue
-            key = scope + '/' + source.name
-            target = destination / source.name
-            if key not in seeded and not target.exists(): shutil.copy2(source, target)
-            seeded.add(key)
-    temporary = seeded_path.with_suffix('.tmp')
-    temporary.write_text(json.dumps(sorted(seeded), indent=2), encoding='utf-8')
-    temporary.replace(seeded_path)
+    # The shared adapter migrates legacy workspaces and carries their seed
+    # tombstones forward; factory snapshots never replace edited user data.
+    from hbds_database import seed_workspace
+    seed_workspace(APP_DIR, workspace)
 
 def controller(state, action):
     port = int(state['port'])

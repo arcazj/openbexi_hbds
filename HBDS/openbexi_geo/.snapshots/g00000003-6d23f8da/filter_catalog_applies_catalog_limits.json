@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_catalog_limits:obgeo_catalog:obgeo_limits",
+  "classLinkId": "obgeo_link_catalog_limits",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_catalog_limits",
+      "id": "obgeo_ol_catalog_limits_catalog_filters_earthquake_catalog_python_geo_workspace_json_catalog_filters_earthquake_catalog_python_geo_workspace_json_limits",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json_limits"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_limits",
+      "id": "obgeo_ol_catalog_limits_catalog_filters_volcano_catalog_python_geo_workspace_json_catalog_filters_volcano_catalog_python_geo_workspace_json_limits",
+      "sourceObjectId": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json_limits"
+    }
+  ]
+}

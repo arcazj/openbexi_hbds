@@ -6,12 +6,11 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS_DIR = ROOT / "models"
-MANIFEST_NAME = "models_manifest.json"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from server import validate_model_payload
+from hbds_paths import production_paths
 
 
 def load_json(path: Path):
@@ -20,11 +19,7 @@ def load_json(path: Path):
 
 
 def model_files() -> list[Path]:
-    return [
-        path
-        for path in sorted(MODELS_DIR.glob("*.json"), key=lambda item: item.name.lower())
-        if path.is_file() and path.name != MANIFEST_NAME and not path.name.startswith(".")
-    ]
+    return production_paths(ROOT)
 
 
 def add_id(seen_by_file: dict[str, list[str]], seen_globally: dict[str, list[str]], entity_id, owner: str, file_name: str):

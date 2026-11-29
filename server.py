@@ -28,6 +28,7 @@ from urllib import request as urlrequest
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from hbds_ai_contract import OPERATIONS, build_response_schema, constrain_proposal, remove_optional_nulls
+from hbds_database import DatabaseError, DatabaseStore
 
 
 def env_int(name: str, default: int) -> int:
@@ -74,11 +75,10 @@ def connected_bind_requires_remote_acknowledgement(
 ROOT_DIR = Path(__file__).resolve().parent
 APP_VERSION = (ROOT_DIR / "VERSION").read_text(encoding="utf-8").strip()
 DATA_DIR = Path(os.environ.get("HBDS_DATA_DIR", str(ROOT_DIR))).expanduser().resolve()
-MODELS_DIR = (DATA_DIR / "models").resolve()
+HBDS_DIR = (DATA_DIR / "HBDS").resolve()
 TEST_MODELS_DIR = (DATA_DIR / "test_models").resolve()
-MODELS_MANIFEST_PATH = MODELS_DIR / "models_manifest.json"
+STRUCTURES_MANIFEST_PATH = HBDS_DIR / "structures_manifest.json"
 TEST_MODELS_MANIFEST_PATH = TEST_MODELS_DIR / "test_models_manifest.json"
-BACKUP_DIR = MODELS_DIR / ".backups"
 DEBUG_LOG_DIR = DATA_DIR / "debug_logs"
 SERVER_STDOUT_LOG_PATH = DATA_DIR / ".codex_server_out.log"
 SERVER_STDERR_LOG_PATH = DATA_DIR / ".codex_server_err.log"
@@ -109,9 +109,7 @@ LOCAL_ORIGINS = {
 }
 PROTECTED_MODEL_FILE_NAMES = {
     "satellite_world_simple_structure.json",
-    "satellite_world_complete_structure2.json",
     "hyperclass_mail_carrier_with_links.json",
-    "models.json",
     "transportation_links.json",
 }
 PUBLIC_ROOT_FILES = {
@@ -127,7 +125,6 @@ PUBLIC_STATIC_EXTENSIONS = {
     "icons": {".json", ".png", ".svg"},
     "images": {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"},
     "pictures": {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"},
-    "models": {".json"},
     "schemas": {".json"},
     "test_models": {".json"},
 }
@@ -244,6 +241,20 @@ def label_from_model_name(name: str) -> str:
     return " ".join(stem.split())
 
 
+def database_store() -> DatabaseStore:
+    """Resolve production structures through their committed HBDS registry."""
+    return DatabaseStore(DATA_DIR)
+
+
+def production_model_manifest() -> dict:
+    return {"models": [
+        {"value": f"models/{entry['name']}", "label": entry["label"],
+         "description": entry["label"], "id": entry["id"],
+         "metamodelPath": entry["metamodelPath"], "manifestPath": entry["manifestPath"]}
+        for entry in database_store().list_structures()
+    ]}
+
+
 def is_manifest_model_file(path: Path) -> bool:
     return (
         path.is_file()
@@ -263,6 +274,8 @@ def manifest_entry_for_model(path: Path, scope: str) -> dict:
 
 
 def build_model_manifest(models_dir: Path, scope: str) -> dict:
+    if scope == "models":
+        return production_model_manifest()
     if not models_dir.exists():
         return {"models": []}
     paths = sorted(
@@ -322,7 +335,7 @@ def public_static_request_path(path: str) -> str | None:
     if not parts or any(
         not part
         or part in {".", ".."}
-        or part.startswith(".")
+        or (part.startswith(".") and parts[0] != "HBDS")
         or ":" in part
         or "?" in part
         or "#" in part
@@ -335,13 +348,32 @@ def public_static_request_path(path: str) -> str | None:
             return None
         public_base = ROOT_DIR
     else:
-        public_base = ((DATA_DIR if parts[0] in {"models", "test_models"} else ROOT_DIR) / parts[0]).resolve()
+        if parts[0] == "models":
+            if len(parts) != 2:
+                return None
+            if parts[1] == "models_manifest.json":
+                return "/models/models_manifest.json"
+            try:
+                name, error = validate_model_name(parts[1])
+                if error:
+                    return None
+                database_store().resolve_model(name, require_exists=True)
+            except (DatabaseError, OSError, ValueError):
+                return None
+            return "/models/" + name
+        if parts[0] == "HBDS":
+            try:
+                asset = database_store().public_asset("/".join(parts[1:]))
+            except (DatabaseError, OSError, ValueError):
+                return None
+            return "/" + "/".join(parts) if asset is not None else None
+        public_base = ((DATA_DIR if parts[0] == "test_models" else ROOT_DIR) / parts[0]).resolve()
         allowed_extensions = PUBLIC_STATIC_EXTENSIONS.get(parts[0])
         if not allowed_extensions or Path(parts[-1]).suffix.lower() not in allowed_extensions:
             return None
 
     try:
-        request_root = DATA_DIR if parts[0] in {"models", "test_models"} else ROOT_DIR
+        request_root = DATA_DIR if parts[0] == "test_models" else ROOT_DIR
         public_base.relative_to(request_root)
         requested = (request_root.joinpath(*parts)).resolve()
         requested.relative_to(public_base)
@@ -382,20 +414,22 @@ def is_missing_svg_icon_request(path: str) -> bool:
     return not requested.exists()
 
 
-def refresh_model_manifests() -> list[Path]:
-    manifest_specs = (
-        (MODELS_DIR, "models", MODELS_MANIFEST_PATH),
-        (TEST_MODELS_DIR, "test_models", TEST_MODELS_MANIFEST_PATH),
-    )
-    updated_paths: list[Path] = []
-    for models_dir, scope, manifest_path in manifest_specs:
-        write_json_atomic(manifest_path, build_model_manifest(models_dir, scope))
-        updated_paths.append(manifest_path)
-    return updated_paths
+def refresh_model_manifests(*, include_test_models: bool = False) -> list[Path]:
+    # Production publication belongs to DatabaseStore. Startup must neither
+    # recreate models/ nor rewrite the preserved Tests workspace.
+    if include_test_models:
+        write_json_atomic(TEST_MODELS_MANIFEST_PATH, build_model_manifest(TEST_MODELS_DIR, "test_models"))
+        return [TEST_MODELS_MANIFEST_PATH]
+    return []
 
 
-def validate_model_name(raw_name: str) -> tuple[str | None, dict | None]:
+def validate_model_name(raw_name: str, *, production: bool = True) -> tuple[str | None, dict | None]:
     name = unquote(str(raw_name or "")).strip()
+    if production:
+        try:
+            name = database_store().canonical_name(name)
+        except DatabaseError as error:
+            return None, error_payload(error.code, error.message, status=error.status)
     if not name:
         return None, error_payload("invalid_model_name", "Model name is required")
     if name.startswith("."):
@@ -409,9 +443,6 @@ def validate_model_name(raw_name: str) -> tuple[str | None, dict | None]:
     if name.lower().endswith("manifest.json"):
         return None, error_payload("invalid_model_name", "Manifest files cannot be edited through the model API")
 
-    target = (MODELS_DIR / name).resolve()
-    if target.parent != MODELS_DIR:
-        return None, error_payload("invalid_model_name", "Model file must stay inside the models directory")
     return name, None
 
 
@@ -440,22 +471,37 @@ def validate_scoped_model_path(
     scope, scope_error = validate_draft_scope(raw_scope)
     if scope_error:
         return None, None, None, None, scope_error
-    name, name_error = validate_model_name(raw_name)
+    name, name_error = validate_model_name(raw_name, production=scope == "models")
     if name_error:
         return None, None, None, None, name_error
 
-    base_dir = MODELS_DIR if scope == "models" else TEST_MODELS_DIR
-    target = (base_dir / name).resolve()
-    if target.parent != base_dir:
-        return None, None, None, None, error_payload("invalid_model_name", "Model file must stay inside its model scope directory")
+    if scope == "models":
+        try:
+            target = database_store().resolve_model(name, require_exists=require_exists)
+        except DatabaseError as error:
+            return None, None, None, None, error_payload(error.code, error.message, status=error.status)
+    else:
+        target = (TEST_MODELS_DIR / name).resolve()
+        if target.parent != TEST_MODELS_DIR:
+            return None, None, None, None, error_payload("invalid_model_name", "Model file must stay inside its model scope directory")
     if require_exists and not target.exists():
         return None, None, None, None, error_payload("model_not_found", "Model not found")
     model_key = name if scope == "models" else f"{scope}/{name}"
     return scope, name, target, model_key, None
 
 
-def model_scope_dir(scope: str) -> Path:
-    return MODELS_DIR if scope == "models" else TEST_MODELS_DIR
+def model_path_for_scope(scope: str, name: str, *, require_exists: bool = False) -> Path:
+    parsed = validate_scoped_model_path(scope, name, require_exists=require_exists)
+    if parsed[4]:
+        error = parsed[4]
+        raise OperationError(error["code"], error["message"], error.get("status", HTTPStatus.BAD_REQUEST))
+    return parsed[2]
+
+
+def model_exists_in_scope(scope: str, name: str) -> bool:
+    if scope == "models":
+        return any(entry["name"] == name for entry in database_store().list_structures())
+    return model_path_for_scope(scope, name).exists()
 
 
 def normalize_model_scope(raw_scope: object) -> tuple[str | None, dict | None]:
@@ -487,15 +533,14 @@ def sanitize_model_file_name(seed: object, fallback: str = "ai_model") -> str:
 
 
 def unique_model_file_name(scope: str, requested_name: str) -> str:
-    base_name, error = validate_model_name(requested_name)
+    base_name, error = validate_model_name(requested_name, production=scope == "models")
     if error:
         base_name = sanitize_model_file_name(requested_name)
-    base_dir = model_scope_dir(scope)
     stem = Path(base_name).stem
     suffix = Path(base_name).suffix or ".json"
     candidate = f"{stem}{suffix}"
     index = 1
-    while (base_dir / candidate).exists():
+    while model_exists_in_scope(scope, candidate):
         candidate = f"{stem}_{index}{suffix}"
         index += 1
     return candidate
@@ -580,6 +625,8 @@ def validate_model_payload(payload: object) -> dict | None:
     class_ids: set[str] = set()
     class_types: dict[str, str] = {}
     attribute_ids_by_class: dict[str, set[str]] = {}
+    attributes_by_id: dict[str, dict] = {}
+    attribute_owner_by_id: dict[str, str] = {}
 
     def clean_id(value: object) -> str:
         return str(value).strip() if value is not None else ""
@@ -615,7 +662,10 @@ def validate_model_payload(payload: object) -> dict | None:
             validation_error = register_id(attribute.get("id"), attr_owner)
             if validation_error:
                 return validation_error
-            attribute_ids_by_class[node_id].add(clean_id(attribute.get("id")))
+            attribute_id = clean_id(attribute.get("id"))
+            attribute_ids_by_class[node_id].add(attribute_id)
+            attributes_by_id[attribute_id] = attribute
+            attribute_owner_by_id[attribute_id] = node_id
 
         parent_id = clean_id(node.get("parentClassId"))
         if parent_id:
@@ -748,8 +798,11 @@ def validate_model_payload(payload: object) -> dict | None:
 
     def effective_attribute_ids(class_id: str) -> set[str]:
         result = set(attribute_ids_by_class.get(class_id, set()))
-        for ancestor_id in semantic_ancestors(class_id):
-            result.update(attribute_ids_by_class.get(ancestor_id, set()))
+        # Explicit memberships contribute hyperattributes, including memberships
+        # inherited from regular superclasses and nested hyperclass memberships.
+        # Presentation parent/children declarations never contribute here.
+        for owner_id in semantic_classifications(class_id):
+            result.update(attribute_ids_by_class.get(owner_id, set()))
         return result
 
     def semantic_classifications(class_id: str) -> set[str]:
@@ -769,6 +822,43 @@ def validate_model_payload(payload: object) -> dict | None:
                 if related_id not in visited:
                     pending.append(related_id)
         return classifications
+
+    def primitive_attribute_types(attribute: dict) -> set[str] | None:
+        declared = attribute.get("type")
+        if not isinstance(declared, str):
+            return None
+        types = {token.strip() for token in declared.split("|")}
+        if not types or not types.issubset({"null", "boolean", "integer", "number", "string", "array", "object"}):
+            return None
+        if "number" in types:
+            types.add("integer")
+        return types
+
+    # Distinct same-name definitions retain their identities. Reject only an
+    # obvious primitive-type incompatibility; descriptive domains and richer
+    # schema constraints require an explicit profile rather than guessed rules.
+    for class_id in sorted(class_ids):
+        attributes_by_name: dict[str, list[str]] = {}
+        for attribute_id in sorted(effective_attribute_ids(class_id)):
+            attribute = attributes_by_id[attribute_id]
+            name = clean_id(attribute.get("name"))
+            if name:
+                attributes_by_name.setdefault(name, []).append(attribute_id)
+        for name, attribute_ids in attributes_by_name.items():
+            if len(attribute_ids) < 2 or all(attribute_owner_by_id[attribute_id] == class_id for attribute_id in attribute_ids):
+                continue
+            declared_types = [primitive_attribute_types(attributes_by_id[attribute_id]) for attribute_id in attribute_ids]
+            incompatible = any(
+                left is not None and right is not None and not left.intersection(right)
+                for position, left in enumerate(declared_types)
+                for right in declared_types[position + 1:]
+            )
+            if incompatible:
+                definitions = ", ".join(f"{attribute_id} on {attribute_owner_by_id[attribute_id]}" for attribute_id in attribute_ids)
+                return error_payload(
+                    "invalid_model",
+                    f"class {class_id} has incompatible inherited attribute types for {json.dumps(name)}: {definitions}",
+                )
 
     objects_by_id: dict[str, dict] = {}
     for object_index, object_value in enumerate(semantic_collections["object"]):
@@ -1751,6 +1841,12 @@ def model_content_hash(path: Path) -> str:
 
 
 def model_metadata(path: Path) -> dict:
+    try:
+        path.resolve().relative_to((DATA_DIR / "HBDS").resolve())
+    except ValueError:
+        pass
+    else:
+        return database_store().metadata(path.name)
     stat = path.stat()
     modified = _dt.datetime.fromtimestamp(stat.st_mtime, _dt.timezone.utc)
     content_hash = model_content_hash(path)
@@ -2255,15 +2351,14 @@ def ensure_link_create_can_merge(base_model: dict, current_model: dict, operatio
 
 
 def list_models() -> list[dict]:
-    if not MODELS_DIR.exists():
-        return []
     models = []
-    for path in sorted(MODELS_DIR.glob("*.json"), key=lambda item: item.name.lower()):
-        if path.name.startswith(".") or path.name.lower().endswith("manifest.json"):
-            continue
+    store = database_store()
+    for entry in store.list_structures():
         try:
-            models.append(model_metadata(path))
-        except FileNotFoundError:
+            models.append({**entry, **store.metadata(entry["name"])})
+        except DatabaseError as error:
+            if error.status != HTTPStatus.NOT_FOUND:
+                raise
             continue
     return models
 
@@ -2276,7 +2371,7 @@ def openapi_spec(host: str) -> dict:
         "in": "path",
         "required": True,
         "schema": {"type": "string", "pattern": "^[^/\\\\]+\\.json$"},
-        "description": "Direct .json file name inside the models directory.",
+        "description": "Registered production structure name (legacy .json aliases remain supported); storage is under HBDS/.",
     }
     client_id_param = {
         "name": "clientId",
@@ -2443,7 +2538,7 @@ def openapi_spec(host: str) -> dict:
                 "post": {
                     "tags": ["AI"],
                     "summary": "Apply and save an AI-generated HBDS model",
-                    "description": "Normalizes and validates an AI model, saves it into models or test_models, refreshes manifests, and returns the saved model. API keys are not part of this request.",
+                    "description": "Normalizes and validates an AI model, saves it into the HBDS-backed production namespace or test_models, and returns the saved schema. Production saves preserve and validate existing instance collections. API keys are not part of this request.",
                     "requestBody": {
                         "required": True,
                         "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AiApplyRequest"}}},
@@ -2511,7 +2606,8 @@ def openapi_spec(host: str) -> dict:
             "/api/models/{modelName}": {
                 "get": {
                     "tags": ["Models"],
-                    "summary": "Load one HBDS model",
+                    "summary": "Load the schema and presentation of one registered HBDS structure",
+                    "description": "Schema-only model response. Use /database for a committed semantic snapshot including instances.",
                     "parameters": [model_name_param],
                     "responses": {
                         "200": {
@@ -2524,7 +2620,7 @@ def openapi_spec(host: str) -> dict:
                 },
                 "post": {
                     "tags": ["Models"],
-                    "summary": "Save one HBDS model",
+                    "summary": "Save a structure schema while preserving its instance database",
                     "parameters": [
                         model_name_param,
                         {
@@ -2562,7 +2658,7 @@ def openapi_spec(host: str) -> dict:
                 },
                 "delete": {
                     "tags": ["Models"],
-                    "summary": "Delete one HBDS model from models after confirmation",
+                    "summary": "Archive and unregister one production HBDS structure",
                     "parameters": [model_name_param],
                     "requestBody": {
                         "required": False,
@@ -2570,7 +2666,7 @@ def openapi_spec(host: str) -> dict:
                     },
                     "responses": {
                         "200": {
-                            "description": "Model moved to .backups and manifests refreshed",
+                            "description": "Complete database archived and production registry updated",
                             "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ModelDeleteResponse"}}},
                         },
                         "400": {"description": "Invalid model name", "content": {"application/json": {"schema": error_schema}}},
@@ -2578,6 +2674,70 @@ def openapi_spec(host: str) -> dict:
                         "409": {"description": "Protected/default model", "content": {"application/json": {"schema": error_schema}}},
                     },
                 },
+            },
+            "/api/models/{modelName}/database": {
+                "get": {
+                    "tags": ["Models"],
+                    "summary": "Load one consistent semantic database snapshot",
+                    "description": "Returns the normalized schema, canonical objects, explicit object links, manifest, and committed database revision. The Tests namespace is unchanged.",
+                    "parameters": [model_name_param],
+                    "responses": {
+                        "200": {"description": "Complete committed snapshot", "content": {"application/json": {"schema": {"type": "object", "required": ["ok", "model", "metadata", "manifest"]}}}},
+                        "400": {"description": "Invalid or unsupported database", "content": {"application/json": {"schema": error_schema}}},
+                        "404": {"description": "Structure not found", "content": {"application/json": {"schema": error_schema}}},
+                    },
+                },
+                "post": {
+                    "tags": ["Models"],
+                    "summary": "Commit explicit object and object-link collections atomically",
+                    "description": "Requires expectedRevision or If-Match. Omitted model, objects, or objectLinks preserve their committed values; explicit empty arrays clear the selected collection after integrity validation. Publishes the same model.updated revision stream as schema edits.",
+                    "parameters": [model_name_param, {"name": "If-Match", "in": "header", "schema": {"type": "string"}}],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                        "type": "object", "properties": {
+                            "expectedRevision": {"type": "string"}, "model": {"type": "object"},
+                            "objects": {"type": "array", "items": {"type": "object"}},
+                            "objectLinks": {"type": "array", "items": {"type": "object"}},
+                            "clientId": {"type": "string"},
+                        },
+                    }}}},
+                    "responses": {
+                        "200": {"description": "Complete database committed", "content": {"application/json": {"schema": {"type": "object"}}}},
+                        "400": {"description": "Invalid records or inconsistent schema references", "content": {"application/json": {"schema": error_schema}}},
+                        "404": {"description": "Structure not found", "content": {"application/json": {"schema": error_schema}}},
+                        "409": {"description": "Missing or stale committed revision", "content": {"application/json": {"schema": error_schema}}},
+                    },
+                },
+            },
+            "/api/models/{modelName}/query": {
+                "post": {
+                    "tags": ["Models"],
+                    "summary": "Run a typed database query against a pinned revision",
+                    "description": "Workspace actions browse and inspect a committed snapshot or execute a typed chain of catalog functors. Omit workspace to use the original instance query profile.",
+                    "parameters": [model_name_param],
+                    "requestBody": {"required": True, "content": {"application/json": {"schema": {
+                        "type": "object", "properties": {
+                            "workspace": {"type": "string", "enum": ["info","browse","detail","connections","execute"]},
+                            "input": {"type": "object", "properties": {"type": {"type": "string"}, "ids": {"type": "array", "items": {"type": "string"}}, "items": {"type":"array","items":{"type":"object"}}, "all":{"type":"boolean"},
+                                "kind":{"type":"string","enum":["group","multilink"],"description":"Restrict an all-elements starting selection to grouped attributes or multilinks."}}},
+                            "type": {"type":"string"}, "classId":{"type":"string"}, "objectId":{"type":"string"}, "peerId":{"type":"string"},
+                            "declarationsFor":{"type":"string","description":"For attribute browsing, return the original declarations effective on this class, including inherited declarations."},
+                            "kind":{"type":"string","enum":["group","multilink"],"description":"Restrict choices when browsing composition operands."},
+                            "ref":{"type":"object"}, "offset":{"type":"integer","minimum":0}, "size":{"type":"integer","minimum":1,"maximum":200},
+                            "search":{"type":"string"}, "stage":{"type":"integer","minimum":0,"maximum":32},
+                            "includeClassCounts":{"type":"boolean","description":"Include totals by owning class for the object-producing step, before text filtering and paging."},
+                            "includeLocations":{"type":"boolean","description":"Return diagram identifiers for all filtered structural results, across pages. Inherited projections identify their original declarations."},
+                            "steps": {"type": "array", "items": {"type": "object", "properties": {"functor": {"type": "string"}, "params": {"type": "object", "description":"Supply the functor's typed operands. For a required endpoint use a class or object reference with an id, or a reference of the same type with all set to true."}}}},
+                            "expectedRevision": {"type": "string"},
+                        },
+                    }}}},
+                    "responses": {
+                        "200": {"description": "Typed query result with snapshot revision and completeness", "content": {"application/json": {"schema": {"type": "object"}}}},
+                        "400": {"description": "Invalid or unsupported query", "content": {"application/json": {"schema": error_schema}}},
+                        "404": {"description": "Structure not found", "content": {"application/json": {"schema": error_schema}}},
+                        "409": {"description": "Requested revision is stale", "content": {"application/json": {"schema": error_schema}}},
+                        "422": {"description": "Incompatible query step, invalid selection, or evaluation limit", "content": {"application/json":{"schema":error_schema}}},
+                    },
+                }
             },
             "/api/models/{modelName}/ops": {
                 "post": {
@@ -3024,7 +3184,7 @@ def openapi_spec(host: str) -> dict:
                         "scope": {"type": "string"},
                         "deleted": {"type": "string", "example": "mushroom_model.json"},
                         "modelName": {"type": "string"},
-                        "backup": {"type": "string", "description": "Backup filename under .backups."},
+                        "backup": {"type": "string", "description": "Recoverable archived database identifier for production, or .backups filename for Tests."},
                         "manifestRefreshed": {"type": "boolean"},
                     },
                     "required": ["ok", "scope", "deleted", "modelName", "backup"],
@@ -3337,19 +3497,25 @@ class HBDSLocalServer(ThreadingHTTPServer):
                 "sequence": self._event_sequence,
                 "timestamp": utc_now_iso(),
             }
-            subscribers = list(self._event_subscribers.keys())
-
-        stale_subscribers = []
-        for subscriber in subscribers:
-            try:
-                subscriber.put_nowait(event)
-            except queue.Full:
-                stale_subscribers.append(subscriber)
-
-        if stale_subscribers:
-            with self._event_lock:
-                for subscriber in stale_subscribers:
-                    self._event_subscribers.pop(subscriber, None)
+            # Enqueue under the sequence lock as one ordered publication. If
+            # enqueues happen after releasing it, another writer can deliver
+            # sequence N+1 before N to the same subscriber.
+            for subscriber in list(self._event_subscribers):
+                if getattr(subscriber, "overflowed", False):
+                    continue
+                try:
+                    subscriber.put_nowait(event)
+                except queue.Full:
+                    # A permanently detached but open stream would keep sending
+                    # heartbeats and never reconnect. Close it explicitly so the
+                    # client recovers authoritative state on its next open.
+                    subscriber.overflowed = True
+                    while True:
+                        try:
+                            subscriber.get_nowait()
+                        except queue.Empty:
+                            break
+                    subscriber.put_nowait(None)
         return event
 
     def remember_model_revision(self, model_name: str, revision: str, model: dict) -> None:
@@ -3499,9 +3665,33 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path: str) -> str:
         public_path = public_static_request_path(path)
-        if public_path and public_path.split("/")[1] in {"models", "test_models"}:
-            return str(DATA_DIR.joinpath(*public_path.lstrip("/").split("/")))
+        if public_path:
+            parts = public_path.lstrip("/").split("/")
+            if parts[0] == "models":
+                return str(database_store().resolve_model(parts[1], require_exists=True))
+            if parts[0] == "HBDS":
+                asset = database_store().public_asset("/".join(parts[1:]))
+                if asset is not None:
+                    return str(asset)
+                return str(DATA_DIR / ".private-static-denied")
+            if parts[0] == "test_models":
+                return str(DATA_DIR.joinpath(*parts))
+        if unquote(urlparse(path).path).split("/")[1:2] in (["models"], ["HBDS"]):
+            return str(DATA_DIR / ".private-static-denied")
         return super().translate_path(path)
+
+    def serve_legacy_model_manifest(self, *, head: bool = False) -> bool:
+        if unquote(urlparse(self.path).path) != "/models/models_manifest.json":
+            return False
+        body = json.dumps(production_model_manifest(), ensure_ascii=False, indent=2).encode("utf-8")
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if not head:
+            self.wfile.write(body)
+        return True
 
     def handle(self) -> None:
         try:
@@ -3588,6 +3778,8 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             return
         if self.serve_favicon(path):
             return
+        if self.serve_legacy_model_manifest():
+            return
         public_path = public_static_request_path(self.path)
         if public_path is None:
             self.reject_private_static_path()
@@ -3600,6 +3792,8 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
     def do_HEAD(self) -> None:
         path = urlparse(self.path).path
         if self.serve_favicon(path):
+            return
+        if self.serve_legacy_model_manifest(head=True):
             return
         public_path = public_static_request_path(self.path)
         if public_path is None:
@@ -3724,12 +3918,17 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 self.debug_timed_call("list_scoped_model_drafts", lambda: self.list_scoped_model_drafts(path.removeprefix("/api/drafts/")))
             elif path.startswith("/api/models/") and path.endswith("/drafts"):
                 self.debug_timed_call("list_model_drafts", lambda: self.list_model_drafts(path.removeprefix("/api/models/").removesuffix("/drafts")))
+            elif path.startswith("/api/models/") and path.endswith("/database"):
+                self.debug_timed_call("load_database_snapshot", lambda: self.load_database_snapshot(path.removeprefix("/api/models/").removesuffix("/database")))
             elif path.startswith("/api/models/"):
                 self.debug_timed_call("load_model", lambda: self.load_model(path.removeprefix("/api/models/")))
             else:
                 self.json_error(HTTPStatus.NOT_FOUND, "not_found", "API endpoint not found")
         except ClientDisconnected:
             request_status = "client_disconnected"
+        except (DatabaseError, OperationError) as error:
+            request_status = "error"
+            self.json_error(error.status, error.code, error.message, **getattr(error, "details", {}))
         except Exception:
             request_status = "error"
             try:
@@ -3766,20 +3965,24 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 self.debug_timed_call("save_model_draft", lambda: self.save_model_draft(path.removeprefix("/api/models/")))
             elif path.startswith("/api/models/") and path.endswith("/ops"):
                 self.debug_timed_call("apply_model_ops", lambda: self.apply_model_ops(path.removeprefix("/api/models/").removesuffix("/ops")))
+            elif path.startswith("/api/models/") and path.endswith("/query"):
+                self.debug_timed_call("query_database", lambda: self.query_database(path.removeprefix("/api/models/").removesuffix("/query")))
+            elif path.startswith("/api/models/") and path.endswith("/database"):
+                self.debug_timed_call("save_database_snapshot", lambda: self.save_database_snapshot(path.removeprefix("/api/models/").removesuffix("/database")))
             elif path.startswith("/api/models/"):
                 self.debug_timed_call("save_model", lambda: self.save_model(path.removeprefix("/api/models/")))
             else:
                 self.json_error(HTTPStatus.NOT_FOUND, "not_found", "API endpoint not found")
         except ClientDisconnected:
             request_status = "client_disconnected"
-        except OperationError as operation_error:
+        except (OperationError, DatabaseError) as operation_error:
             request_status = "error"
             try:
                 self.json_error(
                     operation_error.status,
                     operation_error.code,
                     operation_error.message,
-                    **operation_error.details,
+                    **getattr(operation_error, "details", {}),
                 )
             except ClientDisconnected:
                 request_status = "client_disconnected"
@@ -3814,6 +4017,9 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 self.json_error(HTTPStatus.NOT_FOUND, "not_found", "API endpoint not found")
         except ClientDisconnected:
             request_status = "client_disconnected"
+        except (DatabaseError, OperationError) as error:
+            request_status = "error"
+            self.json_error(error.status, error.code, error.message, **getattr(error, "details", {}))
         except Exception:
             request_status = "error"
             try:
@@ -4002,23 +4208,62 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
     def load_model(self, raw_name: str) -> None:
         name, error = validate_model_name(raw_name)
         if error:
-            self.json_error(HTTPStatus.BAD_REQUEST, error["code"], error["message"])
+            self.json_error(error.get("status", HTTPStatus.BAD_REQUEST), error["code"], error["message"])
             return
         with self.server.model_lock(name):
-            target = MODELS_DIR / name
-            if not target.exists():
-                self.json_error(HTTPStatus.NOT_FOUND, "model_not_found", "Model not found")
-                return
-            try:
-                with target.open("r", encoding="utf-8") as handle:
-                    model = json.load(handle)
-            except json.JSONDecodeError:
-                self.json_error(HTTPStatus.INTERNAL_SERVER_ERROR, "invalid_stored_model", "Stored model JSON is invalid")
-                return
-            metadata = model_metadata(target)
+            state = database_store().load_model_state(name)
+            model, metadata = state["model"], state["metadata"]
             self.remember_model_revision(name, metadata["revision"], model)
             response = {"ok": True, "model": model_with_server_metadata(model, metadata), "metadata": metadata}
         self.json_response(response)
+
+    def load_database_snapshot(self, raw_name: str) -> None:
+        name, error = validate_model_name(raw_name)
+        if error:
+            self.json_error(error.get("status", HTTPStatus.BAD_REQUEST), error["code"], error["message"])
+            return
+        snapshot = database_store().load_snapshot(name)
+        self.json_response({"ok": True, "modelName": name, **snapshot})
+
+    def query_database(self, raw_name: str) -> None:
+        name, error = validate_model_name(raw_name)
+        if error:
+            self.json_error(error.get("status", HTTPStatus.BAD_REQUEST), error["code"], error["message"])
+            return
+        payload = self.read_json_request_payload()
+        if payload is None:
+            return
+        self.json_response({"ok": True, "modelName": name, **database_store().query(name, payload)})
+
+    def save_database_snapshot(self, raw_name: str) -> None:
+        name, error = validate_model_name(raw_name)
+        if error:
+            self.json_error(error.get("status", HTTPStatus.BAD_REQUEST), error["code"], error["message"])
+            return
+        payload = self.read_json_request_payload()
+        if payload is None:
+            return
+        for field in ("objects", "objectLinks"):
+            if field in payload and not isinstance(payload[field], list):
+                raise OperationError("invalid_database_records", f"{field} must be an array")
+        expected_revision = normalize_revision_token(payload.get("expectedRevision")) or client_revision_from_request(self.headers, payload)
+        with self.server.model_lock(name):
+            store = database_store()
+            current = store.load_model_state(name)
+            metadata = current["metadata"]
+            if not expected_revision:
+                raise OperationError("missing_revision", "Database writes require the current committed revision.",
+                    HTTPStatus.CONFLICT, modelName=name, currentRevision=metadata["revision"], metadata=metadata)
+            model = payload.get("model", current["model"])
+            validation_error = validate_model_payload(model)
+            if validation_error:
+                raise OperationError(validation_error["code"], validation_error["message"])
+            saved = store.save_snapshot(name, model_without_server_metadata(model),
+                objects=payload.get("objects"), object_links=payload.get("objectLinks"), expected_revision=expected_revision)
+            self.remember_model_revision(name, saved["metadata"]["revision"], saved["model"])
+        self.publish_model_updated(name, saved["metadata"], saved.get("backup"),
+            client_id=payload.get("clientId") or self.headers.get("X-Client-Id", ""))
+        self.json_response({"ok": True, "saved": name, "modelName": name, **saved})
 
     def save_model_to_scope(
         self,
@@ -4030,17 +4275,15 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         client_id: object = None,
         enforce_revision: bool = True,
     ) -> dict:
-        base_dir = model_scope_dir(scope)
-        target = (base_dir / name).resolve()
-        if target.parent != base_dir:
-            raise OperationError("invalid_model_name", "Model file must stay inside its model scope directory")
+        target = model_path_for_scope(scope, name)
         validation_error = validate_model_payload(payload)
         if validation_error:
             raise OperationError(validation_error["code"], validation_error["message"], HTTPStatus.BAD_REQUEST)
         model_key = model_key_for_scope(scope, name)
         expected_revision = normalize_revision_token(expected_revision)
         with self.server.model_lock(model_key):
-            if target.exists() and enforce_revision:
+            existing = model_exists_in_scope(scope, name)
+            if existing and enforce_revision:
                 current_metadata = model_metadata(target)
                 current_revision = current_metadata["revision"]
                 if not expected_revision:
@@ -4062,17 +4305,26 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                         currentRevision=current_revision,
                         metadata=current_metadata,
                     )
-            backup_name = write_model_payload(target, payload)
-            metadata = model_metadata(target)
-            self.remember_model_revision(model_key, metadata["revision"], payload)
-            refresh_model_manifests()
+            if scope == "models":
+                # Empty revision is an explicit create-only guard, including
+                # against another server process creating the same name.
+                saved = database_store().save_model(name, model_without_server_metadata(payload),
+                    expected_revision=expected_revision if existing else "")
+                backup_name, metadata = saved.get("backup"), saved["metadata"]
+                stored_model = saved["model"]
+            else:
+                backup_name = write_model_payload(target, payload)
+                metadata = model_metadata(target)
+                stored_model = payload
+                refresh_model_manifests(include_test_models=True)
+            self.remember_model_revision(model_key, metadata["revision"], stored_model)
         self.publish_model_updated(model_key, metadata, backup_name, client_id=client_id)
         return {
             "saved": name,
             "modelName": model_key,
             "backup": backup_name,
             "metadata": metadata,
-            "model": model_with_server_metadata(payload, metadata),
+            "model": model_with_server_metadata(stored_model, metadata),
         }
 
     def ai_apply_model(self) -> None:
@@ -4103,7 +4355,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             # check. The locked save must reject that collision, never overwrite.
             enforce_revision = True
         else:
-            name, name_error = validate_model_name(requested_name)
+            name, name_error = validate_model_name(requested_name, production=scope == "models")
             if name_error:
                 self.json_error(HTTPStatus.BAD_REQUEST, name_error["code"], name_error["message"])
                 return
@@ -4136,7 +4388,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         if scope_error:
             self.json_error(HTTPStatus.BAD_REQUEST, scope_error["code"], scope_error["message"])
             return
-        name, name_error = validate_model_name(payload.get("modelName"))
+        name, name_error = validate_model_name(payload.get("modelName"), production=scope == "models")
         if name_error:
             self.json_error(HTTPStatus.BAD_REQUEST, name_error["code"], name_error["message"])
             return
@@ -4173,22 +4425,18 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         if scope_error:
             self.json_error(HTTPStatus.BAD_REQUEST, scope_error["code"], scope_error["message"])
             return
-        name, name_error = validate_model_name(raw_name)
+        name, name_error = validate_model_name(raw_name, production=scope == "models")
         if name_error:
             self.json_error(HTTPStatus.BAD_REQUEST, name_error["code"], name_error["message"])
             return
-        base_dir = model_scope_dir(scope)
-        target = (base_dir / name).resolve()
-        if target.parent != base_dir:
-            self.json_error(HTTPStatus.BAD_REQUEST, "invalid_model_name", "Model file must stay inside its model scope directory")
-            return
+        target = model_path_for_scope(scope, name)
         model_key = model_key_for_scope(scope, name)
         with self.server.model_lock(model_key):
             if not target.exists():
                 self.json_error(HTTPStatus.NOT_FOUND, "model_not_found", "Model not found")
                 return
             try:
-                stored_model = read_stored_model(target)
+                stored_model = database_store().load_model(name) if scope == "models" else read_stored_model(target)
             except json.JSONDecodeError:
                 stored_model = None
             if is_protected_model_file(scope, name, stored_model) and not bool(payload.get("allowProtected")):
@@ -4205,9 +4453,13 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                         currentRevision=metadata["revision"], metadata=metadata,
                     )
                     return
-            backup_path = backup_model_file(target, deleted=True)
-            target.unlink()
-            refresh_model_manifests()
+            if scope == "models":
+                deleted = database_store().delete_model(name, expected_revision=expected_revision or None)
+                backup_name = deleted.get("backup")
+            else:
+                backup_name = backup_model_file(target, deleted=True).name
+                target.unlink()
+                refresh_model_manifests(include_test_models=True)
             if hasattr(self.server, "clear_model_drafts"):
                 self.server.clear_model_drafts(model_key)
         self.publish_model_updated(
@@ -4219,7 +4471,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 "contentHash": "",
                 "deleted": True,
             },
-            backup_path.name,
+            backup_name,
             client_id=payload.get("clientId") or self.headers.get("X-Client-Id", ""),
         )
         self.json_response({
@@ -4227,81 +4479,42 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             "scope": scope,
             "deleted": name,
             "modelName": model_key,
-            "backup": backup_path.name,
+            "backup": backup_name,
             "manifestRefreshed": True,
         })
 
     def save_model(self, raw_name: str) -> None:
         name, error = validate_model_name(raw_name)
         if error:
-            self.json_error(HTTPStatus.BAD_REQUEST, error["code"], error["message"])
+            self.json_error(error.get("status", HTTPStatus.BAD_REQUEST), error["code"], error["message"])
             return
         payload = self.read_json_request_payload()
         if payload is None:
             return
-        validation_error = validate_model_payload(payload)
-        if validation_error:
-            self.json_error(HTTPStatus.BAD_REQUEST, validation_error["code"], validation_error["message"])
-            return
-
-        MODELS_DIR.mkdir(parents=True, exist_ok=True)
-        with self.server.model_lock(name):
-            target = MODELS_DIR / name
-            if target.exists():
-                current_metadata = model_metadata(target)
-                current_revision = current_metadata["revision"]
-                client_revision = client_revision_from_request(self.headers, payload)
-                if not client_revision:
-                    self.json_error(
-                        HTTPStatus.CONFLICT,
-                        "missing_revision",
-                        "Model already exists. Reload it before saving so the server can prevent overwrites.",
-                        modelName=name,
-                        currentRevision=current_revision,
-                        metadata=current_metadata,
-                    )
-                    return
-                if client_revision != current_revision:
-                    self.json_error(
-                        HTTPStatus.CONFLICT,
-                        "model_conflict",
-                        "Model has changed on the server. Reload before saving or merge your changes.",
-                        modelName=name,
-                        attemptedRevision=client_revision,
-                        currentRevision=current_revision,
-                        metadata=current_metadata,
-                    )
-                    return
-
-            backup_name = write_model_payload(target, payload)
-            metadata = model_metadata(target)
-            self.remember_model_revision(target.name, metadata["revision"], payload)
-            refresh_model_manifests()
-            response = {
-                "ok": True,
-                "saved": target.name,
-                "backup": backup_name,
-                "metadata": metadata,
-            }
-        self.publish_model_updated(target.name, metadata, backup_name)
-        self.json_response(response)
+        saved = self.save_model_to_scope("models", name, payload,
+            expected_revision=client_revision_from_request(self.headers, payload),
+            client_id=self.headers.get("X-Client-Id", ""))
+        self.json_response({"ok": True, **saved})
 
     def load_scoped_model(self, raw_path: str) -> None:
         parsed = self.parse_scoped_model_path(raw_path, require_exists=True)
         if parsed is None:
             return
-        _scope, name, target, model_key = parsed
+        scope, name, target, model_key = parsed
         with self.server.model_lock(model_key):
             if not target.exists():
                 self.json_error(HTTPStatus.NOT_FOUND, "model_not_found", "Model not found")
                 return
-            try:
-                with target.open("r", encoding="utf-8") as handle:
-                    model = json.load(handle)
-            except json.JSONDecodeError:
-                self.json_error(HTTPStatus.BAD_REQUEST, "invalid_json", "Model file is not valid JSON")
-                return
-            metadata = model_metadata(target)
+            if scope == "models":
+                state = database_store().load_model_state(name)
+                model, metadata = state["model"], state["metadata"]
+            else:
+                try:
+                    model = read_stored_model(target)
+                except json.JSONDecodeError:
+                    self.json_error(HTTPStatus.BAD_REQUEST, "invalid_json", "Model file is not valid JSON")
+                    return
+                metadata = model_metadata(target)
             self.remember_model_revision(model_key, metadata["revision"], model)
             response = {
                 "ok": True,
@@ -4335,7 +4548,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         if error:
             self.json_error(HTTPStatus.BAD_REQUEST, error["code"], error["message"])
             return
-        target = MODELS_DIR / name
+        target = database_store().resolve_model(name, require_exists=True)
 
         payload = self.read_json_request_payload()
         if payload is None:
@@ -4346,7 +4559,8 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 self.json_error(HTTPStatus.NOT_FOUND, "model_not_found", "Model not found")
                 return
 
-            current_metadata = model_metadata(target)
+            state = database_store().load_model_state(name)
+            current_metadata = state["metadata"]
             current_revision = current_metadata["revision"]
             client_revision = client_revision_from_request(self.headers, payload)
             if not client_revision:
@@ -4359,11 +4573,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                     metadata=current_metadata,
                 )
                 return
-            try:
-                model = read_stored_model(target)
-            except json.JSONDecodeError:
-                self.json_error(HTTPStatus.INTERNAL_SERVER_ERROR, "invalid_stored_model", "Stored model JSON is invalid")
-                return
+            model = state["model"]
             self.remember_model_revision(name, current_revision, model)
 
             merged_from_stale_revision = False
@@ -4408,19 +4618,19 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 )
                 return
 
-            backup_name = write_model_payload(target, model)
-            metadata = model_metadata(target)
-            self.remember_model_revision(target.name, metadata["revision"], model)
+            saved = database_store().save_model(name, model_without_server_metadata(model), expected_revision=current_revision)
+            backup_name, metadata = saved.get("backup"), saved["metadata"]
+            self.remember_model_revision(name, metadata["revision"], saved["model"])
             response = {
                 "ok": True,
-                "saved": target.name,
+                "saved": name,
                 "backup": backup_name,
                 "metadata": metadata,
                 "operations": applied_operations,
                 "merged": merged_from_stale_revision,
             }
         self.publish_model_updated(
-            target.name,
+            name,
             metadata,
             backup_name,
             operations=applied_operations,
@@ -4433,9 +4643,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         if error:
             self.json_error(HTTPStatus.BAD_REQUEST, error["code"], error["message"])
             return
-        if not (MODELS_DIR / name).exists():
-            self.json_error(HTTPStatus.NOT_FOUND, "model_not_found", "Model not found")
-            return
+        database_store().resolve_model(name, require_exists=True)
         include_model, exclude_client_id = self.draft_list_response_options()
         drafts = self.server.list_model_drafts(
             name,
@@ -4470,9 +4678,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         name, client_id = self.parse_draft_path(raw_path)
         if not name or not client_id:
             return
-        if not (MODELS_DIR / name).exists():
-            self.json_error(HTTPStatus.NOT_FOUND, "model_not_found", "Model not found")
-            return
+        database_store().resolve_model(name, require_exists=True)
         payload = self.read_json_request_payload()
         if payload is None:
             return
@@ -4526,15 +4732,15 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         self.json_response({"ok": True, "modelName": model_name, "clientId": client_id, "deleted": removed is not None})
 
     def parse_draft_path(self, raw_path: str) -> tuple[str | None, str | None]:
-        parts = raw_path.split("/", 2)
-        if len(parts) != 3 or parts[1] != "drafts":
+        parts = raw_path.rsplit("/drafts/", 1)
+        if len(parts) != 2:
             self.json_error(HTTPStatus.NOT_FOUND, "not_found", "Draft endpoint not found")
             return None, None
         name, error = validate_model_name(parts[0])
         if error:
             self.json_error(HTTPStatus.BAD_REQUEST, error["code"], error["message"])
             return None, None
-        client_id = clean_client_text(unquote(parts[2]), max_length=MAX_CLIENT_ID_LENGTH)
+        client_id = clean_client_text(unquote(parts[1]), max_length=MAX_CLIENT_ID_LENGTH)
         if not client_id:
             self.json_error(HTTPStatus.BAD_REQUEST, "invalid_client_id", "Draft client id is required")
             return None, None
@@ -4551,7 +4757,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             require_exists=require_exists,
         )
         if error:
-            status = HTTPStatus.NOT_FOUND if error["code"] == "model_not_found" else HTTPStatus.BAD_REQUEST
+            status = error.get("status", HTTPStatus.NOT_FOUND if error["code"] == "model_not_found" else HTTPStatus.BAD_REQUEST)
             self.json_error(status, error["code"], error["message"])
             return None
         return scope, name, target, model_key
@@ -4563,22 +4769,23 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             return None
         model_name, error = validate_scoped_draft_model(parts[0], parts[1])
         if error:
-            status = HTTPStatus.NOT_FOUND if error["code"] == "model_not_found" else HTTPStatus.BAD_REQUEST
+            status = error.get("status", HTTPStatus.NOT_FOUND if error["code"] == "model_not_found" else HTTPStatus.BAD_REQUEST)
             self.json_error(status, error["code"], error["message"])
             return None
         return model_name
 
     def parse_scoped_draft_client_path(self, raw_path: str) -> tuple[str | None, str | None]:
-        parts = raw_path.split("/", 3)
-        if len(parts) != 4 or parts[2] != "clients":
+        scoped = raw_path.split("/", 1)
+        parts = scoped[1].rsplit("/clients/", 1) if len(scoped) == 2 else []
+        if len(parts) != 2:
             self.json_error(HTTPStatus.NOT_FOUND, "not_found", "Draft endpoint not found")
             return None, None
-        model_name, error = validate_scoped_draft_model(parts[0], parts[1])
+        model_name, error = validate_scoped_draft_model(scoped[0], parts[0])
         if error:
-            status = HTTPStatus.NOT_FOUND if error["code"] == "model_not_found" else HTTPStatus.BAD_REQUEST
+            status = error.get("status", HTTPStatus.NOT_FOUND if error["code"] == "model_not_found" else HTTPStatus.BAD_REQUEST)
             self.json_error(status, error["code"], error["message"])
             return None, None
-        client_id = clean_client_text(unquote(parts[3]), max_length=MAX_CLIENT_ID_LENGTH)
+        client_id = clean_client_text(unquote(parts[1]), max_length=MAX_CLIENT_ID_LENGTH)
         if not client_id:
             self.json_error(HTTPStatus.BAD_REQUEST, "invalid_client_id", "Draft client id is required")
             return None, None
@@ -4639,6 +4846,9 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             while True:
                 try:
                     event = subscriber.get(timeout=EVENT_HEARTBEAT_SECONDS)
+                    if event is None:
+                        self.close_connection = True
+                        break
                     self.wfile.write(format_sse_event(event))
                 except queue.Empty:
                     self.wfile.write(b": heartbeat\n\n")

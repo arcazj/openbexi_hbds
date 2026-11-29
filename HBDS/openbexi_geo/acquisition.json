@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_ingestion",
+  "hyperclassId": "obgeo_ingestion",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": [
+    "obgeo_obj_earthquake_dataset",
+    "obgeo_obj_earthquake_plugin",
+    "obgeo_obj_earthquake_source_input",
+    "obgeo_obj_earthquake_source_input_execution",
+    "obgeo_obj_volcano_dataset",
+    "obgeo_obj_volcano_plugin",
+    "obgeo_obj_volcano_source_input",
+    "obgeo_obj_volcano_source_input_execution"
+  ]
+}

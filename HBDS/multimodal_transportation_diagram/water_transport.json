@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_water_transport",
+  "hyperclassId": "multimodal_transportation_diagram_water_transport",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": []
+}

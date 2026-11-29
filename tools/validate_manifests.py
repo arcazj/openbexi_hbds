@@ -106,8 +106,8 @@ def validate_manifest(manifest_path: Path, default_base: str):
     errors = []
     data = load_json(manifest_path)
     items = data.get("models")
-    if not isinstance(items, list):
-        return [f"{manifest_path}: 'models' must be an array"]
+    if not isinstance(items, list) or not items:
+        return [f"{manifest_path}: 'models' must be a non-empty array"]
     for idx, item in enumerate(items):
         if not isinstance(item, dict):
             errors.append(f"{manifest_path}: models[{idx}] must be an object")
@@ -492,8 +492,10 @@ def body_kind(node: dict):
 
 
 def main():
+    from hbds_paths import production_paths
+    production_paths(ROOT)
     checks = [
-        (ROOT / "models" / "models_manifest.json", "models/"),
+        (ROOT / "HBDS" / "structures_manifest.json", "HBDS/"),
         (ROOT / "test_models" / "test_models_manifest.json", "test_models/"),
     ]
     all_errors = []

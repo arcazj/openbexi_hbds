@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_ferry_train_passengers:multimodal_transportation_diagram_ferry:multimodal_transportation_diagram_train",
+  "classLinkId": "multimodal_transportation_diagram_link_ferry_train_passengers",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

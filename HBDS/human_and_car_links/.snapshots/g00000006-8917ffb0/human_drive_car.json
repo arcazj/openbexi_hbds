@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "structureId": "human_and_car_links",
+  "collectionId": "human_and_car_links_link_1_to_2_001:human_and_car_links_1:human_and_car_links_2",
+  "classLinkId": "human_and_car_links_link_1_to_2_001",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "id": "14116b56-fab0-5ae5-9d2f-f530e84fbc49",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "c47c6f53-a91b-5cf7-a2d0-31d18c72ffe5",
+      "targetObjectId": "9b637b78-8aa0-5e40-a204-cf00d4c183e2"
+    },
+    {
+      "id": "16477579-552c-5571-afef-6d3c9c6825c4",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "98b9d375-c81d-599d-b66f-8162af89cc77",
+      "targetObjectId": "4c17720a-4bb4-592b-83e6-47a8727b308f"
+    },
+    {
+      "id": "19dceafd-b6f1-58c4-a868-77e812dab0c9",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "e12a33b7-0e92-5ccd-a28b-4c6e2d8860fa",
+      "targetObjectId": "9ebad893-fc53-514d-8d86-75c1efc2d2dd"
+    },
+    {
+      "id": "26baaa73-9f6d-5fef-9f55-20a5613266cb",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "6c732c4f-cad8-5a97-9efc-e76349715e35",
+      "targetObjectId": "8728e86e-609a-5e3d-ac82-0f6d6ba620e3"
+    },
+    {
+      "id": "2d3e8999-c317-5bb5-bc8f-eae5dfb09c5a",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "ccc20a86-0a02-54d4-bad7-b6229521caab",
+      "targetObjectId": "99dd218e-95c3-5190-bb3a-e13d6491b368"
+    },
+    {
+      "id": "465e2d14-9eca-5806-a7a4-e76a68d2e308",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "afc5203e-569a-5e6c-be49-9e6669fb40b2",
+      "targetObjectId": "0d1d5dcb-e925-5c07-b0ba-654fec9f047e"
+    },
+    {
+      "id": "69ef66eb-58fa-5982-9cf5-c4b73c663a95",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "34aa5eb1-b82b-544b-a797-985784ad6cc5",
+      "targetObjectId": "48fc7b26-6b25-50a7-a2e8-2f9911f2aa7c"
+    },
+    {
+      "id": "6f5c7c11-7a8d-5689-8032-ce1c9c28db5b",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "fc449ef3-29d8-52d0-aea5-b418af7b3c16",
+      "targetObjectId": "48fc7b26-6b25-50a7-a2e8-2f9911f2aa7c"
+    },
+    {
+      "id": "73fb5a60-66c7-5aa4-ab73-a1f53eece9d2",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "2fcafb04-a73e-5f05-91c4-f1421f1517f7",
+      "targetObjectId": "8728e86e-609a-5e3d-ac82-0f6d6ba620e3"
+    },
+    {
+      "id": "7cff4a0b-0b30-52b4-bbe2-a2e22e732554",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "28602c83-a5ce-57b4-83ae-75fce1a7f02f",
+      "targetObjectId": "4c17720a-4bb4-592b-83e6-47a8727b308f"
+    },
+    {
+      "id": "88d99a08-035e-5e0d-b69c-8ac601738009",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "6e4c3b16-1d02-506a-b0f4-834d1897ac3e",
+      "targetObjectId": "8a14d090-f9ee-5b0c-b26c-4fcd4cc96e60"
+    },
+    {
+      "id": "93d6d758-bf6a-58ee-a107-d225942c7d8f",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "09e4f39c-7140-540a-8be2-ae2f0f16605e",
+      "targetObjectId": "99dd218e-95c3-5190-bb3a-e13d6491b368"
+    },
+    {
+      "id": "96f0b240-5892-5aad-8fbd-d7774b675440",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "8cc1633a-59ab-5132-949e-2d9d790ac06d",
+      "targetObjectId": "e2add1da-5246-558a-a718-99814214f0c2"
+    },
+    {
+      "id": "99db9898-2bff-5112-aa16-3f9ab4bead93",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "f6582ff2-2be7-59c6-a343-8c5e7767fc6e",
+      "targetObjectId": "0d1d5dcb-e925-5c07-b0ba-654fec9f047e"
+    },
+    {
+      "id": "a991a581-0bfc-5b9e-a23c-72ecbd12f455",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "a0b9ba70-94df-5fbc-9d54-77cb1bd5267b",
+      "targetObjectId": "9ebad893-fc53-514d-8d86-75c1efc2d2dd"
+    },
+    {
+      "id": "aa81292a-1589-526f-9f8e-88de42796035",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "f2b82241-c4a1-59bd-a6a0-f7be8c3c460d",
+      "targetObjectId": "e2add1da-5246-558a-a718-99814214f0c2"
+    },
+    {
+      "id": "d220f100-0a2b-5712-b7b8-51b6fd82f404",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "6ae28eba-2899-59f7-adbd-0d351fedbecb",
+      "targetObjectId": "d1f0ee94-ca91-5ab4-b223-2cc839b90d8b"
+    },
+    {
+      "id": "e30a8815-49af-523a-bb0a-ef3c580ce272",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "599c018c-7580-5fea-bfa5-6e69a1c33146",
+      "targetObjectId": "d1f0ee94-ca91-5ab4-b223-2cc839b90d8b"
+    },
+    {
+      "id": "e8156abc-f8a6-56ce-b681-5fb661c1ab1f",
+      "classLinkId": "human_and_car_links_link_1_to_2_001",
+      "sourceObjectId": "952f6da4-122f-5a1b-a16c-7a65205c6280",
+      "targetObjectId": "d1f0ee94-ca91-5ab4-b223-2cc839b90d8b"
+    }
+  ]
+}

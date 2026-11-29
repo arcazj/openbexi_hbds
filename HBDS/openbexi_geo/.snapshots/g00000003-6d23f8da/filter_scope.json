@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_scope",
+  "classId": "obgeo_scope",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_scope_all",
+      "name": "GEO scope _all",
+      "attributes": {
+        "workspace": "GEO_Workspace",
+        "namespace": "_all"
+      }
+    },
+    {
+      "id": "obgeo_obj_scope_earthquake",
+      "name": "GEO scope earthquake",
+      "attributes": {
+        "workspace": "GEO_Workspace",
+        "namespace": "earthquake"
+      }
+    },
+    {
+      "id": "obgeo_obj_scope_volcano",
+      "name": "GEO scope volcano",
+      "attributes": {
+        "workspace": "GEO_Workspace",
+        "namespace": "volcano"
+      }
+    }
+  ]
+}

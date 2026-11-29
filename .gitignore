@@ -36,6 +36,7 @@ build/
 /debug_logs/
 __pycache__/
 /.codex_server_*.log
+/.codex_server_*.log.[0-9]*
 /.codex_previews/
 /.tmp-collab-browser-profile-*/
 /.tmp-edge-profile-*/
@@ -48,3 +49,7 @@ __pycache__/
 /doc/*.pdf
 /satellite_database/
 /data/space/json/
+/tests_and_integration/reports/
+/migration_archives/
+/HBDS/.write.lock
+/HBDS/**/*.tmp

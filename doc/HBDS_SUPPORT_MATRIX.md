@@ -1,6 +1,9 @@
 # HBDS Support Matrix
 
-This matrix separates historical HBDS theory, the current structural diagram profile, and the opt-in additive semantic contract.
+This matrix separates historical HBDS theory, the structural diagram profile,
+the opt-in additive semantic contract, and the registered JSON database profile.
+See [typed database representation](HBDS_TYPED_STORAGE.md) for its source-backed
+storage mapping, schemas and the distinction between representation and execution.
 
 ## Current Structural Capabilities
 
@@ -8,7 +11,7 @@ This matrix separates historical HBDS theory, the current structural diagram pro
 | --- | --- | --- | --- | --- | --- | --- |
 | Classes | Yes | 2-D and 3-D | Create/update/delete | IDs and structure | Yes | Core structural node. |
 | Hyperclasses | Yes, as `class` with `type: hyperclass` | 2-D and 3-D container | Create/update/delete | IDs and references | Yes | Queryable hyperclass definitions; full historical inheritance is not synthesized. |
-| Attributes | Yes | Labels and style | Create/update/delete/reorder | Array and object IDs | Yes | Values are descriptive; no type system or constraint execution. |
+| Attributes | Yes | Labels and style | Create/update/delete/reorder | Array and object IDs; database primitive domains | Yes | Diagram labels remain descriptive; database writes validate explicit JSON primitive domains. Arbitrary domain constraint execution remains unsupported. |
 | Class links | Yes | Routes, labels, arrows | Create/update/delete/style | Endpoint references | Yes | Link `type` is descriptive unless application code assigns meaning. |
 | Hyperclass links | Yes | Supported where endpoints render | Edit as ordinary links | Endpoint references | Fixture coverage | No formal inter-network semantics. |
 | Declared containment | `parentClassId`, `children` | Nested layout | Editable | Reference checks | Yes | Legacy Query inclusion graph when no semantic layer is present. Explicit semantic memberships take precedence; geometry never implies membership. |
@@ -18,7 +21,7 @@ This matrix separates historical HBDS theory, the current structural diagram pro
 | Shapes and materials | Shape/body/material fields | Yes for regular classes | Style controls | Enum/range checks | Yes | Hyperclasses ignore image/shape body fields. |
 | Class images | Local/data/remote source fields | Yes | JSON/style workflow | Source checks | Yes | Remote images require HTTPS and CORS; failures are visual only. |
 | Link arrow and route styling | Yes | Yes | Yes | Enum/range checks | Yes | Routing fields are presentation data. |
-| Model persistence | JSON files | N/A | Save/delete | Revision and path checks | Yes | Connected local server only; no authentication. |
+| Model persistence | Registered HBDS JSON snapshots | N/A | Save/delete | Revision, path, instance and typed-graph checks | Yes | Production uses `HBDS/`; Tests retain their separate JSON files. Connected local server only; no authentication. |
 | Draft collaboration | Runtime draft objects | Preview | Merge choices | In-memory revisions | Yes | Drafts and revision snapshots are not durable. |
 | AI model assistance | Produces v1 JSON | Preview | Generate/validate/improve | Alias normalization and validation | Yes | AI output is not proof of HBDS semantic correctness. |
 | Structural functor queries | Direct class/hyperclass definitions, containment and links | Locate results | Query workspace | Browser evaluator | Helper and browser tests | 21 canonical legacy functors; full 141-name reference with signatures, source pages and availability. |
@@ -34,9 +37,135 @@ New semantic documents should explicitly set `metadata.semanticVersion` to the i
 | Object link | `{id, classLinkId, sourceObjectId, targetObjectId}` | `classLinkId` identifies the structural link followed by the object relationship. | Does not replace class-link rendering. | Supported opt-in runtime contract. |
 | Membership | `{id, classId, hyperclassId}` | Explicit inclusion of a class or nested hyperclass (`classId`) in a hyperclass (`hyperclassId`). | Authoritative whenever the semantic layer is present; never merged with presentation parents/children. | Supported opt-in runtime contract. |
 | Inheritance | `{id, subClassId, superClassId}` | Explicit subclass-to-superclass semantic relation. | Must not be inferred from visual nesting or arrow style. | Supported opt-in runtime contract. |
-| Effective semantic views | Derived from membership and inheritance records | Multiple inheritance supplies effective attributes and regular-class link roles; memberships supply hyperclass classifications and link roles. | Never reads `parentClassId` or `children`. | Supported by `js/hbds_semantics.js`. |
+| Effective semantic views | Derived from membership and inheritance records | Multiple inheritance supplies regular-class attributes and link roles; memberships supply hyperclass classifications, hyperattributes, and link roles. Nested memberships and memberships inherited from regular superclasses are included. | Never reads `parentClassId` or `children`. | Supported by `js/hbds_semantics.js`; server validation accepts object values referencing effective hyperattributes. |
 | Functor query | Runtime query, not a stored core record | Direct, inverse, homogeneous, and composed traversal over `objectLink` records. | Class-link rendering is unchanged. | Supported by `js/hbds_functors.js`; deterministic and bounded. |
 | Optional value profiles | `metadata.semanticProfiles` plus annotated values | Units, temporal, geospatial, fuzzy, and prototype shape/reference validation. | No canvas meaning is inferred. | Supported by `js/hbds_semantic_profiles.js`; opt-in only. |
+
+### Effective Hyperattribute Inheritance
+
+Declare a shared attribute once in its hyperclass's `attributes` array. A regular
+class receives it through explicit `membership`, including nested hyperclasses,
+multiple memberships, and memberships of its regular superclasses. Object values
+reference the original hyperattribute ID. Effective views preserve
+`declaredOnClassId`, add `declaredOnHyperclassId` for hyperattributes, and mark
+inherited membership definitions with `inherited` and `membershipBased`.
+Repeated paths to the same definition yield one effective attribute by ID. No
+attributes, class links, or object links are copied into the saved model.
+
+Distinct same-name definitions remain separate; names do not establish identity
+or override precedence. Validation rejects inherited homonyms with disjoint,
+explicit JSON primitive type declarations (`null`, `boolean`, `integer`, `number`,
+`string`, `array`, `object`; pipe-separated unions are accepted and `integer`
+overlaps `number`). Other inherited homonyms produce a warning. Missing or
+descriptive domain types remain uninterpreted, and this check does not enforce
+arbitrary constraints. Registered database writes additionally enforce recognized
+JSON primitive domains on assigned object values; custom domains remain
+uninterpreted unless an explicit value profile is selected.
+
+The Meta Query Builder and the saved Instance Query Builder can return original
+declarations through `app.effectiveClassAttributes`, `app.effectiveHyperattributes`,
+`app.effectiveClassLinks`, `app.effectiveHyperlinks` and `app.effectiveMixedLinks`.
+Each accepts a class or hyperclass. Relationships match either endpoint and retain
+their declared direction. These operations follow the explicit semantic records.
+The structural functors retain their direct-declaration semantics. The saved
+typed workspace also supports `IATT`, `IATTOF`, `ILINK` and `ILINKOF` for
+correspondence (chapter 10.4 p.11).
+
+Selecting an object shows its values beside the original local and inherited
+declarations. Its inspector identifies the declaring owner of each inherited
+field. Only stored object links produce instance arrows.
+
+Clicking an ordinary class title or body in Models or Query runs `OBJ` for that
+class in the Instance Query Builder. Objects appear five per page inside the
+class. The circular pager marks the current page in blue and provides numbered
+buttons, first and last buttons, and previous and next arrows. The query result
+lists use the same controls. Clicking a hyperclass runs `CONT` in the
+Meta Query Builder and automatically highlights its direct member classes across
+every result page. For example, choosing Mail lists and highlights
+Letter and Package. A focused class or hyperclass title also accepts Enter or Space.
+
+## Functor inputs and source review
+
+The registered workspace implements the 141 named functors in the project catalog.
+The live diagram evaluates 21 canonical structural functors against the current
+snapshot, including unsaved edits. On a registered model, **Saved metadata** in
+the Meta Query Builder also exposes groups, multilinks, intersections, embryons,
+prototypes, structures, and concept mappings. On models with inherited attribute
+or hyperlink definitions, **Including inherited metadata** offers the applicable
+functors first. Its results include the corresponding class attributes or class
+links and highlight their original declarations in the diagram. Choosing a saved step in a live
+chain replays its prefix on the saved revision. **Inspect query step** shows the
+intermediate types and counts. **Continue in Instance Query Builder** carries
+the selected stage forward when the next step needs objects or values.
+
+| Functor | Inputs shown by the builder | Result |
+| --- | --- | --- |
+| `COUPLE` | Source class and target class. Either selector accepts **All classes**. | Directed class links. For a single pair this is `PSC(source) ∩ NSC(target)`. Selecting all targets takes the union over target classes. Parallel links retain their identities. |
+| `OCOUPLE` | Source objects and a target object or **All objects** | Directed stored object links. Two objects with no link in the selected direction return an empty set. |
+| `PSCR`, `NSCR`, `OPSCR`, `ONSCR` | Typed starting elements and a relationship | Outgoing or incoming links for the selected relationship. A relation concept can cover several link definitions. |
+| `OPSCC`, `ONSCC`, `OPSCRC`, `ONSCRC` | Target class for outgoing links, source class for incoming links. The `CRC` forms also request a relationship. | Object links matching the specified restrictions. Add `OFIN` for the target objects or `OINI` for the source objects. |
+| `OATTN` | Objects and an attribute declaration. A class-based start offers its local and inherited declarations. | Object attributes. Add `VAL` for their values. Equality and inclusive ranges are optional workspace filters. |
+| `ACOMP`, `MLCOMP` and their typed variants | Grouped attributes or multilinks of the required type | Immediate components by default. The saved workspace offers all levels for supported composition functors. |
+| `CARD`, `VAL`, `SIGMA` | A typed result, object attributes, or numeric values respectively | Cardinality, individual values, or a sum. The saved builder exposes missing-value policies and the numeric domain of an empty sum. |
+
+In **Human And Car Links**, `COUPLE(Human, Car)` returns the two class links
+**drive** and **own**. Choosing **All classes** as the target gives the same
+two links in this model. `OBJ(Human) → OPSCR(drive) → OFIN → CARD` counts ten
+distinct cars. The dataset contains 100 people, including 24 children with zero
+driving links. The 19 recorded drivers share cars within their owner's household. Follow inverse `has member` from a driver to reach that household.
+
+The source checks cover base navigation, ownership, orientation, composition,
+and formal parameters in chapter 10.2, pp. 8–39, with value and count examples
+on pp. 42–50. Chapter 10.1, pp. 31–36 supplies the inheritance context.
+Chapter 10.4, pp. 8–22 covers the hypercomponent and embryon families,
+provenance, prototypes, structures, O-structures, and the one-way mappings from
+relations, properties and sets. The fixture checks exact result identities,
+including inherited projections, link direction and scalar values for all 141
+names. Chapter 10.4, p. 5 describes a larger historical library beyond the
+operations identified in the supplied chapters. The catalog uses p. 22 spellings
+where diagrams disagree and interprets `NSC` as incoming according to the
+directed-pair formula on chapter 10.2, p. 33.
+
+Per-functor signatures, source pages and spelling decisions are recorded in the
+[functor catalog](../openapi_docs/FUNCTOR_CATALOG.md) and the
+[source issue notes](../openapi_docs/SEMANTICS.md#11-explicit-source-issues).
+
+## Registered JSON Database Capabilities
+
+`DatabaseStore` preserves canonical objects in concrete-class collections and
+explicit object links in relationship partitions selected by one committed
+manifest. Hyperclass collections contain references to those objects. Saving a
+diagram alone preserves existing instances and typed storage; incompatible
+schema changes fail before publication. `test_models/` remains independent.
+Object files store readable `attributes` maps. Each committed collection binds
+all local and inherited attribute names to their stable declaration IDs through
+`recordEncoding: "named-attributes-v1"` and `attributeBindings`; collisions are
+qualified rather than merged. Canonical API snapshots and query evaluation
+retain `attributeValues` with IDs. See the [named attribute contract](HBDS_TYPED_STORAGE.md#readable-object-attributes).
+
+| Capability | Storage representation | Execution / qualification |
+| --- | --- | --- |
+| All 18 catalog TAD kinds | Base declarations/instances plus the typed sidecar; typed ownership, endpoints, compositions and provenance | Round-trip fixtures for each catalog family; this does not implement all TAD operations |
+| Relation/property/set concepts | Explicit typed mappings to eligible TAD kinds | Stored and validated; general mapping functors are not executed by the instance server profile |
+| Group attributes, multilinks, embryons | Ordered typed component/origin references | The saved workspace traverses composition and recorded origins using the catalog signatures |
+| Prototypes, structures, O-structures | Distinct typed entities and explicit composition/occurrence/kernel associations | Persistent representation, not materialization or construction execution |
+| Exact and structured values | Versioned lexical/structured envelopes; dimensions, order, component IDs, units and missing/null distinction retained | 16 domain round trips; arithmetic and inference limits remain explicit |
+| Human-readable object values | Named `attributes` maps plus collection-level bindings for all effective declarations | Same codec for every class and storage mode; legacy ID-based records remain readable; snapshots normalize to canonical IDs |
+| HTTP instance queries | `POST /api/models/{name}/query`, pinned committed snapshot | Saved workspace supports the 141 canonical names, mixed relationships, typed step inspection, and paging. The original instance profile supports its 22 operations and bounded traversal. |
+| Complete database reads/writes | `GET` / `POST /api/models/{name}/database` | Expected-revision checks, validation and existing collaboration notifications |
+| Inline, split and compressed storage | Per-class entries, manifest-selected indexes/parts, checksums and explicit codecs | Equivalent logical rows; invalid parts and stale revisions reject |
+
+The [141-entry storage matrix](../tests_and_integration/coverage/functor_storage.json)
+records per-functor source pages, storage fields/roles, fixture case and a separate
+execution status for the original 22-operation profile. The saved workspace
+has a separate execution suite with positive cases for all 141 names, exercised
+through the database and the browser. Browser structural Query has its own profile.
+
+The [database envelope schema](../schemas/hbds-json-storage-v1.schema.json) and
+[typed graph schema](../schemas/hbds-typed-graph-v1.schema.json) supplement the
+existing v1/v2 model schemas. The raw model remains the structural/additive
+profile; advanced types belong to the sidecar. Existing object prototype-profile
+fields are preserved without conflating them with historical prototype TADs.
 
 ## Historical And Semantic Concepts
 
@@ -44,8 +173,8 @@ New semantic documents should explicitly set `metadata.semanticVersion` to the i
 | --- | --- | --- | --- | --- | --- |
 | TAD (abstract data type) | Chapter 10.1 | May be drawn as named classes/hyperclasses | No dedicated v2 TAD record | None | Define a separate controlled vocabulary before adding behavior. |
 | Basic/new functors | Chapters 10.2 and 10.4 | May be shown as typed links | No dedicated v2 functor record | Direct, inverse, homogeneous, and composed object-link traversal | Treat the implemented query subset as an application profile, not proof that every historical functor is covered. |
-| Embryos | Chapter 10.3 | No canonical field | No dedicated v2 record | None | Do not overload `parentClassId`; define lifecycle semantics first. |
-| Prototypes and structures | Chapters 10.3 and 10.5 | Names/types only | Optional object prototype annotations | Reference, self-reference, override-shape, and cycle validation | Materialization and derivation execution remain future work. |
+| Embryos | Chapter 10.3 | No canonical field | No dedicated v2 record; database sidecar has six distinct embryon kinds | Stored ownership/incidence/composition/origin validation; no constructor | Do not overload `parentClassId`; lifecycle execution remains unsupported. |
+| Prototypes and structures | Chapters 10.3 and 10.5 | Names/types only | Optional object prototype annotations; database sidecar separately stores historical prototype/structure/O-structure kinds | Reference, composition, occurrence and kernel validation | Materialization and derivation execution remain future work. |
 | Inheritance | Discussed across structural material | No canonical v1 semantic edge | `inheritance` with subclass and superclass IDs | Explicit relation | Keep distinct from visual containment and prototype derivation. |
 | Network superposition | Chapter 10.6 | No canonical operation | No dedicated v2 operation | None | Define collision, identity, and result-network rules. |
 | Network intersection | Chapter 10.6 | No canonical operation | No dedicated v2 operation | None | Define set/graph semantics and provenance. |
@@ -64,7 +193,7 @@ New semantic documents should explicitly set `metadata.semanticVersion` to the i
 - Legacy Query maps declared `parentClassId` and `children` to inclusion, without creating semantic records or inherited definitions. Screen position and container overlap have no query meaning.
 - In semantic models, explicit `membership` records replace that legacy inclusion mapping. An absent or empty membership array in an opted-in layer means no members.
 - V2 membership and inheritance records are never inferred or persisted from layout, labels, or arrow styles.
-- The browser query modules perform bounded object-link and structural functor composition; the server validates and preserves the semantic graph but does not execute queries. The proposed 141-functor HTTP API remains unimplemented.
+- The server executes the 141-name saved workspace via the existing query route. The separate navigation proposal describes additional HTTP endpoints. The browser evaluates its structural subset locally.
 - Profile validation checks annotation shape and references. It does not perform unit conversion, dimensional arithmetic, fuzzy inference, prototype materialization, cardinality enforcement, or ontology reasoning.
 - JSON Schema checks shape and local values; project validators are still required for reference integrity and repository-wide ID rules.
 - Historical PDFs have unresolved provenance and redistribution-license status; see [the source catalog](README.md).
@@ -122,18 +251,17 @@ continuations. Incomplete selections, valid empty results, and errors are distin
 
 Results have exactly three columns: **Type**, **Name**, and **Locate**. Name
 tooltips and accessible descriptions expose identifiers, JSON pointer paths and
-ownership/endpoints; selecting a name opens its stored data. **Locate** adds a
-fluorescent yellow background to the matching element's text and emphasizes its
-outline or actual link route. **Locate all** applies those highlights to all results
-matching the Results filter, across every page. It is disabled for empty results
-and scalar counts.
+ownership and endpoints. Selecting a name opens its stored data. The diagram
+automatically highlights every match across all result pages in fluorescent yellow,
+marking its label and its outline or link route. Selecting **Locate** on a row
+highlights that element individually. Scalar and empty results clear the highlights.
 
 Highlighting preserves camera position, pan, zoom, layout, editor selection and
 undo history. It does not center or fit the diagram. Off-screen matches remain
 highlighted at their existing positions and become visible when the user pans or
-zooms. Highlights follow the diagram in 2-D and 3-D, and clear when the query,
-result filter, source model, or source data changes, or when Query closes. Paging
-alone preserves them. Loading a different model fits its new preview once; Locate
+zooms. Highlights follow the diagram in 2-D and 3-D and update with the query,
+inspected step, result filter, or source data. Paging preserves the full set of
+matches. Leaving Query clears them. Loading a different model fits its new preview once; Locate
 does not refit it. Opening Query keeps the original source iframe alive;
 changing to another Models/Edit/Tests view retains the existing loading behavior.
 
@@ -187,15 +315,13 @@ attributes or links, modify JSON, or change the separate object-layer evaluator.
 | `CONT`, `CONTOF` | Directly included classes of a hyperclass, and direct containing hyperclasses of a class. Use the inclusion graph defined above. |
 | `CONTN` | All classes at every positive nesting depth. Intermediate containers of either node type are traversed; shared descendants are deduplicated. |
 | `HCONT`, `HCONTOF` | Directly included hyperclasses, and their direct containing hyperclasses. These are distinct from class inclusion. |
-| `COUPLE` | Directed class links satisfying `PSC(source) ∩ NSC(target)`. The target is a required class parameter, also in added steps. Parallel links remain distinct; self-links appear once. Swapping source and target queries the opposite direction. |
+| `COUPLE` | Directed class links satisfying `PSC(source) ∩ NSC(target)`. Choose a target class or explicitly select every target, including in added steps. Parallel links retain their identities. A self-link appears once. |
 
 Every canonical entry remains visible in the searchable catalog with its signature,
-description, source pages, and availability. Builder and added-step choices use
-only original tokens from that catalog; friendly explanations do not introduce
-new names. Inheritance correspondences, grouped attributes, object/value operations,
+description, source pages, and availability. Application extensions use an explicit
+`app.` prefix. Inheritance correspondences, grouped attributes, object/value operations,
 and multifunctors other than COUPLE are unavailable in this adapter. Mixed
-class/hyperclass links are preserved in the model but excluded from canonical
-classLink/hyperlink queries, because neither historical signature describes them.
+class/hyperclass links use typed incoming/outgoing and endpoint extensions.
 The imported HTTP proposal is not silently reinterpreted as deployed functionality.
 
 Full pipeline type checking happens before traversal, even for empty input.

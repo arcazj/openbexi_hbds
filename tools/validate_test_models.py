@@ -154,8 +154,16 @@ def validate_global_ids(seen_globally: dict[str, list[str]]):
 
 def main() -> int:
     errors = []
+    files = model_files()
+    if not files:
+        errors.append("Tests namespace contains no model fixtures")
+    manifest = load_json(TEST_MODELS_DIR / MANIFEST_NAME)
+    registered = [entry["value"] for entry in manifest["models"]]
+    expected = {"test_models/" + path.name for path in files}
+    if len(registered) != len(set(registered)) or set(registered) != expected:
+        errors.append("Tests manifest does not cover the exact fixture inventory")
     seen_globally: dict[str, list[str]] = defaultdict(list)
-    for path in model_files():
+    for path in files:
         try:
             data = load_json(path)
         except Exception as exc:

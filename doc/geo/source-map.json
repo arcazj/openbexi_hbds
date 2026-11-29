@@ -1,0 +1,4529 @@
+{
+  "inventory": [
+    {
+      "file": "HBDS/.filter-ownership.lock",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/aliases.json",
+      "classification": "supporting",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "6cf5d6a231c6241db20bea759922be59cc7e7dcbfd1c70ae445af4fedf5ec883"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_definitions",
+        "obgeo_filter",
+        "obgeo_scope"
+      ],
+      "sha256": "48d1497f9e9c2536b2a52ea0cf278e486ea0909acd54217b8e8fe076770e221f"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.workspace.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/filters/default.json",
+      "classification": "supporting",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "0bbc746d116c885aa1dbb407310a1614fe3b699b5689b6518574ccad91824d32"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_catalog",
+        "obgeo_catalog_attr",
+        "obgeo_catalog_file",
+        "obgeo_excluded",
+        "obgeo_limits",
+        "obgeo_scope"
+      ],
+      "sha256": "32b5b0175cfa852a2c5474da9b8ceb6e3eb11939da0a544736a2e007c2743c86"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.workspace.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/filters/EXAMPLE/catalog.java.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_catalog",
+        "obgeo_catalog_attr",
+        "obgeo_catalog_file",
+        "obgeo_excluded",
+        "obgeo_limits",
+        "obgeo_scope"
+      ],
+      "sha256": "4383011c50e4ba026a5a0c0d56bf1faa521b13e31c75853bc0b23838201d5229"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.workspace.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_definitions",
+        "obgeo_filter",
+        "obgeo_scope"
+      ],
+      "sha256": "80b10168b4a5987aa57bde704d61aeefea9b4c13730ba6cac1ebf32ef5ca04c4"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_profile",
+        "obgeo_profile_source",
+        "obgeo_selection",
+        "obgeo_timeline_profile"
+      ],
+      "sha256": "f6427b2a44c1618f29df3b189bb033ba674dd5a1d28e1a56e10cb3779d382c48"
+    },
+    {
+      "file": "HBDS/Generator_Workspace.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_tab",
+        "obgeo_workspace"
+      ],
+      "sha256": "135f0aede9ca0b016783df63153a41d220418bfdb06064deeb076d47a4509cd4"
+    },
+    {
+      "file": "HBDS/groups/defaults.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_group"
+      ],
+      "sha256": "811baacb286bede0dfdb084e32695040449efef5a0c9dc99ed52e6d26bd1dec1"
+    },
+    {
+      "file": "HBDS/models/default.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_band",
+        "obgeo_display",
+        "obgeo_grouping",
+        "obgeo_params"
+      ],
+      "sha256": "6876f540174981485d5fd5cccdcc2df320717e4bb0942ca177836b9243a2fdf0"
+    },
+    {
+      "file": "HBDS/models/geoscience_demo.json",
+      "classification": "comparison",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "0aab8ac7fc10b94ba526a1d02be767bf3f8cce78bedb2e929ad9da0a38b47804"
+    },
+    {
+      "file": "HBDS/plugins/default/java/src/main/java/com/openbexi/timeline/CollectorBridge.java",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/java/src/main/java/com/openbexi/timeline/event_descriptor.java",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/java/src/main/java/com/openbexi/timeline/event_generator.java",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/java/src/main/java/com/openbexi/timeline/event_generator_zone.java",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/LICENSE",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/pom.xml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/pyproject.toml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/schemas/options.schema.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/src/timeline_plugin_default/__init__.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/src/timeline_plugin_default/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/default/tests/test_default.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/CollectorBridge.java",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "72a6c32f6431dfc658a54c525f94cdd8d5ad475e2752c916b4c1a1c0134d2541"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeArchiveImporter.java",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "b87679ad9b3b1919ce1a763af0c687d6cacd934402cf8becfdbf92f72253ec98"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeJsonConverter.java",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_earthquake",
+        "obgeo_earthquake_record",
+        "obgeo_geometry",
+        "obgeo_record",
+        "obgeo_record_render"
+      ],
+      "sha256": "d3cb24a078e7deab1820d4aa54db62f8bad99a4485dc665d0e4dbcbdf3498c38"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/test/java/org/openbexi/earthquake/EarthquakeJsonConverterTest.java",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_geometry"
+      ],
+      "sha256": "7e68f9c60237bff5e7f92742087a1cfffb1fca0516da08ae2932e8efe4d9d52d"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/test/java/org/openbexi/earthquake/MigratedTest.java",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "46d043cc3ed0d1253dab2f1fd44fca80a3ce11fed95d2b193032a101ca5ddde3"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/LICENSE",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "7c362b1b165f37ee937f85adbc44688bfe4e03c4ad3acda64123eaf106395a6e"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_plugin"
+      ],
+      "sha256": "13914f9465168d6c37a55cc7b5fa66aaefc2800cd86c16d06bcaf581fc283acb"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/pom.xml",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "e5cefc8031722086fd199f0585d563ff2f48f57edd4eef853335926457f6bfc3"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/pyproject.toml",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "cb16c0d446fcd5f244f35e2bfbe26132bb8dda1d68984c43e908b30dea4a8e2d"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/README.md",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "720719b6d8ed125ec79c6930d7a2a0c870466af034422b015a1b34684c681b13"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/schemas/options.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_options"
+      ],
+      "sha256": "7bec96337d095558ea89c2419d1fdf3fa73b3eff7e11703ea23f05eb1664d066"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/src/timeline_plugin_earthquake/__init__.py",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "8da6b0e605206c97a3fbdb8ac5d5ddbcb3e738124c2f0206896264bf8132ce28"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/src/timeline_plugin_earthquake/lib/timeline-plugin-earthquake-1.0.1.jar",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "5d63dfd70d7c51b9795bcba960c1d9845b7d8c6104d69c73dfcef0c559b498da"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/src/timeline_plugin_earthquake/plugin.json",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "13914f9465168d6c37a55cc7b5fa66aaefc2800cd86c16d06bcaf581fc283acb"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/tests/test_earthquake.py",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "980325f86f9fec96eaf247ce55239a1505478e7ec390f119d6ca5348823852c9"
+    },
+    {
+      "file": "HBDS/plugins/filesources/LICENSE",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/pyproject.toml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/schemas/options.schema.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/src/timeline_file_sources/__init__.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/src/timeline_file_sources/connectors.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/src/timeline_file_sources/helpers.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/src/timeline_file_sources/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/filesources/tests/test_connectors.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/LICENSE",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/pyproject.toml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/schemas/options.schema.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/src/timeline_source_loki/__init__.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/src/timeline_source_loki/archive.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/src/timeline_source_loki/client.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/src/timeline_source_loki/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/src/timeline_source_loki/source.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/loki/tests/test_loki.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/LICENSE",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/pyproject.toml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/schemas/options.schema.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/src/timeline_plugin_mqtt/__init__.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/src/timeline_plugin_mqtt/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/mqtt/tests/test_mqtt.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/LICENSE",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/pyproject.toml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/schemas/options.schema.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/src/timeline_plugin_json/__init__.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/src/timeline_plugin_json/plugin.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/timeline_json/tests/test_timeline_json.py",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/CollectorBridge.java",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "183bda9649ccfb38b843acfcb1ffa973e765749f2ee0897ae70182e4796a2e06"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/VolcanoJsonConverter.java",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_record",
+        "obgeo_record_render",
+        "obgeo_section",
+        "obgeo_volcano",
+        "obgeo_volcano_record"
+      ],
+      "sha256": "10b598a8e5dbdc318c494079b69016373a4d13e93e6859126e1c9dfa8817b188"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/test/java/org/openbexi/volcano/MigratedTest.java",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "e32d8623a939b59e163c70f36711b16da7216183c2c468cece9069297807d5b6"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/test/java/org/openbexi/volcano/VolcanoJsonConverterTest.java",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "414ec4f084ccbd72929890609ff3b4e527a753df9b1755b3bc95999cdce2d3f6"
+    },
+    {
+      "file": "HBDS/plugins/volcano/LICENSE",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "7c362b1b165f37ee937f85adbc44688bfe4e03c4ad3acda64123eaf106395a6e"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_plugin"
+      ],
+      "sha256": "15af037f25940d78efe3b4247fb0863701f90be59c19530379dd7e7e16686ebe"
+    },
+    {
+      "file": "HBDS/plugins/volcano/pom.xml",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "6edc0b0a81b534bc0a2e494c129c59e68b8952d4bbe5ea039ec23171de11cd83"
+    },
+    {
+      "file": "HBDS/plugins/volcano/pyproject.toml",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "c0792818cffafb5dac2d850cfcdf6f6564e1b34178dca5a7b2f2c348e524c796"
+    },
+    {
+      "file": "HBDS/plugins/volcano/README.md",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "6e7ab086c780f9049c79f53cfbe0fc4e1d661f193853418715939fc392e88b34"
+    },
+    {
+      "file": "HBDS/plugins/volcano/schemas/options.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_options"
+      ],
+      "sha256": "7bec96337d095558ea89c2419d1fdf3fa73b3eff7e11703ea23f05eb1664d066"
+    },
+    {
+      "file": "HBDS/plugins/volcano/src/timeline_plugin_volcano/__init__.py",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "9d542db914266f5ef92f4ef7663deab0a1d52ad7f2c2467d430a5f6a8b5811ec"
+    },
+    {
+      "file": "HBDS/plugins/volcano/src/timeline_plugin_volcano/lib/timeline-plugin-volcano-1.0.1.jar",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "ee85136f608f099cb527e5b12343a68896ff66a2f87d75484d123da7328ed0b4"
+    },
+    {
+      "file": "HBDS/plugins/volcano/src/timeline_plugin_volcano/plugin.json",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "15af037f25940d78efe3b4247fb0863701f90be59c19530379dd7e7e16686ebe"
+    },
+    {
+      "file": "HBDS/plugins/volcano/tests/test_volcano.py",
+      "classification": "supporting",
+      "reason": "GEO plugin implementation, contract, package metadata or tests.",
+      "classIds": [],
+      "sha256": "e8a92e9e1a6146d2c5f0d8b9617061510aea2bb917799fd7eef6afc912304acf"
+    },
+    {
+      "file": "HBDS/README.md",
+      "classification": "supporting",
+      "reason": "HBDS contract or historical design; reconcile against current GEO records.",
+      "classIds": [],
+      "sha256": "40fb7cccbd4cc1f745bd14237552ed1816347104f119d7439476858150f25408"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_role"
+      ],
+      "sha256": "1b4d785dd17f339feb4023a6e8ad0213f6201a6d787f741544297191e9e9beca"
+    },
+    {
+      "file": "HBDS/schema/configuration.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_grant"
+      ],
+      "sha256": "d639fe5bb6b6b471357b1bde345473889bc04e8d82df00e48079779360765479"
+    },
+    {
+      "file": "HBDS/schema/namespace.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [],
+      "sha256": "1bb034517d79cf2ff9150170b7d095a0b45e2fab91802ca6279d8a94d93ad472"
+    },
+    {
+      "file": "HBDS/schema/openbexi_timeline.json",
+      "classification": "supporting",
+      "reason": "HBDS contract or historical design; reconcile against current GEO records.",
+      "classIds": [],
+      "sha256": "0f1941df14170a60c616dff728de71da4a07577950724bffa134934ef1b4efc9"
+    },
+    {
+      "file": "HBDS/schema/openbexi_timeline.png",
+      "classification": "supporting",
+      "reason": "HBDS contract or historical design; reconcile against current GEO records.",
+      "classIds": [],
+      "sha256": "6662e321058fd398cdb24265d9b1e577e1eba71582ba73885caccc7eb2ba9859"
+    },
+    {
+      "file": "HBDS/schema/plugin.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [],
+      "sha256": "28bfe14b877aa44e1d103ff3f9b98e2de255821181cb7912c4289c72e690995a"
+    },
+    {
+      "file": "HBDS/schema/service.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [],
+      "sha256": "3646f514b22bec170b2626ebdc0c6e48e02438d30529fc92a26d93cd9137ef0d"
+    },
+    {
+      "file": "HBDS/schema/workspace.schema.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [],
+      "sha256": "301dd52768d61758da7cba228209ae9ea57e3d087ae29da47144ef8c4b30d9b5"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_listener",
+        "obgeo_service"
+      ],
+      "sha256": "c619460cfd4e5ebc32ac6cd73e07adb3f4d62209e1818df8dbd88d6d0defee0b"
+    },
+    {
+      "file": "HBDS/templates/default.hbds.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/filters/README.md",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/default-dataset.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/dinausaurs.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/ephemeris.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/jfk.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/monet.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/religions.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/demos/space_exploration.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/model_template.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/regular_timeline.json",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/models/regular_timeline_earthquake.json",
+      "classification": "comparison",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "4934589ab81a62b08dcdd6d80a3324c0688c0fbf0774f94b2d2c3cbb33b56a30"
+    },
+    {
+      "file": "HBDS/templates/yaml/deployment.yaml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/service.yaml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/source_template.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/sources_container.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/sources_default.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/sources_default_test.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/sources_earthquake.yml",
+      "classification": "comparison",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "3fdc279df1fdefefd173536b5ffe4b8bad77c5c365fd9004b7f2d70fb6305620"
+    },
+    {
+      "file": "HBDS/templates/yaml/test-data/default-dataset.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/test-data/ephemeris.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/test-data/jfk.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/test-data/monet.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/test-data/religions.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/test-data/space_exploration.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/templates/yaml/tomcat.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_user",
+        "obgeo_user_filter"
+      ],
+      "sha256": "ac3a143f4dc7aa52b8d8e07414f9826a58ca52e44d89fd9f800496391f3256a0"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_user",
+        "obgeo_user_filter"
+      ],
+      "sha256": "0d034941854f315c88913d93b63569caa80b3e4ad0aee758e6618f0267d81c07"
+    },
+    {
+      "file": "HBDS/workspace.json",
+      "classification": "comparison",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "b2dd0ad55df2fa31bb9d69db833fa51b0165ba9b1fbd03918d8c9aba6537f0d3"
+    },
+    {
+      "file": "HBDS/yaml/DEMO_default.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/yaml/DEMO_GENERATOR_default.yml",
+      "classification": "outside-scope",
+      "reason": "Unselected workspace/plugin/template or metadata scoped to another workspace.",
+      "classIds": []
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_dataset",
+        "obgeo_execution",
+        "obgeo_namespace",
+        "obgeo_namespace_filter",
+        "obgeo_source"
+      ],
+      "sha256": "df1abad9913e04b0a06ea5ee16dfb9c832c548f6a77c71b29589e585c81f7311"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience_demo.yml",
+      "classification": "comparison",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "52e20ce0e5053b23a18650fe8ef5e059be95560761c84802e6017fc0c325c7c4"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "classification": "active-or-shared",
+      "reason": "Selected configuration, GEO metadata or its shared schema/registry dependency.",
+      "classIds": [
+        "obgeo_dataset",
+        "obgeo_execution",
+        "obgeo_namespace",
+        "obgeo_namespace_filter",
+        "obgeo_source"
+      ],
+      "sha256": "8704dda2d04cb9d76cfc49726a84328caccd92e4c37e80213273f70332fe3cc7"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience_demo.yml",
+      "classification": "comparison",
+      "reason": "GEO comparison, compatibility mapping or unselected default; not an active GEO instance.",
+      "classIds": [],
+      "sha256": "d69786ee328b4428b16c2c9936e7446c57c257fe1f32be4c06f8057b09a809d6"
+    }
+  ],
+  "fields": [
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_user_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_user",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/admin",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_admin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/email",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_email",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filterAccess",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_filteraccess",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_filters",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_user_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters/*/access",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user_filter",
+      "attributeId": "obgeo_user_filter_a_access",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user_filter",
+      "attributeId": "obgeo_user_filter_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters/*/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user_filter",
+      "attributeId": "obgeo_user_filter_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters/*/workspace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user_filter",
+      "attributeId": "obgeo_user_filter_a_workspace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/groupId",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_groupid",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/roleId",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_roleid",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_workspace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/default_namespace_id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_default_namespace_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/namespace_files",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_namespace_files",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/namespace_files/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_namespace_files",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/schemaVersion",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_schemaversion",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/service",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_service",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_workspace",
+      "attributeId": "obgeo_workspace_a_tabs",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_tab",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*/enabled",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_tab",
+      "attributeId": "obgeo_tab_a_enabled",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_tab",
+      "attributeId": "obgeo_tab_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*/namespaceId",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_tab",
+      "attributeId": "obgeo_tab_a_namespaceid",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*/order",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_tab",
+      "attributeId": "obgeo_tab_a_order",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*/title",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_tab",
+      "attributeId": "obgeo_tab_a_title",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_service",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/collector_ui",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_collector_ui",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/collector_ui/host",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_collector_ui",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/collector_ui/port",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_collector_ui",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/config_version",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_config_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_connectors",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_listener",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*/host",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_listener",
+      "attributeId": "obgeo_listener_a_host",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_listener",
+      "attributeId": "obgeo_listener_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*/owner",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_listener",
+      "attributeId": "obgeo_listener_a_owner",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*/port",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_listener",
+      "attributeId": "obgeo_listener_a_port",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_listener",
+      "attributeId": "obgeo_listener_a_type",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/plugins",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_plugins",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/plugins/roots",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_plugins",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/plugins/roots/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_plugins",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/server",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/server/log_level",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/server/poll_seconds",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/server/settle_seconds",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/server/verify_seconds",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/state_root",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_state_root",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/timeline_server",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_timeline_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/timeline_server/poll_seconds",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_service",
+      "attributeId": "obgeo_service_a_timeline_server",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/config_version",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_config_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/connectors",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_connectors",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/connectors/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_connectors",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/enable",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_enable",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/filter",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_namespace_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/model",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_model",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/render",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_render",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_sources",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_source",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/converter_plugin",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_source",
+      "attributeId": "obgeo_source_a_converter_plugin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/execution",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_execution",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/execution/mode",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_execution",
+      "attributeId": "obgeo_execution_a_mode",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/execution/resume_on_restart",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_execution",
+      "attributeId": "obgeo_execution_a_resume_on_restart",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_source",
+      "attributeId": "obgeo_source_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/source_plugin",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_source",
+      "attributeId": "obgeo_source_a_source_plugin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/target_path",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_dataset",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/config_version",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_config_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/connectors",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_connectors",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/connectors/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_connectors",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/enable",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_enable",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/filter",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_namespace_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/model",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_model",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/render",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_render",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_namespace",
+      "attributeId": "obgeo_namespace_a_sources",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_source",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/converter_plugin",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_source",
+      "attributeId": "obgeo_source_a_converter_plugin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/execution",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_execution",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/execution/mode",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_execution",
+      "attributeId": "obgeo_execution_a_mode",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/execution/resume_on_restart",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_execution",
+      "attributeId": "obgeo_execution_a_resume_on_restart",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_source",
+      "attributeId": "obgeo_source_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/source_plugin",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_source",
+      "attributeId": "obgeo_source_a_source_plugin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/target_path",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_dataset",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/api_version",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_api_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/capabilities",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_capabilities",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/capabilities/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_capabilities",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/cli",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_cli",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/config_schema",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_config_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/entry_point",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_entry_point",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/additionalProperties",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/archive",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/archive/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/input_file",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/input_file/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/timeout_seconds",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/timeout_seconds/exclusiveMinimum",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/properties/timeout_seconds/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/options_schema/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/runtime",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_runtime",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/supported_modes",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_supported_modes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/supported_modes/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_supported_modes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/version",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "/visibility",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_visibility",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/api_version",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_api_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/capabilities",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_capabilities",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/capabilities/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_capabilities",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/cli",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_cli",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/config_schema",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_config_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/entry_point",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_entry_point",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/additionalProperties",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/archive",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/archive/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/input_file",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/input_file/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/timeout_seconds",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/timeout_seconds/exclusiveMinimum",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/properties/timeout_seconds/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/options_schema/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_options_schema",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/runtime",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_runtime",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/supported_modes",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_supported_modes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/supported_modes/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_supported_modes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/version",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_version",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "/visibility",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_plugin",
+      "attributeId": "obgeo_plugin_a_visibility",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/distinct",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_field_a_distinct",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/field",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_field_a_field",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/seen",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_field_a_seen",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/values",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_attr_a_values",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/values/*",
+      "observedTypes": [
+        "integer",
+        "null",
+        "number",
+        "string"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_attr_a_values",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_excluded",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_excluded",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/distinct",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_catalog_field_a_distinct",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/field",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_catalog_field_a_field",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/reason",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_excluded_a_reason",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/seen",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_catalog_field_a_seen",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_files",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/overflow",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/seen",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/values",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/values/*",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/stamp",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_stamp",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_limits",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits/maxValues",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_limits",
+      "attributeId": "obgeo_limits_a_maxvalues",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits/minSamples",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_limits",
+      "attributeId": "obgeo_limits_a_minsamples",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits/uniqueRatio",
+      "observedTypes": [
+        "number"
+      ],
+      "classId": "obgeo_limits",
+      "attributeId": "obgeo_limits_a_uniqueratio",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_scope",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/schemaVersion",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_schemaversion",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/signature",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_signature",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/updatedAt",
+      "observedTypes": [
+        "number"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_updatedat",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/distinct",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_field_a_distinct",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/field",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_field_a_field",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/seen",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_field_a_seen",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/values",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_attr_a_values",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*/values/*",
+      "observedTypes": [
+        "null",
+        "string"
+      ],
+      "classId": "obgeo_catalog_attr",
+      "attributeId": "obgeo_catalog_attr_a_values",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_excluded",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_excluded",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/distinct",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_catalog_field_a_distinct",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/field",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_catalog_field_a_field",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/reason",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_excluded_a_reason",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*/seen",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_excluded",
+      "attributeId": "obgeo_catalog_field_a_seen",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_files",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/overflow",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/seen",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/values",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/attributes/*/values/*",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_attributes",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*/stamp",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_catalog_file",
+      "attributeId": "obgeo_catalog_file_a_stamp",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_limits",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits/maxValues",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_limits",
+      "attributeId": "obgeo_limits_a_maxvalues",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits/minSamples",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_limits",
+      "attributeId": "obgeo_limits_a_minsamples",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits/uniqueRatio",
+      "observedTypes": [
+        "number"
+      ],
+      "classId": "obgeo_limits",
+      "attributeId": "obgeo_limits_a_uniqueratio",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_scope",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/schemaVersion",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_schemaversion",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/signature",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_signature",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/updatedAt",
+      "observedTypes": [
+        "number"
+      ],
+      "classId": "obgeo_catalog",
+      "attributeId": "obgeo_catalog_a_updatedat",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_display",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_display",
+      "attributeId": "obgeo_display_a_bands",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_band",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/SessionColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_sessioncolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/color",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_color",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/dateColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_datecolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/dateFormat",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_dateformat",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/defaultEventSize",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_defaulteventsize",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/eventColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_eventcolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/height",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_height",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/intervalPixels",
+      "observedTypes": [
+        "integer",
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_intervalpixels",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/intervalUnit",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_intervalunit",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/intervalUnitPos",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_intervalunitpos",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/model",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_model",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/model/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_grouping",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/model/*/alternateColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_grouping",
+      "attributeId": "obgeo_grouping_a_alternatecolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/model/*/sortBy",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_grouping",
+      "attributeId": "obgeo_grouping_a_sortby",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/subIntervalPixels",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_subintervalpixels",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/textColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_band",
+      "attributeId": "obgeo_band_a_textcolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_display",
+      "attributeId": "obgeo_display_a_params",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_params",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/data",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_data",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/date",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_date",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/fontSize",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_fontsize",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/fullWindow",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_fullwindow",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/height",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_height",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/left",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_left",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/timeZone",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_timezone",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/title",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_title",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/top",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_top",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*/width",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_params",
+      "attributeId": "obgeo_params_a_width",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_definitions",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_definitions",
+      "attributeId": "obgeo_definitions_a_filters",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/backgroundColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_backgroundcolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/current",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_current",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/filter_value",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_filter_value",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/owners",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_owners",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/owners/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_owners",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/sortBy",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_sortby",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/legacyMigrationCompleted",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_definitions",
+      "attributeId": "obgeo_definitions_a_legacymigrationcompleted",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_scope",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/schemaVersion",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_definitions",
+      "attributeId": "obgeo_definitions_a_schemaversion",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_definitions",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_definitions",
+      "attributeId": "obgeo_definitions_a_filters",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/backgroundColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_backgroundcolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/current",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_current",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/filter_value",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_filter_value",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/owners",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_owners",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/owners/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_owners",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*/sortBy",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_filter",
+      "attributeId": "obgeo_filter_spec_a_sortby",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/legacyMigrationCompleted",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_definitions",
+      "attributeId": "obgeo_definitions_a_legacymigrationcompleted",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_scope",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/schemaVersion",
+      "observedTypes": [
+        "integer"
+      ],
+      "classId": "obgeo_definitions",
+      "attributeId": "obgeo_definitions_a_schemaversion",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_user_filter",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_user",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/admin",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_admin",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/email",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_email",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/groupId",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_groupid",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/roleId",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_user",
+      "attributeId": "obgeo_user_a_roleid",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "pointer": "",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_role",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "pointer": "/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_role",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "pointer": "/*/ceiling",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_role",
+      "attributeId": "obgeo_role_a_ceiling",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "pointer": "/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_role",
+      "attributeId": "obgeo_role_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "pointer": "/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_role",
+      "attributeId": "obgeo_role_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/groups/defaults.json",
+      "pointer": "",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_group",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/groups/defaults.json",
+      "pointer": "/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_group",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/groups/defaults.json",
+      "pointer": "/*/id",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_group",
+      "attributeId": "obgeo_group_a_id",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/groups/defaults.json",
+      "pointer": "/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_group",
+      "attributeId": "obgeo_group_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_profile",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/dateTimeFormat",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_profile",
+      "attributeId": "obgeo_profile_a_datetimeformat",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_profile",
+      "attributeId": "obgeo_profile_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_profile",
+      "attributeId": "obgeo_profile_a_openbexi_timeline",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/backgroundColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_backgroundcolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/camera",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_camera",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/email",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_email",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filterAccess",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_filteraccess",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filterAccess/admin",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_filteraccess",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filterAccess/canCreate",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_filteraccess",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filterAccess/identityMode",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_filteraccess",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filterAccess/user",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_filteraccess",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_filters",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_selection",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/backgroundColor",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_backgroundcolor",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/canEdit",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_selection_a_canedit",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/current",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_current",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/filter_value",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_filter_value",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/owners",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_owners",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/owners/*",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_owners",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*/sortBy",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_selection",
+      "attributeId": "obgeo_filter_spec_a_sortby",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/height",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_height",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/left",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_left",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/multiples",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_multiples",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/name",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_name",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sortBy",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_sortby",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources",
+      "observedTypes": [
+        "array"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_sources",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources/*",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_profile_source",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources/*/enable",
+      "observedTypes": [
+        "boolean"
+      ],
+      "classId": "obgeo_profile_source",
+      "attributeId": "obgeo_profile_source_a_enable",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources/*/namespace",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_profile_source",
+      "attributeId": "obgeo_profile_source_a_namespace",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources/*/render",
+      "observedTypes": [
+        "object"
+      ],
+      "classId": "obgeo_profile_source",
+      "attributeId": "obgeo_profile_source_a_render",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources/*/type",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_profile_source",
+      "attributeId": "obgeo_profile_source_a_type",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/start",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_start",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/title1",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_title1",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/top",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_top",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/user",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_user",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/width",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_timeline_profile",
+      "attributeId": "obgeo_timeline_profile_a_width",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/scene",
+      "observedTypes": [
+        "string"
+      ],
+      "classId": "obgeo_profile",
+      "attributeId": "obgeo_profile_a_scene",
+      "scope": "GEO-selected examples; shared registries can also contain other workspace references"
+    }
+  ],
+  "bindings": [
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_workspace"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_namespace"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_namespace"
+    },
+    {
+      "file": "HBDS/GEO_Workspace.json",
+      "pointer": "/tabs/*",
+      "evidence": "observed",
+      "classId": "obgeo_tab"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_service"
+    },
+    {
+      "file": "HBDS/service.yml",
+      "pointer": "/connectors/*",
+      "evidence": "observed",
+      "classId": "obgeo_listener"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/filter",
+      "evidence": "observed",
+      "classId": "obgeo_namespace_filter"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/filter",
+      "evidence": "observed",
+      "classId": "obgeo_namespace_filter"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*",
+      "evidence": "observed",
+      "classId": "obgeo_source"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*",
+      "evidence": "observed",
+      "classId": "obgeo_source"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/sources/*/execution",
+      "evidence": "observed",
+      "classId": "obgeo_execution"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/sources/*/execution",
+      "evidence": "observed",
+      "classId": "obgeo_execution"
+    },
+    {
+      "file": "HBDS/plugins/volcano/plugin.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_plugin"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/plugin.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_plugin"
+    },
+    {
+      "file": "HBDS/plugins/volcano/schemas/options.schema.json",
+      "pointer": "",
+      "evidence": "schema",
+      "classId": "obgeo_options"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/schemas/options.schema.json",
+      "pointer": "",
+      "evidence": "schema",
+      "classId": "obgeo_options"
+    },
+    {
+      "file": "HBDS/yaml/volcano_geoscience.yml",
+      "pointer": "/target_path",
+      "evidence": "observed",
+      "classId": "obgeo_dataset"
+    },
+    {
+      "file": "HBDS/yaml/earthquake_geoscience.yml",
+      "pointer": "/target_path",
+      "evidence": "observed",
+      "classId": "obgeo_dataset"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeJsonConverter.java",
+      "symbol": "createEvent",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_record"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/VolcanoJsonConverter.java",
+      "symbol": "createEvent",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_record"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeJsonConverter.java",
+      "symbol": "createEvent / processJson",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_earthquake"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/VolcanoJsonConverter.java",
+      "symbol": "createEvent / processJson",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_volcano"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeJsonConverter.java",
+      "symbol": "processJson: feature.geometry -> data.geometry",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_geometry"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/test/java/org/openbexi/earthquake/EarthquakeJsonConverterTest.java",
+      "symbol": "Preserve earthquake coordinates / feature",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_geometry"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/VolcanoJsonConverter.java",
+      "symbol": "createEvent: sections[0]",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_section"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeJsonConverter.java",
+      "symbol": "createEvent / determineIconPath",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_record_render"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/VolcanoJsonConverter.java",
+      "symbol": "createEvent / determineIconPath",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_record_render"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_display"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/params/*",
+      "evidence": "observed",
+      "classId": "obgeo_params"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*",
+      "evidence": "observed",
+      "classId": "obgeo_band"
+    },
+    {
+      "file": "HBDS/models/geoscience.json",
+      "pointer": "/bands/*/model/*",
+      "evidence": "observed",
+      "classId": "obgeo_grouping"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "evidence": "observed",
+      "classId": "obgeo_scope"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "evidence": "observed",
+      "classId": "obgeo_scope"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "evidence": "observed",
+      "classId": "obgeo_scope"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/namespace",
+      "evidence": "observed",
+      "classId": "obgeo_scope"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_definitions"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_definitions"
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*",
+      "evidence": "observed",
+      "classId": "obgeo_filter"
+    },
+    {
+      "file": "HBDS/filters/volcano/definitions.GEO_Workspace.json",
+      "pointer": "/filters/*",
+      "evidence": "observed",
+      "classId": "obgeo_filter"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_catalog"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_catalog"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*",
+      "evidence": "observed",
+      "classId": "obgeo_catalog_attr"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/attributes/*",
+      "evidence": "observed",
+      "classId": "obgeo_catalog_attr"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*",
+      "evidence": "observed",
+      "classId": "obgeo_excluded"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/excluded/*",
+      "evidence": "observed",
+      "classId": "obgeo_excluded"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*",
+      "evidence": "observed",
+      "classId": "obgeo_catalog_file"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/files/*",
+      "evidence": "observed",
+      "classId": "obgeo_catalog_file"
+    },
+    {
+      "file": "HBDS/filters/earthquake/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits",
+      "evidence": "observed",
+      "classId": "obgeo_limits"
+    },
+    {
+      "file": "HBDS/filters/volcano/catalog.python.GEO_Workspace.json",
+      "pointer": "/limits",
+      "evidence": "observed",
+      "classId": "obgeo_limits"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*",
+      "evidence": "observed",
+      "classId": "obgeo_user"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*",
+      "evidence": "observed",
+      "classId": "obgeo_user"
+    },
+    {
+      "file": "HBDS/roles/defaults.json",
+      "pointer": "/*",
+      "evidence": "observed",
+      "classId": "obgeo_role"
+    },
+    {
+      "file": "HBDS/groups/defaults.json",
+      "pointer": "/*",
+      "evidence": "observed",
+      "classId": "obgeo_group"
+    },
+    {
+      "file": "HBDS/schema/configuration.schema.json",
+      "pointer": "/definitions/grant",
+      "evidence": "schema",
+      "classId": "obgeo_grant"
+    },
+    {
+      "file": "HBDS/users/defaults.json",
+      "pointer": "/*/filters/*",
+      "evidence": "observed",
+      "classId": "obgeo_user_filter"
+    },
+    {
+      "file": "HBDS/users/index.json",
+      "pointer": "/*/filters/*",
+      "evidence": "observed",
+      "classId": "obgeo_user_filter"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "",
+      "evidence": "observed",
+      "classId": "obgeo_profile"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*",
+      "evidence": "observed",
+      "classId": "obgeo_timeline_profile"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/filters/*",
+      "evidence": "observed",
+      "classId": "obgeo_selection"
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/*/sources/*",
+      "evidence": "observed",
+      "classId": "obgeo_profile_source"
+    },
+    {
+      "file": "HBDS/plugins/earthquake/java/src/main/java/org/openbexi/earthquake/EarthquakeJsonConverter.java",
+      "symbol": "createEvent / processJson",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_earthquake_record"
+    },
+    {
+      "file": "HBDS/plugins/volcano/java/src/main/java/org/openbexi/volcano/VolcanoJsonConverter.java",
+      "symbol": "createEvent / processJson",
+      "pointer": "",
+      "evidence": "implementation",
+      "classId": "obgeo_volcano_record"
+    }
+  ],
+  "absentRegistries": [
+    "grants"
+  ],
+  "coverage": {
+    "fileClassifications": {
+      "outside-scope": 84,
+      "supporting": 27,
+      "active-or-shared": 26,
+      "comparison": 6
+    },
+    "mappedFieldPaths": 317,
+    "unmappedRelevantFiles": 0
+  }
+}

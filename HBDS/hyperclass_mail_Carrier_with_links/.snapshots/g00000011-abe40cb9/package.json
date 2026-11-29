@@ -1,0 +1,2404 @@
+{
+  "objects": [
+    {
+      "id": "0656ff77-ba8b-434a-a4ca-a2ad13f7a11c",
+      "attributes": {
+        "Mail ID": "M-P048",
+        "Sent date": "2026-01-25",
+        "Received date": "2026-01-28",
+        "Status": "delivered",
+        "Weight": 2.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P048",
+        "Dimensions": [
+          18,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "06605330-87f7-490f-81f7-1452917d39c6",
+      "attributes": {
+        "Mail ID": "M-P027",
+        "Sent date": "2026-02-27",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 2.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P027",
+        "Dimensions": [
+          17,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "0712c4f6-6f8e-4f92-89d0-e1f8847ff46d",
+      "attributes": {
+        "Mail ID": "M-P091",
+        "Sent date": "2026-02-25",
+        "Received date": "2026-02-27",
+        "Status": "delivered",
+        "Weight": 0.3,
+        "Priority": "urgent",
+        "Tracking code": "TR-P091",
+        "Dimensions": [
+          21,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "183122d2-32ca-498d-9533-4412e74a4dfc",
+      "attributes": {
+        "Mail ID": "M-P105",
+        "Sent date": "2026-03-05",
+        "Received date": "2026-03-09",
+        "Status": "delivered",
+        "Weight": 1.7,
+        "Priority": "urgent",
+        "Tracking code": "TR-P105",
+        "Dimensions": [
+          15,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "18a88426-39ac-4c32-93f0-c14578e02eea",
+      "attributes": {
+        "Mail ID": "M-P084",
+        "Sent date": "2026-01-07",
+        "Received date": "2026-01-10",
+        "Status": "delivered",
+        "Weight": 2.6,
+        "Priority": "urgent",
+        "Tracking code": "TR-P084",
+        "Dimensions": [
+          14,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "1989d7d7-2aff-4756-8b5a-54eedeb13830",
+      "attributes": {
+        "Mail ID": "M-P036",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 0.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          26,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "1b2d3211-0dfc-47d4-b769-aa3a3efc62cd",
+      "attributes": {
+        "Mail ID": "M-P078",
+        "Sent date": "2026-02-24",
+        "Received date": "2026-02-25",
+        "Status": "delivered",
+        "Weight": 2.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P078",
+        "Dimensions": [
+          28,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "1c5b6714-3fbf-4ab4-8f54-0dac78682620",
+      "attributes": {
+        "Mail ID": "M-P007",
+        "Sent date": "2026-01-08",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 0.9,
+        "Priority": "urgent",
+        "Tracking code": "TR-P007",
+        "Dimensions": [
+          17,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "1f02cfa2-1c7d-4bd6-b514-7834b14fb0a6",
+      "attributes": {
+        "Mail ID": "M-P069",
+        "Sent date": "2026-03-23",
+        "Received date": "2026-03-27",
+        "Status": "delivered",
+        "Weight": 1.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P069",
+        "Dimensions": [
+          19,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2141455f-2f83-4f8f-8f29-8a2ecca1fb11",
+      "attributes": {
+        "Mail ID": "M-P082",
+        "Sent date": "2026-03-24",
+        "Received date": "2026-03-25",
+        "Status": "delivered",
+        "Weight": 2.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P082",
+        "Dimensions": [
+          12,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2242a89f-529b-46af-b17a-c50fbbd08802",
+      "attributes": {
+        "Mail ID": "M-P103",
+        "Sent date": "2026-02-19",
+        "Received date": "2026-02-21",
+        "Status": "delivered",
+        "Weight": 1.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P103",
+        "Dimensions": [
+          13,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "229ea44d-218b-4d87-9e0f-24982d88c1e4",
+      "attributes": {
+        "Mail ID": "M-P115",
+        "Sent date": "2026-02-13",
+        "Received date": "2026-02-15",
+        "Status": "delivered",
+        "Weight": 2.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P115",
+        "Dimensions": [
+          25,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "2341db0b-79f3-41a3-815f-e50ad09865b0",
+      "attributes": {
+        "Mail ID": "M-P108",
+        "Sent date": "2026-03-26",
+        "Received date": "2026-03-29",
+        "Status": "delivered",
+        "Weight": 2.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P108",
+        "Dimensions": [
+          18,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2465cef7-9bd7-4389-bf2e-1a020d853504",
+      "attributes": {
+        "Mail ID": "M-P067",
+        "Sent date": "2026-03-09",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 0.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P067",
+        "Dimensions": [
+          17,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "25dba343-e28e-4ea8-a5dc-3d211d4e2b94",
+      "attributes": {
+        "Mail ID": "M-P037",
+        "Sent date": "2026-02-07",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 0.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P037",
+        "Dimensions": [
+          27,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2815ede4-eba1-454e-ade4-a6af4812e40b",
+      "attributes": {
+        "Mail ID": "M-P046",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 1.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          16,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2911c338-74be-437a-9548-f2ecfae70f74",
+      "attributes": {
+        "Mail ID": "M-P095",
+        "Sent date": "2026-03-25",
+        "Received date": "2026-03-27",
+        "Status": "delivered",
+        "Weight": 0.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P095",
+        "Dimensions": [
+          25,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "2a4b4704-ab06-40f9-b6df-1493ee086038",
+      "attributes": {
+        "Mail ID": "M-P077",
+        "Sent date": "2026-02-17",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 1.9,
+        "Priority": "urgent",
+        "Tracking code": "TR-P077",
+        "Dimensions": [
+          27,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2ab7ecd4-34a4-4bc4-beb2-a1b380703908",
+      "attributes": {
+        "Mail ID": "M-P079",
+        "Sent date": "2026-03-03",
+        "Received date": "2026-03-05",
+        "Status": "delivered",
+        "Weight": 2.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P079",
+        "Dimensions": [
+          29,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "2d7303c8-6974-4df1-b7bd-72601533e34a",
+      "attributes": {
+        "Mail ID": "M-P051",
+        "Sent date": "2026-02-15",
+        "Received date": "2026-02-17",
+        "Status": "delivered",
+        "Weight": 2.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P051",
+        "Dimensions": [
+          21,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "34e078f5-1099-44c7-94f5-a58752894dcf",
+      "attributes": {
+        "Mail ID": "M-P054",
+        "Sent date": "2026-03-08",
+        "Received date": "2026-03-09",
+        "Status": "delivered",
+        "Weight": 2.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P054",
+        "Dimensions": [
+          24,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "356f435b-6440-48cc-8435-1ecc12c3c07c",
+      "attributes": {
+        "Mail ID": "M-P104",
+        "Sent date": "2026-02-26",
+        "Received date": "2026-03-01",
+        "Status": "delivered",
+        "Weight": 1.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P104",
+        "Dimensions": [
+          14,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "36496789-b4d4-408b-b70c-f4494ab3389c",
+      "attributes": {
+        "Mail ID": "M-P039",
+        "Sent date": "2026-02-21",
+        "Received date": "2026-02-23",
+        "Status": "delivered",
+        "Weight": 1.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P039",
+        "Dimensions": [
+          29,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "3eeaddcc-963e-45cb-88e8-65be821f72f6",
+      "attributes": {
+        "Mail ID": "M-P068",
+        "Sent date": "2026-03-16",
+        "Received date": "2026-03-19",
+        "Status": "delivered",
+        "Weight": 1.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P068",
+        "Dimensions": [
+          18,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "410b030e-249d-402c-844a-2eba117bc87b",
+      "attributes": {
+        "Mail ID": "M-P094",
+        "Sent date": "2026-03-18",
+        "Received date": "2026-03-19",
+        "Status": "delivered",
+        "Weight": 0.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P094",
+        "Dimensions": [
+          24,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "41c447b9-2d09-437a-ba96-3bc88f3ec815",
+      "attributes": {
+        "Mail ID": "M-P065",
+        "Sent date": "2026-02-23",
+        "Received date": "2026-02-27",
+        "Status": "delivered",
+        "Weight": 0.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P065",
+        "Dimensions": [
+          15,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "453353c3-97b9-4c2e-a2d5-81754a7ead7e",
+      "attributes": {
+        "Mail ID": "M-P062",
+        "Sent date": "2026-02-02",
+        "Received date": "2026-02-03",
+        "Status": "delivered",
+        "Weight": 0.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P062",
+        "Dimensions": [
+          12,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "459d3ffa-6bdc-454e-a9ea-bebb08569ed8",
+      "attributes": {
+        "Mail ID": "M-P004",
+        "Sent date": "2026-03-18",
+        "Received date": "2026-03-21",
+        "Status": "delivered",
+        "Weight": 0.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P004",
+        "Dimensions": [
+          14,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "4674a15b-f5cf-49dc-9855-3c7545af54bb",
+      "attributes": {
+        "Mail ID": "M-P111",
+        "Sent date": "2026-01-16",
+        "Received date": "2026-01-18",
+        "Status": "delivered",
+        "Weight": 2.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P111",
+        "Dimensions": [
+          21,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "484ddb96-439b-481c-889f-b1d1e2e1bd53",
+      "attributes": {
+        "Mail ID": "M-P045",
+        "Sent date": "2026-01-04",
+        "Received date": "2026-01-08",
+        "Status": "delivered",
+        "Weight": 1.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P045",
+        "Dimensions": [
+          15,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "4a08f6e9-87fd-4290-8acf-28e78beadb63",
+      "attributes": {
+        "Mail ID": "M-P049",
+        "Sent date": "2026-02-01",
+        "Received date": "2026-02-05",
+        "Status": "delivered",
+        "Weight": 2.1,
+        "Priority": "urgent",
+        "Tracking code": "TR-P049",
+        "Dimensions": [
+          19,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "4a721154-8cf9-401b-aa0b-3c4c2eb4182a",
+      "attributes": {
+        "Mail ID": "M-P047",
+        "Sent date": "2026-01-18",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 1.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P047",
+        "Dimensions": [
+          17,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "4c47ed5a-2c6a-4484-9440-a43941e2a996",
+      "attributes": {
+        "Mail ID": "M-P012",
+        "Sent date": "2026-02-12",
+        "Received date": "2026-02-15",
+        "Status": "delivered",
+        "Weight": 1.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P012",
+        "Dimensions": [
+          22,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "4c488e95-775e-4d91-8243-578d6d2c8330",
+      "attributes": {
+        "Mail ID": "M-P061",
+        "Sent date": "2026-01-26",
+        "Received date": "2026-01-30",
+        "Status": "delivered",
+        "Weight": 0.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P061",
+        "Dimensions": [
+          11,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "4f1f0a6d-b66d-4b95-8322-5a59b82dfae3",
+      "attributes": {
+        "Mail ID": "M-P056",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 2.8,
+        "Priority": "urgent",
+        "Tracking code": null,
+        "Dimensions": [
+          26,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "52c8c6b6-1bde-4e1a-b611-f6dcadb863ff",
+      "attributes": {
+        "Mail ID": "M-P015",
+        "Sent date": "2026-03-05",
+        "Received date": "2026-03-07",
+        "Status": "delivered",
+        "Weight": 1.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P015",
+        "Dimensions": [
+          25,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "533fd2b6-ff94-47ba-b751-4a401e8a920d",
+      "attributes": {
+        "Mail ID": "M-P014",
+        "Sent date": "2026-02-26",
+        "Received date": "2026-02-27",
+        "Status": "delivered",
+        "Weight": 1.6,
+        "Priority": "urgent",
+        "Tracking code": "TR-P014",
+        "Dimensions": [
+          24,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "553445b7-ac92-4781-8fe0-64e6ed299e75",
+      "attributes": {
+        "Mail ID": "M-P029",
+        "Sent date": "2026-03-13",
+        "Received date": "2026-03-17",
+        "Status": "delivered",
+        "Weight": 3.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P029",
+        "Dimensions": [
+          19,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "56b443c3-4c8c-4b23-b148-441d92d1c50b",
+      "attributes": {
+        "Mail ID": "M-P008",
+        "Sent date": "2026-01-15",
+        "Received date": "2026-01-18",
+        "Status": "delivered",
+        "Weight": 1.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P008",
+        "Dimensions": [
+          18,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "58fd34cf-61ae-422a-9d34-fbb1c675d83e",
+      "attributes": {
+        "Mail ID": "M-P100",
+        "Sent date": "2026-01-29",
+        "Received date": "2026-02-01",
+        "Status": "delivered",
+        "Weight": 1.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P100",
+        "Dimensions": [
+          10,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "5d4177dd-f7cb-4d7d-bd93-e826d4ad3e06",
+      "attributes": {
+        "Mail ID": "M-P018",
+        "Sent date": "2026-03-26",
+        "Received date": "2026-03-27",
+        "Status": "delivered",
+        "Weight": 2.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P018",
+        "Dimensions": [
+          28,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "61685c3b-14bf-4dea-a1c7-464e4bbb82d0",
+      "attributes": {
+        "Mail ID": "M-P033",
+        "Sent date": "2026-01-10",
+        "Received date": "2026-01-14",
+        "Status": "delivered",
+        "Weight": 0.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P033",
+        "Dimensions": [
+          23,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "6516b79f-e13b-4f81-8bd0-581ad59ca6bd",
+      "attributes": {
+        "Mail ID": "M-P092",
+        "Sent date": "2026-03-04",
+        "Received date": "2026-03-07",
+        "Status": "delivered",
+        "Weight": 0.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P092",
+        "Dimensions": [
+          22,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "69001912-6798-4e06-ace2-3b1b5b7afd48",
+      "attributes": {
+        "Mail ID": "M-P016",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 1.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          26,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "697c2880-15ef-4f5e-9b83-6aa2e60f09e7",
+      "attributes": {
+        "Mail ID": "M-P010",
+        "Sent date": "2026-01-29",
+        "Received date": "2026-01-30",
+        "Status": "delivered",
+        "Weight": 1.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P010",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "6f9bd891-e710-4ef0-9828-ae4e504dde30",
+      "attributes": {
+        "Mail ID": "M-P053",
+        "Sent date": "2026-03-01",
+        "Received date": "2026-03-05",
+        "Status": "delivered",
+        "Weight": 2.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P053",
+        "Dimensions": [
+          23,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "70c3a9e7-7d6a-44bb-94d9-88c4095fc2d7",
+      "attributes": {
+        "Mail ID": "M-P098",
+        "Sent date": "2026-01-15",
+        "Received date": "2026-01-16",
+        "Status": "delivered",
+        "Weight": 1.0,
+        "Priority": "urgent",
+        "Tracking code": "TR-P098",
+        "Dimensions": [
+          28,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "73575ac2-658b-4eb9-b83a-eb97637b0073",
+      "attributes": {
+        "Mail ID": "M-P076",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 1.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          26,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "74738890-1d1e-4852-bfe6-304c18e8712a",
+      "attributes": {
+        "Mail ID": "M-P085",
+        "Sent date": "2026-01-14",
+        "Received date": "2026-01-18",
+        "Status": "delivered",
+        "Weight": 2.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P085",
+        "Dimensions": [
+          15,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "75408274-b4c8-43fa-9958-d4dcabfb200f",
+      "attributes": {
+        "Mail ID": "M-P021",
+        "Sent date": "2026-01-16",
+        "Received date": "2026-01-20",
+        "Status": "delivered",
+        "Weight": 2.3,
+        "Priority": "urgent",
+        "Tracking code": "TR-P021",
+        "Dimensions": [
+          11,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "755ff489-aaa8-45f0-8a1e-45ce9c621377",
+      "attributes": {
+        "Mail ID": "M-P011",
+        "Sent date": "2026-02-05",
+        "Received date": "2026-02-07",
+        "Status": "delivered",
+        "Weight": 1.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P011",
+        "Dimensions": [
+          21,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "778cb87e-a98b-4c33-ae4d-5c7388f3464f",
+      "attributes": {
+        "Mail ID": "M-P060",
+        "Sent date": "2026-01-19",
+        "Received date": "2026-01-22",
+        "Status": "delivered",
+        "Weight": 0.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P060",
+        "Dimensions": [
+          10,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "7a1dcb52-a0f7-4742-bbe1-e657fdc0064d",
+      "attributes": {
+        "Mail ID": "M-P013",
+        "Sent date": "2026-02-19",
+        "Received date": "2026-02-23",
+        "Status": "delivered",
+        "Weight": 1.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P013",
+        "Dimensions": [
+          23,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "7a236324-b0ca-4b87-bf14-2f7c068e3cfe",
+      "attributes": {
+        "Mail ID": "M-P081",
+        "Sent date": "2026-03-17",
+        "Received date": "2026-03-21",
+        "Status": "delivered",
+        "Weight": 2.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P081",
+        "Dimensions": [
+          11,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "7e031cec-6f84-4e8d-ac51-02035cd5b3e0",
+      "attributes": {
+        "Mail ID": "M-P041",
+        "Sent date": "2026-03-07",
+        "Received date": "2026-03-11",
+        "Status": "delivered",
+        "Weight": 1.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P041",
+        "Dimensions": [
+          11,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "81b13fa2-58ce-454e-8b71-4a6d57e39406",
+      "attributes": {
+        "Mail ID": "M-P019",
+        "Sent date": "2026-01-02",
+        "Received date": "2026-01-04",
+        "Status": "delivered",
+        "Weight": 2.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P019",
+        "Dimensions": [
+          29,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "8504b37e-d30e-4ef9-97fd-8f9e271ca184",
+      "attributes": {
+        "Mail ID": "M-P028",
+        "Sent date": "2026-03-06",
+        "Received date": "2026-03-09",
+        "Status": "delivered",
+        "Weight": 3.0,
+        "Priority": "urgent",
+        "Tracking code": "TR-P028",
+        "Dimensions": [
+          18,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "889d749c-09aa-4fe8-8ff0-40f330a65a03",
+      "attributes": {
+        "Mail ID": "M-P107",
+        "Sent date": "2026-03-19",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 1.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P107",
+        "Dimensions": [
+          17,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "88aea3c1-c0cc-442d-9f50-a3907973fcb0",
+      "attributes": {
+        "Mail ID": "M-P026",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 2.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          16,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "89a89e8a-7459-455b-bd46-ac07ebb31c1d",
+      "attributes": {
+        "Mail ID": "M-P024",
+        "Sent date": "2026-02-06",
+        "Received date": "2026-02-09",
+        "Status": "delivered",
+        "Weight": 2.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P024",
+        "Dimensions": [
+          14,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "8a94825b-915c-4105-9467-de8e6d2872a6",
+      "attributes": {
+        "Mail ID": "M-P075",
+        "Sent date": "2026-02-03",
+        "Received date": "2026-02-05",
+        "Status": "delivered",
+        "Weight": 1.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P075",
+        "Dimensions": [
+          25,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "8f911527-87ea-472b-a08a-c1ba66bd4050",
+      "attributes": {
+        "Mail ID": "M-P120",
+        "Sent date": "2026-03-20",
+        "Received date": "2026-03-23",
+        "Status": "delivered",
+        "Weight": 0.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P120",
+        "Dimensions": [
+          10,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "90e33f11-4c1c-46b3-a447-10da0eff63a5",
+      "attributes": {
+        "Mail ID": "M-P057",
+        "Sent date": "2026-03-29",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 2.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P057",
+        "Dimensions": [
+          27,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "926fdd88-00fd-4c19-af3b-483ead5449eb",
+      "attributes": {
+        "Mail ID": "M-P106",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 1.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          16,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "93253f3f-3d2f-4c04-a7d5-aa7edbe7d739",
+      "attributes": {
+        "Mail ID": "M-P116",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 2.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          26,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "946f80cd-37c4-43a8-8c2b-821352ad0171",
+      "attributes": {
+        "Mail ID": "M-P001",
+        "Sent date": "2026-01-10",
+        "Received date": "2026-01-11",
+        "Status": "delivered",
+        "Weight": 1.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P001",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "951de62f-4e64-413d-b2f6-7fda0977a62a",
+      "attributes": {
+        "Mail ID": "M-P070",
+        "Sent date": "2026-03-30",
+        "Received date": "2026-03-31",
+        "Status": "delivered",
+        "Weight": 1.2,
+        "Priority": "urgent",
+        "Tracking code": "TR-P070",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "973cfeda-2bc4-4a6a-939c-cd59b2b0b302",
+      "attributes": {
+        "Mail ID": "M-P059",
+        "Sent date": "2026-01-12",
+        "Received date": "2026-01-14",
+        "Status": "delivered",
+        "Weight": 3.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P059",
+        "Dimensions": [
+          29,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "9c4476fb-6162-4af9-abbf-fe6572bbc752",
+      "attributes": {
+        "Mail ID": "M-P005",
+        "Sent date": "2026-03-25",
+        "Received date": "2026-03-29",
+        "Status": "delivered",
+        "Weight": 0.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P005",
+        "Dimensions": [
+          15,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "9f2dc894-2bcb-4622-859a-7958f213cd8f",
+      "attributes": {
+        "Mail ID": "M-P030",
+        "Sent date": "2026-03-20",
+        "Received date": "2026-03-21",
+        "Status": "delivered",
+        "Weight": 0.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P030",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "9f7d8839-b687-42fa-abe7-524b4d8a0cc4",
+      "attributes": {
+        "Mail ID": "M-P113",
+        "Sent date": "2026-01-30",
+        "Received date": "2026-02-03",
+        "Status": "delivered",
+        "Weight": 2.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P113",
+        "Dimensions": [
+          23,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "a328e191-886d-4b7a-85d4-7cafc3b56e19",
+      "attributes": {
+        "Mail ID": "M-P090",
+        "Sent date": "2026-02-18",
+        "Received date": "2026-02-19",
+        "Status": "delivered",
+        "Weight": 0.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P090",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "a589f676-1042-43cc-b6e9-0a895a570602",
+      "attributes": {
+        "Mail ID": "M-P042",
+        "Sent date": "2026-03-14",
+        "Received date": "2026-03-15",
+        "Status": "delivered",
+        "Weight": 1.4,
+        "Priority": "urgent",
+        "Tracking code": "TR-P042",
+        "Dimensions": [
+          12,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "a6e21048-6382-4132-8ea0-02b65e2dcf4a",
+      "attributes": {
+        "Mail ID": "M-P064",
+        "Sent date": "2026-02-16",
+        "Received date": "2026-02-19",
+        "Status": "delivered",
+        "Weight": 0.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P064",
+        "Dimensions": [
+          14,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "a9131faf-6527-4e19-b6e2-945335862d16",
+      "attributes": {
+        "Mail ID": "M-P119",
+        "Sent date": "2026-03-13",
+        "Received date": "2026-03-15",
+        "Status": "delivered",
+        "Weight": 3.1,
+        "Priority": "urgent",
+        "Tracking code": "TR-P119",
+        "Dimensions": [
+          29,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "aeab8d46-2153-4ae1-a926-04a645899b2f",
+      "attributes": {
+        "Mail ID": "M-P109",
+        "Sent date": "2026-01-02",
+        "Received date": "2026-01-06",
+        "Status": "delivered",
+        "Weight": 2.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P109",
+        "Dimensions": [
+          19,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "af8ba517-2536-42f5-be34-3300936032c8",
+      "attributes": {
+        "Mail ID": "M-P031",
+        "Sent date": "2026-03-27",
+        "Received date": "2026-03-29",
+        "Status": "delivered",
+        "Weight": 0.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P031",
+        "Dimensions": [
+          21,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "b53ad6e0-9ee6-4c5c-9274-10c438fc41f4",
+      "attributes": {
+        "Mail ID": "M-P097",
+        "Sent date": "2026-01-08",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 0.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P097",
+        "Dimensions": [
+          27,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "b5d7f4f1-1bc7-4ed0-88a7-d6fddee6b72c",
+      "attributes": {
+        "Mail ID": "M-P080",
+        "Sent date": "2026-03-10",
+        "Received date": "2026-03-13",
+        "Status": "delivered",
+        "Weight": 2.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P080",
+        "Dimensions": [
+          10,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "b7f4c06d-5775-4557-8430-a6302ad7367b",
+      "attributes": {
+        "Mail ID": "M-P020",
+        "Sent date": "2026-01-09",
+        "Received date": "2026-01-12",
+        "Status": "delivered",
+        "Weight": 2.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P020",
+        "Dimensions": [
+          10,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "ba4cbbfd-b934-49c3-a506-0219ebb557c2",
+      "attributes": {
+        "Mail ID": "M-P072",
+        "Sent date": "2026-01-13",
+        "Received date": "2026-01-16",
+        "Status": "delivered",
+        "Weight": 1.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P072",
+        "Dimensions": [
+          22,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "ba742aa2-7883-4cf1-93dc-ae77c922ccff",
+      "attributes": {
+        "Mail ID": "M-P006",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 0.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          16,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "bb9efa9d-572e-4524-87c8-fdd1069653c4",
+      "attributes": {
+        "Mail ID": "M-P063",
+        "Sent date": "2026-02-09",
+        "Received date": "2026-02-11",
+        "Status": "delivered",
+        "Weight": 0.5,
+        "Priority": "urgent",
+        "Tracking code": "TR-P063",
+        "Dimensions": [
+          13,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "bc3113ff-6990-4dd7-9c97-62c548e916a3",
+      "attributes": {
+        "Mail ID": "M-P074",
+        "Sent date": "2026-01-27",
+        "Received date": "2026-01-28",
+        "Status": "delivered",
+        "Weight": 1.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P074",
+        "Dimensions": [
+          24,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "bda10a32-a13d-43c4-b0fb-d3500e60aff0",
+      "attributes": {
+        "Mail ID": "M-P089",
+        "Sent date": "2026-02-11",
+        "Received date": "2026-02-15",
+        "Status": "delivered",
+        "Weight": 3.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P089",
+        "Dimensions": [
+          19,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "bf09229a-c26c-4ed3-a4df-584a77c7647a",
+      "attributes": {
+        "Mail ID": "M-P096",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 0.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          26,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "c13a46a4-8b3e-4967-b818-1b3caef8955d",
+      "attributes": {
+        "Mail ID": "M-P055",
+        "Sent date": "2026-03-15",
+        "Received date": "2026-03-17",
+        "Status": "delivered",
+        "Weight": 2.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P055",
+        "Dimensions": [
+          25,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "c1d41947-499b-4b2d-bec1-61e2efeb709e",
+      "attributes": {
+        "Mail ID": "M-P040",
+        "Sent date": "2026-02-28",
+        "Received date": "2026-03-03",
+        "Status": "delivered",
+        "Weight": 1.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P040",
+        "Dimensions": [
+          10,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "c4c9fa9d-2532-4511-b449-798410b115b0",
+      "attributes": {
+        "Mail ID": "M-P101",
+        "Sent date": "2026-02-05",
+        "Received date": "2026-02-09",
+        "Status": "delivered",
+        "Weight": 1.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P101",
+        "Dimensions": [
+          11,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "c582e7a7-5b56-4740-8915-c0a956da4409",
+      "attributes": {
+        "Mail ID": "M-P066",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 0.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          16,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "c6a57622-6cf0-4ae8-8a4f-295c1679330d",
+      "attributes": {
+        "Mail ID": "M-P009",
+        "Sent date": "2026-01-22",
+        "Received date": "2026-01-26",
+        "Status": "delivered",
+        "Weight": 1.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P009",
+        "Dimensions": [
+          19,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "ca1d6cf1-d356-4d2e-a33a-9d1d44ffb2e2",
+      "attributes": {
+        "Mail ID": "M-P102",
+        "Sent date": "2026-02-12",
+        "Received date": "2026-02-13",
+        "Status": "delivered",
+        "Weight": 1.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P102",
+        "Dimensions": [
+          12,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "cb3bc31a-975b-482b-9d31-39aee9437adf",
+      "attributes": {
+        "Mail ID": "M-P052",
+        "Sent date": "2026-02-22",
+        "Received date": "2026-02-25",
+        "Status": "delivered",
+        "Weight": 2.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P052",
+        "Dimensions": [
+          22,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "cd47bee2-a516-4c91-8bdc-a7ab35ce958a",
+      "attributes": {
+        "Mail ID": "M-P112",
+        "Sent date": "2026-01-23",
+        "Received date": "2026-01-26",
+        "Status": "delivered",
+        "Weight": 2.4,
+        "Priority": "urgent",
+        "Tracking code": "TR-P112",
+        "Dimensions": [
+          22,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "ce025d84-5ba2-4c3d-b5cb-c28b68b65998",
+      "attributes": {
+        "Mail ID": "M-P088",
+        "Sent date": "2026-02-04",
+        "Received date": "2026-02-07",
+        "Status": "delivered",
+        "Weight": 3.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P088",
+        "Dimensions": [
+          18,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "cf1ad598-124d-4568-b456-d439a48d46e1",
+      "attributes": {
+        "Mail ID": "M-P017",
+        "Sent date": "2026-03-19",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 1.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P017",
+        "Dimensions": [
+          27,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "cfc7ccb3-e54c-4c8a-ac7f-6c2abc3ff3fa",
+      "attributes": {
+        "Mail ID": "M-P050",
+        "Sent date": "2026-02-08",
+        "Received date": "2026-02-09",
+        "Status": "delivered",
+        "Weight": 2.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P050",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "d1440b47-6774-4cb4-87d2-665047316240",
+      "attributes": {
+        "Mail ID": "M-P023",
+        "Sent date": "2026-01-30",
+        "Received date": "2026-02-01",
+        "Status": "delivered",
+        "Weight": 2.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P023",
+        "Dimensions": [
+          13,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "d1b8e51e-71f4-4391-90e3-31c7930ff020",
+      "attributes": {
+        "Mail ID": "M-P003",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 2.0,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          30,
+          20,
+          15
+        ],
+        "Contents": "School workbooks",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "d6406510-4ebc-4013-90b2-69112a7c8545",
+      "attributes": {
+        "Mail ID": "M-P099",
+        "Sent date": "2026-01-22",
+        "Received date": "2026-01-24",
+        "Status": "delivered",
+        "Weight": 1.1,
+        "Priority": "normal",
+        "Tracking code": "TR-P099",
+        "Dimensions": [
+          29,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "d74b23a3-a5b6-406d-807d-78ebf4cd27dd",
+      "attributes": {
+        "Mail ID": "M-P035",
+        "Sent date": "2026-01-24",
+        "Received date": "2026-01-26",
+        "Status": "delivered",
+        "Weight": 0.7,
+        "Priority": "urgent",
+        "Tracking code": "TR-P035",
+        "Dimensions": [
+          25,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "dae8132d-9b71-4c79-adfa-8093f5446f14",
+      "attributes": {
+        "Mail ID": "M-P093",
+        "Sent date": "2026-03-11",
+        "Received date": "2026-03-15",
+        "Status": "delivered",
+        "Weight": 0.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P093",
+        "Dimensions": [
+          23,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "e01886f8-19bf-48b4-b467-e2e970473b16",
+      "attributes": {
+        "Mail ID": "M-P086",
+        "Sent date": null,
+        "Received date": null,
+        "Status": "draft",
+        "Weight": 2.8,
+        "Priority": "normal",
+        "Tracking code": null,
+        "Dimensions": [
+          16,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "e1720b09-32a6-45c4-a6a4-5f649d1c6774",
+      "attributes": {
+        "Mail ID": "M-P110",
+        "Sent date": "2026-01-09",
+        "Received date": "2026-01-10",
+        "Status": "delivered",
+        "Weight": 2.2,
+        "Priority": "normal",
+        "Tracking code": "TR-P110",
+        "Dimensions": [
+          20,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "e21020a1-d1ec-4c48-8476-dcf7e878d116",
+      "attributes": {
+        "Mail ID": "M-P118",
+        "Sent date": "2026-03-06",
+        "Received date": "2026-03-07",
+        "Status": "delivered",
+        "Weight": 3.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P118",
+        "Dimensions": [
+          28,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "e5ce60aa-9382-4726-88b2-f7e6b72b9ff8",
+      "attributes": {
+        "Mail ID": "M-P043",
+        "Sent date": "2026-03-21",
+        "Received date": "2026-03-23",
+        "Status": "delivered",
+        "Weight": 1.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P043",
+        "Dimensions": [
+          13,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "e7497729-54eb-41e9-ad8c-82b9beb3f176",
+      "attributes": {
+        "Mail ID": "M-P117",
+        "Sent date": "2026-02-27",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 2.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P117",
+        "Dimensions": [
+          27,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "ed3cff37-a41e-4e30-88ea-268bd4ecdb52",
+      "attributes": {
+        "Mail ID": "M-P038",
+        "Sent date": "2026-02-14",
+        "Received date": "2026-02-15",
+        "Status": "delivered",
+        "Weight": 1.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P038",
+        "Dimensions": [
+          28,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "ef303535-a333-43b2-8d78-9cdcea7bb3a6",
+      "attributes": {
+        "Mail ID": "M-P025",
+        "Sent date": "2026-02-13",
+        "Received date": "2026-02-17",
+        "Status": "delivered",
+        "Weight": 2.7,
+        "Priority": "normal",
+        "Tracking code": "TR-P025",
+        "Dimensions": [
+          15,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "f06695b1-f1b1-4d82-90c1-ea4d4b74c990",
+      "attributes": {
+        "Mail ID": "M-P002",
+        "Sent date": "2026-01-11",
+        "Received date": "2026-01-12",
+        "Status": "delivered",
+        "Weight": 0.8,
+        "Priority": "urgent",
+        "Tracking code": "TR-P002",
+        "Dimensions": [
+          15,
+          10,
+          8
+        ],
+        "Contents": "Glass sample",
+        "Fragile": true,
+        "Insurance": 100
+      }
+    },
+    {
+      "id": "f17b45db-c3eb-4803-9b9c-f4e5fb09c4a4",
+      "attributes": {
+        "Mail ID": "M-P044",
+        "Sent date": "2026-03-28",
+        "Received date": "2026-03-31",
+        "Status": "delivered",
+        "Weight": 1.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P044",
+        "Dimensions": [
+          14,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "f1b8e134-e27e-4ed1-8897-8ae1261b81bf",
+      "attributes": {
+        "Mail ID": "M-P058",
+        "Sent date": "2026-01-05",
+        "Received date": "2026-01-06",
+        "Status": "delivered",
+        "Weight": 3.0,
+        "Priority": "normal",
+        "Tracking code": "TR-P058",
+        "Dimensions": [
+          28,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "f1fb8c05-77f7-41c1-bad8-9b8a89537d0b",
+      "attributes": {
+        "Mail ID": "M-P087",
+        "Sent date": "2026-01-28",
+        "Received date": null,
+        "Status": "in_transit",
+        "Weight": 2.9,
+        "Priority": "normal",
+        "Tracking code": "TR-P087",
+        "Dimensions": [
+          17,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "f3486fa0-f0fc-462a-82f4-76e806632234",
+      "attributes": {
+        "Mail ID": "M-P032",
+        "Sent date": "2026-01-03",
+        "Received date": "2026-01-06",
+        "Status": "delivered",
+        "Weight": 0.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P032",
+        "Dimensions": [
+          22,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "f3da75fc-6940-4106-8e2d-8213170121ef",
+      "attributes": {
+        "Mail ID": "M-P071",
+        "Sent date": "2026-01-06",
+        "Received date": "2026-01-08",
+        "Status": "delivered",
+        "Weight": 1.3,
+        "Priority": "normal",
+        "Tracking code": "TR-P071",
+        "Dimensions": [
+          21,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "f827dcdd-3760-4c75-b83e-f1d564360d01",
+      "attributes": {
+        "Mail ID": "M-P073",
+        "Sent date": "2026-01-20",
+        "Received date": "2026-01-24",
+        "Status": "delivered",
+        "Weight": 1.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P073",
+        "Dimensions": [
+          23,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "fb157640-7e2c-4f5b-9ec0-2bedbf2e0159",
+      "attributes": {
+        "Mail ID": "M-P114",
+        "Sent date": "2026-02-06",
+        "Received date": "2026-02-07",
+        "Status": "delivered",
+        "Weight": 2.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P114",
+        "Dimensions": [
+          24,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "fc55a427-bb44-4f36-93e3-154d253598db",
+      "attributes": {
+        "Mail ID": "M-P083",
+        "Sent date": "2026-03-31",
+        "Received date": "2026-04-02",
+        "Status": "delivered",
+        "Weight": 2.5,
+        "Priority": "normal",
+        "Tracking code": "TR-P083",
+        "Dimensions": [
+          13,
+          15,
+          10
+        ],
+        "Contents": "Books",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "fceccba7-5fc4-47a0-a465-3d8bcdff8947",
+      "attributes": {
+        "Mail ID": "M-P034",
+        "Sent date": "2026-01-17",
+        "Received date": "2026-01-18",
+        "Status": "delivered",
+        "Weight": 0.6,
+        "Priority": "normal",
+        "Tracking code": "TR-P034",
+        "Dimensions": [
+          24,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    },
+    {
+      "id": "ff08a00a-fac5-4ebf-a5c8-6647587fe13c",
+      "attributes": {
+        "Mail ID": "M-P022",
+        "Sent date": "2026-01-23",
+        "Received date": "2026-01-24",
+        "Status": "delivered",
+        "Weight": 2.4,
+        "Priority": "normal",
+        "Tracking code": "TR-P022",
+        "Dimensions": [
+          12,
+          15,
+          10
+        ],
+        "Contents": "Sample",
+        "Fragile": false,
+        "Insurance": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "REPLACE_WITH_VERSION",
+  "commit": "REPLACE_WITH_CANDIDATE_COMMIT",
+  "automatedGateReport": "REPLACE_WITH_RELEASE_GATE_REPORT_PATH",
+  "acceptance": [
+    {"id": "windows10", "status": "pending", "reviewer": "", "utc": "", "environment": "", "evidence": ""},
+    {"id": "publishing-review", "status": "pending", "reviewer": "", "utc": "", "evidence": ""}
+  ],
+  "releaseReady": false,
+  "notes": "Complete after executing/reviewing the manual requirements; never infer acceptance from an automated pass."
+}

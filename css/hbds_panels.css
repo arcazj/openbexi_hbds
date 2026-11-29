@@ -1,5 +1,8 @@
 /* Shared panel surfaces and controls. Diagram styling stays in its own files. */
 :root {
+  --hbds-model-panel-width: clamp(244px, 19vw, 272px);
+  --hbds-test-panel-width: clamp(280px, 21vw, 312px);
+  --hbds-editor-panel-width: clamp(310px, 23vw, 350px);
   --hbds-panel-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --hbds-panel-bg: #f3f6fa;
   --hbds-panel-ink: #24354a;
@@ -84,7 +87,7 @@ body.embedded-shell-menu #controls-panel { background: var(--hbds-panel-bg); }
 #dynamic-test-panel details.control-group > summary .section-title { color: inherit; font: inherit; }
 #dynamic-test-panel details.control-group > summary::after { background: transparent; color: #63748a; border-radius: 0; font-size: 16px; }
 #dynamic-test-panel details.control-group > .details-body { padding: 10px; gap: 6px; background: #fff; border-color: var(--hbds-panel-border); }
-#dynamic-test-panel :is(.panel-header, .stats-grid) { margin-bottom: 8px; gap: 6px; }
+#dynamic-test-panel :is(.validation-status, .stats-grid) { margin-bottom: 8px; gap: 6px; }
 #dynamic-test-panel .stat { min-height: 42px; padding: 5px; border-radius: 4px; }
 #dynamic-test-panel .stat-value { font-size: 17px; }
 #dynamic-test-panel .stat-label { font-size: 10px; }

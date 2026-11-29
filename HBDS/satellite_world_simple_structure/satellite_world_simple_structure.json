@@ -1,0 +1,2113 @@
+{
+  "$schema": "https://openbexi.local/hbds/model/v1",
+  "metadata": {
+    "id": "satellite_world_simple_structure",
+    "name": "Satellite World Simple Structure",
+    "version": "2026.09.27-source-review-and-readability",
+    "description": "Source-audited space catalog structure with explicit recorded decay, independent lifecycle and observation status, orbital elements, snapshot coverage, refresh health and unverified spacecraft profiles.",
+    "purpose": "Model the observed fields and relationships in data/space/json with explicit source mappings.",
+    "regressionTags": [
+      "model",
+      "satellite",
+      "source-mapping",
+      "hyperclass",
+      "lifecycle",
+      "omm",
+      "tle",
+      "decay-record",
+      "metadata-audit",
+      "source-conflicts"
+    ],
+    "preserveLayout": false,
+    "layout": {
+      "algorithm": "hierarchy",
+      "mode": "hierarchy"
+    },
+    "font": {
+      "size": 20,
+      "family": "Arial, sans-serif",
+      "bold": false,
+      "titleBold": true,
+      "italic": false,
+      "underline": false,
+      "classSize": 24,
+      "hyperclassSize": 27,
+      "attributeSize": 17,
+      "linkSize": 20
+    },
+    "sceneSettings": {
+      "background": "#EEF2F6",
+      "ambient": 0,
+      "front": 0,
+      "sources": [
+        {
+          "intensity": 1,
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          }
+        },
+        {
+          "intensity": 0.6,
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          }
+        }
+      ]
+    },
+    "sourceRoot": "data/space/json",
+    "sourceDatasets": {
+      "tracked": {
+        "path": "tracked/TRACKED.manifest.json",
+        "records": "chunks + history_chunks -> records[]",
+        "count": 70661,
+        "sha256": "e13cc7dc6032f1ed8c0f6de945b033c7e6d2af356cdb6e3301e863024de04961"
+      },
+      "satcat": {
+        "path": "satcat.csv",
+        "records": "CSV rows",
+        "count": 70661,
+        "sha256": "d9dbe72c138a30ad0c100624e12ea1db0f3b6f16bbaff7c631450e4ccbd63364"
+      },
+      "gp": {
+        "path": "gp/GP.json",
+        "records": "[]",
+        "count": 16470,
+        "sha256": "7e20905d9e159f17811b25cec87a38cb5d9063ea507027e251fdbcd191bb14c9"
+      },
+      "tle": {
+        "path": "tle/TLE.json",
+        "records": "[]",
+        "count": 16015,
+        "sha256": "58b3a6299bc22682165be28eaa09567e42c09d1df187458cfafbebfee6735d5d"
+      },
+      "launches": {
+        "path": "launches/launches.json",
+        "records": "[]",
+        "count": 27713,
+        "sha256": "90f73cab255baaf7a1124a30b887f48813dab71467a281a075ac27e6bb221dd1"
+      },
+      "decayed": {
+        "path": "decayed/decayed.json",
+        "records": "object-name -> []",
+        "count": 7636,
+        "sha256": "5fb3ce05b9c40061960671bd90085c5f8d0565d174d95b8f8c65c3f925e4def6"
+      },
+      "launch_dates": {
+        "path": "tle/satellite_launch_dates.json",
+        "records": "[]",
+        "count": 23891,
+        "sha256": "c38bde04b7daf78478c5e0ddfe2369fc545be0ea5d252c3c21964d6973e05738"
+      },
+      "profiles": {
+        "path": "satellites/*.json",
+        "records": "profile key -> object",
+        "count": 7
+      },
+      "display": {
+        "path": "display_satellite_models.json",
+        "records": "models[]",
+        "count": 6,
+        "sha256": "ce11cbbb77d447df68510b3ab50b93b9901fce4ae8f3c3286fc5820347662cf7"
+      },
+      "refresh": {
+        "path": "**/*.meta.json",
+        "records": "root metadata objects",
+        "count": 6
+      }
+    },
+    "sourceNotes": [
+      "Structure inspected on 2026-09-26; source snapshots have different dates and coverage.",
+      "Classes describe record structures; individual satellite records remain external.",
+      "Hyperclasses group the diagram visually, without asserting v2 inheritance or membership.",
+      "GP metadata reports a failed refresh and degraded source status; diagram generation does not establish freshness.",
+      "Profile samples can contain placeholders; display association requires a curated mapping.",
+      "Tracking lifecycle, observation, and element availability are independent statuses.",
+      "The decayed feed covers 7,636 payload records, while tracked history has 35,570 decayed objects across several object types.",
+      "Decay feed counts.objects=7,478 counts name buckets; 43 buckets contain multiple distinct NORAD identities.",
+      "Fifty launch-date sidecar values disagree with the tracked catalog; original values are preserved.",
+      "OneWeb profile NORAD 44072 resolves to PRISMA; OneWeb and Starlink V1 profile launch dates disagree with catalog dates. Profile joins remain unverified.",
+      "TLE is a deprecated compatibility dataset. Configured debris GP groups have not been verified; tracked metadata uses active GP scope.",
+      "Source data audit and deliberate simplifications are documented in doc/SATELLITE_MODEL_SOURCES.md and doc/SPACE_DATA_AUDIT.json.",
+      "Rechecked all 32 unchanged source files on 2026-09-27; relationship labels retain original IDs, direction, cardinality, and source evidence. Owns denotes nested payload-profile containment, not real-world legal ownership."
+    ],
+    "semanticVersion": 1
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "satellite_world_simple_structure_hc_catalog",
+        "name": "Space Object Catalog",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "satellite_world_simple_structure_space_object",
+          "satellite_world_simple_structure_lifecycle",
+          "satellite_world_simple_structure_decay",
+          "satellite_world_simple_structure_tracking"
+        ],
+        "position": {
+          "x": -9.69,
+          "y": -5.125,
+          "z": 0
+        },
+        "size": {
+          "width": 16.04,
+          "height": 11.649999999999999
+        },
+        "rendering": {
+          "class": {
+            "color": "#DBEAFE",
+            "borderColor": "#1D4ED8",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.25,
+            "roughness": 0.55,
+            "emissiveIntensity": 0.035
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_hc_orbits",
+        "name": "Orbital Dataset",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "satellite_world_simple_structure_elements",
+          "satellite_world_simple_structure_orbit_summary",
+          "satellite_world_simple_structure_snapshot",
+          "satellite_world_simple_structure_refresh"
+        ],
+        "position": {
+          "x": 9.42,
+          "y": -5.125,
+          "z": 0
+        },
+        "size": {
+          "width": 16.58,
+          "height": 11.649999999999999
+        },
+        "rendering": {
+          "class": {
+            "color": "#DCFCE7",
+            "borderColor": "#15803D",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.25,
+            "roughness": 0.55,
+            "emissiveIntensity": 0.035
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_hc_spacecraft",
+        "name": "Spacecraft Description",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "satellite_world_simple_structure_profile",
+          "satellite_world_simple_structure_payload",
+          "satellite_world_simple_structure_display"
+        ],
+        "position": {
+          "x": 1.7763568394002505e-15,
+          "y": 7.0249999999999995,
+          "z": 0
+        },
+        "size": {
+          "width": 16.22,
+          "height": 7.85
+        },
+        "rendering": {
+          "class": {
+            "color": "#FEF3C7",
+            "borderColor": "#A16207",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.25,
+            "roughness": 0.55,
+            "emissiveIntensity": 0.035
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_space_object",
+        "name": "Space Object",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_catalog",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_space_object_norad",
+            "name": "NORAD / Alpha-5 IDs",
+            "type": "object",
+            "description": "Use normalized positive decimal NORAD IDs as join keys; retain the optional Alpha-5 representation as an alias, not a second object identity.",
+            "sourceFields": [
+              "tracked:norad_id",
+              "satcat:NORAD_CAT_ID",
+              "gp:norad_id",
+              "tle:norad_id",
+              "tracked:provider_catalog_id",
+              "launches:norad_id",
+              "tracked:alpha5_id"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_object_id",
+            "name": "Object ID",
+            "type": "string",
+            "description": "Internal obx:norad identifier; distinct from SATCAT OBJECT_ID.",
+            "sourceFields": [
+              "tracked:object_id",
+              "gp:object_id",
+              "launches:object_id"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_designator",
+            "name": "Intl designator",
+            "type": "string",
+            "description": "tracked:international_designator; satcat:OBJECT_ID",
+            "sourceFields": [
+              "tracked:international_designator",
+              "satcat:OBJECT_ID",
+              "gp:international_designator",
+              "launches:international_designator"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_name",
+            "name": "Object name",
+            "type": "string",
+            "description": "tracked:name; satcat:OBJECT_NAME",
+            "sourceFields": [
+              "tracked:name",
+              "satcat:OBJECT_NAME",
+              "tracked:satellite_name",
+              "gp:name",
+              "gp:satellite_name",
+              "tle:satellite_name",
+              "launches:name",
+              "launches:satellite_name",
+              "launch_dates:name"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_kind",
+            "name": "Object type",
+            "type": "string",
+            "description": "Tracked taxonomy: PAYLOAD, DEBRIS, ROCKET_BODY, MISSION_RELATED, UNKNOWN; not all objects are satellites.",
+            "sourceFields": [
+              "tracked:object_type",
+              "satcat:OBJECT_TYPE",
+              "gp:object_type",
+              "launches:object_type"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_owner",
+            "name": "Owner code",
+            "type": "string",
+            "description": "tracked:owner_code; satcat:OWNER",
+            "sourceFields": [
+              "tracked:owner_code",
+              "satcat:OWNER",
+              "tracked:owner"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_rcs",
+            "name": "Radar cross-section",
+            "type": "number",
+            "description": "Nullable radar cross-section in square metres, not physical object size.",
+            "sourceFields": [
+              "tracked:rcs_m2",
+              "satcat:RCS",
+              "tracked:rcs_status"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_space_object_feed_tags",
+            "name": "Feed / group tag",
+            "type": "string",
+            "sourceFields": [
+              "tracked:company",
+              "gp:company",
+              "tle:company"
+            ],
+            "description": "company can be ACTIVE: this is a source tag, not a verified operator company."
+          }
+        ],
+        "position": {
+          "x": -11.16,
+          "y": -1.5,
+          "z": 0
+        },
+        "size": {
+          "width": 3.16,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#93C5FD",
+            "borderColor": "#1D4ED8",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_lifecycle",
+        "name": "Launch Record",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_catalog",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_lifecycle_norad",
+            "name": "NORAD catalog ID",
+            "type": "string",
+            "description": "launches:norad_id; launch_dates:norad_id; decayed:NORAD_CAT_ID",
+            "sourceFields": [
+              "launches:norad_id",
+              "launch_dates:norad_id",
+              "tracked:norad_id",
+              "satcat:NORAD_CAT_ID"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_lifecycle_launch",
+            "name": "Launch date",
+            "type": "string",
+            "description": "Retain source-specific dates: 50 launch-date sidecar values disagree with tracked/SATCAT dates. Never merge by precedence without provenance.",
+            "sourceFields": [
+              "tracked:launch_date",
+              "launches:launch_date",
+              "launch_dates:launch_date",
+              "satcat:LAUNCH_DATE",
+              "gp:launch_date",
+              "tle:launch_date"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_lifecycle_site",
+            "name": "Launch site code",
+            "type": "string",
+            "description": "tracked:launch_site; launches:launch_site; decayed:LAUNCH_SITE",
+            "sourceFields": [
+              "tracked:launch_site",
+              "launches:launch_site",
+              "satcat:LAUNCH_SITE",
+              "gp:launch_site"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_lifecycle_designator",
+            "name": "Intl designator",
+            "type": "string",
+            "sourceFields": [
+              "launches:international_designator",
+              "satcat:OBJECT_ID"
+            ],
+            "description": "launches:international_designator; satcat:OBJECT_ID"
+          },
+          {
+            "id": "satellite_world_simple_structure_lifecycle_source",
+            "name": "Record source",
+            "type": "string",
+            "sourceFields": [
+              "launches:source"
+            ],
+            "description": "launches:source"
+          },
+          {
+            "id": "satellite_world_simple_structure_lifecycle_details",
+            "name": "Details / orbit flag",
+            "type": "object",
+            "sourceFields": [
+              "launches:details_only",
+              "launches:orbit_available"
+            ],
+            "description": "A launch record may have details only; its existence does not prove that orbital elements are available."
+          }
+        ],
+        "position": {
+          "x": -7.13,
+          "y": -5.3,
+          "z": 0
+        },
+        "size": {
+          "width": 3.34,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#93C5FD",
+            "borderColor": "#1D4ED8",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_tracking",
+        "name": "Tracking State",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_catalog",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_tracking_membership",
+            "name": "Catalog membership",
+            "type": "string",
+            "description": "tracked:catalog_membership_status",
+            "sourceFields": [
+              "tracked:catalog_membership_status"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_observation",
+            "name": "Observation status",
+            "type": "string",
+            "description": "tracked:observation_status",
+            "sourceFields": [
+              "tracked:observation_status"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_available",
+            "name": "Elements / reference",
+            "type": "object",
+            "description": "tracked:has_current_elements",
+            "sourceFields": [
+              "tracked:has_current_elements",
+              "tracked:element_reference",
+              "tracked:orbit_available"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_availability",
+            "name": "Element availability",
+            "type": "string",
+            "description": "tracked:element_availability_status",
+            "sourceFields": [
+              "tracked:element_availability_status"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_propagation",
+            "name": "Propagation status",
+            "type": "string",
+            "description": "tracked:propagation_status",
+            "sourceFields": [
+              "tracked:propagation_status"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_metadata",
+            "name": "Metadata only",
+            "type": "boolean",
+            "description": "tracked:metadata_only",
+            "sourceFields": [
+              "tracked:metadata_only"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_reason",
+            "name": "Unavailable reason",
+            "type": "string",
+            "description": "tracked:unavailable_reason",
+            "sourceFields": [
+              "tracked:unavailable_reason"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_lifecycle",
+            "name": "Lifecycle status",
+            "type": "string",
+            "sourceFields": [
+              "tracked:lifecycle_status",
+              "launches:lifecycle_status",
+              "gp:lifecycle_status"
+            ],
+            "description": "tracked:lifecycle_status; launches:lifecycle_status; gp:lifecycle_status"
+          },
+          {
+            "id": "satellite_world_simple_structure_tracking_operational",
+            "name": "Operational / data status",
+            "type": "object",
+            "sourceFields": [
+              "tracked:operational_status",
+              "tracked:ops_status_code",
+              "tracked:data_status_code",
+              "satcat:OPS_STATUS_CODE",
+              "satcat:DATA_STATUS_CODE",
+              "gp:operational_status",
+              "launches:operational_status"
+            ],
+            "description": "tracked:operational_status; tracked:ops_status_code; tracked:data_status_code; satcat:OPS_STATUS_CODE; satcat:DATA_STATUS_CODE; gp:operational_status; launches:operational_status"
+          }
+        ],
+        "position": {
+          "x": -15.1,
+          "y": -9.1,
+          "z": 0
+        },
+        "size": {
+          "width": 3.52,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#93C5FD",
+            "borderColor": "#1D4ED8",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_elements",
+        "name": "Orbital Elements",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_orbits",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_elements_norad",
+            "name": "NORAD catalog ID",
+            "type": "string",
+            "description": "gp:norad_id; tle:norad_id",
+            "sourceFields": [
+              "gp:norad_id",
+              "tle:norad_id"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_format",
+            "name": "Element format",
+            "type": "string",
+            "description": "gp:source_format; gp:element_set.format",
+            "sourceFields": [
+              "gp:source_format",
+              "gp:element_set.format",
+              "gp:element_set.source"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_epoch",
+            "name": "Element epoch",
+            "type": "string",
+            "description": "TLE epoch remains encoded in tle_line1; no fabricated explicit TLE epoch field.",
+            "sourceFields": [
+              "gp:element_set.epoch",
+              "gp:element_set.omm.EPOCH"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_frame",
+            "name": "Native frame",
+            "type": "string",
+            "description": "gp:element_set.native_frame",
+            "sourceFields": [
+              "gp:element_set.native_frame"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_time",
+            "name": "Time scale",
+            "type": "string",
+            "description": "gp:element_set.time_scale",
+            "sourceFields": [
+              "gp:element_set.time_scale"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_theory",
+            "name": "Propagation theory",
+            "type": "string",
+            "description": "gp:element_set.propagation_theory",
+            "sourceFields": [
+              "gp:element_set.propagation_theory"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_omm",
+            "name": "OMM elements",
+            "type": "object",
+            "description": "gp:element_set.omm",
+            "sourceFields": [
+              "gp:element_set.omm"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_line1",
+            "name": "TLE line 1",
+            "type": "string",
+            "description": "GP snapshot has null TLE lines; OMM and TLE are alternative source representations.",
+            "sourceFields": [
+              "tle:tle_line1",
+              "gp:tle_line1",
+              "gp:element_set.line1"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_elements_line2",
+            "name": "TLE line 2",
+            "type": "string",
+            "description": "tle:tle_line2; gp:tle_line2",
+            "sourceFields": [
+              "tle:tle_line2",
+              "gp:tle_line2",
+              "gp:element_set.line2"
+            ]
+          }
+        ],
+        "position": {
+          "x": 3.920000000000001,
+          "y": -5.3,
+          "z": 0
+        },
+        "size": {
+          "width": 3.88,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#86EFAC",
+            "borderColor": "#15803D",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_orbit_summary",
+        "name": "Orbit Summary",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_orbits",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_class",
+            "name": "Orbit class",
+            "type": "string",
+            "description": "tracked:orbit_class; gp:orbit_class; tle:orbit_class",
+            "sourceFields": [
+              "tracked:orbit_class",
+              "gp:orbit_class",
+              "tle:orbit_class",
+              "tracked:type",
+              "gp:type",
+              "tle:type"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_source",
+            "name": "Classification source",
+            "type": "string",
+            "description": "tracked:orbit_class_source",
+            "sourceFields": [
+              "tracked:orbit_class_source"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_inclination",
+            "name": "Inclination (deg)",
+            "type": "number",
+            "description": "tracked:satcat_orbit_summary.inclination_deg; gp:inclination_deg; tle:inclination_deg",
+            "sourceFields": [
+              "tracked:satcat_orbit_summary.inclination_deg",
+              "gp:inclination_deg",
+              "tle:inclination_deg",
+              "satcat:INCLINATION"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_eccentricity",
+            "name": "Eccentricity",
+            "type": "number",
+            "description": "gp:eccentricity; tle:eccentricity",
+            "sourceFields": [
+              "gp:eccentricity",
+              "tle:eccentricity"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_motion",
+            "name": "Mean motion (rev/day)",
+            "type": "number",
+            "description": "gp:mean_motion_rev_per_day; tle:mean_motion_rev_per_day",
+            "sourceFields": [
+              "gp:mean_motion_rev_per_day",
+              "tle:mean_motion_rev_per_day"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_period",
+            "name": "Period (min)",
+            "type": "number",
+            "description": "tracked:satcat_orbit_summary.period_min; gp:period_min; tle:period_min",
+            "sourceFields": [
+              "tracked:satcat_orbit_summary.period_min",
+              "gp:period_min",
+              "tle:period_min",
+              "satcat:PERIOD"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_perigee",
+            "name": "Perigee (km)",
+            "type": "number",
+            "description": "tracked:satcat_orbit_summary.perigee_km; gp:perigee_km; tle:perigee_km",
+            "sourceFields": [
+              "tracked:satcat_orbit_summary.perigee_km",
+              "gp:perigee_km",
+              "tle:perigee_km",
+              "satcat:PERIGEE"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_apogee",
+            "name": "Apogee (km)",
+            "type": "number",
+            "description": "tracked:satcat_orbit_summary.apogee_km; gp:apogee_km; tle:apogee_km",
+            "sourceFields": [
+              "tracked:satcat_orbit_summary.apogee_km",
+              "gp:apogee_km",
+              "tle:apogee_km",
+              "satcat:APOGEE"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_orbit_summary_geometry",
+            "name": "Axis / altitude / frame",
+            "type": "object",
+            "sourceFields": [
+              "gp:semi_major_axis_km",
+              "tle:semi_major_axis_km",
+              "gp:estimated_altitude_km",
+              "tle:estimated_altitude_km",
+              "tracked:orbit_center",
+              "tracked:orbit_type",
+              "satcat:ORBIT_CENTER",
+              "satcat:ORBIT_TYPE"
+            ],
+            "description": "Distances explicitly suffixed _km use kilometres. The source orbit center/type codes remain separate from the derived orbit class."
+          }
+        ],
+        "position": {
+          "x": 7.95,
+          "y": -9.1,
+          "z": 0
+        },
+        "size": {
+          "width": 3.34,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#86EFAC",
+            "borderColor": "#15803D",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_snapshot",
+        "name": "Dataset Snapshot",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_orbits",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_snapshot_revisions",
+            "name": "Schema / revisions",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.schema_version",
+              "tracked:@manifest.catalog_revision",
+              "tracked:@manifest.coverage_revision",
+              "refresh:schema_version",
+              "refresh:catalog_revision",
+              "refresh:coverage_revision",
+              "refresh:dataset_hash",
+              "refresh:input_revision",
+              "tracked:@chunk.schema_version"
+            ],
+            "description": "Reported dataset/composite revisions are not automatically byte checksums of exported files."
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_provenance",
+            "name": "Source lineage",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.provenance",
+              "tracked:source",
+              "refresh:provider",
+              "refresh:source",
+              "refresh:source_url",
+              "refresh:source_urls",
+              "refresh:source_satcat_revision",
+              "refresh:source_gp_revision",
+              "refresh:source_gp_groups",
+              "refresh:last_reconciled_catalog_revision"
+            ],
+            "description": "tracked:@manifest.provenance; tracked:source; refresh:provider; refresh:source; refresh:source_url; refresh:source_urls; refresh:source_satcat_revision; refresh:source_gp_revision; refresh:source_gp_groups; refresh:last_reconciled_catalog_revision"
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_scope",
+            "name": "Current / history scope",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.catalog_kind",
+              "tracked:@manifest.default_membership",
+              "tracked:@manifest.scope",
+              "tracked:@chunk.scope",
+              "tracked:@chunk.object_type"
+            ],
+            "description": "CURRENT/HISTORICAL are chunk scopes. Historical here contains decayed records, not a time-series event log; both scopes have catalog_membership_status PRESENT."
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_coverage",
+            "name": "Coverage / invariants",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.counts",
+              "tracked:@manifest.coverage",
+              "tracked:@manifest.invariants",
+              "refresh:coverage"
+            ],
+            "description": "tracked:@manifest.counts; tracked:@manifest.coverage; tracked:@manifest.invariants; refresh:coverage"
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_chunks",
+            "name": "Chunks / quarantine",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.chunks",
+              "tracked:@manifest.history_chunks",
+              "tracked:@manifest.quarantine",
+              "refresh:quarantine",
+              "refresh:quarantine_truncated"
+            ],
+            "description": "The supplied quarantine has zero rows; no rejected-record schema is invented."
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_boundary",
+            "name": "Provider scope limits",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.provider_completeness_claim",
+              "tracked:@manifest.scientific_boundary",
+              "refresh:provider_completeness_claim"
+            ],
+            "description": "tracked:@manifest.provider_completeness_claim; tracked:@manifest.scientific_boundary; refresh:provider_completeness_claim"
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_taxonomy",
+            "name": "Taxonomy / identity rules",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.taxonomy"
+            ],
+            "description": "tracked:@manifest.taxonomy"
+          },
+          {
+            "id": "satellite_world_simple_structure_snapshot_times",
+            "name": "Build / newest dates",
+            "type": "object",
+            "sourceFields": [
+              "tracked:@manifest.generated_at",
+              "refresh:built_at",
+              "refresh:newest_confirmed_decay_date",
+              "refresh:newest_launch_date",
+              "refresh:newest_orbital_epoch"
+            ],
+            "description": "tracked:@manifest.generated_at; refresh:built_at; refresh:newest_confirmed_decay_date; refresh:newest_launch_date; refresh:newest_orbital_epoch"
+          }
+        ],
+        "position": {
+          "x": 7.95,
+          "y": -1.5,
+          "z": 0
+        },
+        "size": {
+          "width": 3.88,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#86EFAC",
+            "borderColor": "#15803D",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_profile",
+        "name": "Spacecraft Profile",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_spacecraft",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_profile_name",
+            "name": "Profile name",
+            "type": "string",
+            "description": "profiles:name",
+            "sourceFields": [
+              "profiles:name",
+              "profiles:meta.type",
+              "profiles:meta.description",
+              "profiles:meta.smuid",
+              "profiles:meta.scid",
+              "profiles:meta.sduid",
+              "profiles:meta.modDate"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_identity",
+            "name": "Catalog ID / designator",
+            "type": "object",
+            "description": "Unverified references: the OneWeb profile ID 44072 resolves to PRISMA, and OneWeb / Starlink V1 launch dates conflict with catalog dates. Matching a numeric ID alone is insufficient.",
+            "sourceFields": [
+              "profiles:meta.norad_id",
+              "profiles:meta.cospar_id"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_bus",
+            "name": "Bus / manufacturer",
+            "type": "object",
+            "description": "profiles:meta.bus; profiles:meta.manufacturer",
+            "sourceFields": [
+              "profiles:meta.bus",
+              "profiles:meta.manufacturer"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_mass",
+            "name": "Launch / dry mass (kg)",
+            "type": "object",
+            "description": "profiles:meta.launch_mass_kg; profiles:meta.dry_mass_kg",
+            "sourceFields": [
+              "profiles:meta.launch_mass_kg",
+              "profiles:meta.dry_mass_kg"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_vehicle",
+            "name": "Launch vehicle",
+            "type": "string",
+            "description": "profiles:meta.launch_vehicle",
+            "sourceFields": [
+              "profiles:meta.launch_vehicle",
+              "profiles:meta.launch_date"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_orbit",
+            "name": "Profile orbit / slot",
+            "type": "object",
+            "description": "profiles:meta.orbit; profiles:orbit; profiles:meta.orbital_slot; profiles:orbital_slot",
+            "sourceFields": [
+              "profiles:meta.orbit",
+              "profiles:orbit",
+              "profiles:meta.orbital_slot",
+              "profiles:orbital_slot"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_attitude",
+            "name": "Attitude / capability",
+            "type": "object",
+            "description": "profiles:meta.attitude; profiles:attitude; profiles:meta.attitudeCapability; profiles:attitudeCapability",
+            "sourceFields": [
+              "profiles:meta.attitude",
+              "profiles:attitude",
+              "profiles:meta.attitudeCapability",
+              "profiles:attitudeCapability"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_footprints",
+            "name": "Footprints",
+            "type": "object",
+            "description": "Optional GeoJSON-shaped profile field; sample/template values are not verified spacecraft telemetry.",
+            "sourceFields": [
+              "profiles:footprints"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_profile_lifetime",
+            "name": "Lifetime / inclination",
+            "type": "object",
+            "sourceFields": [
+              "profiles:meta.expected_lifetime_yrs",
+              "profiles:meta.inclined_orbit_operation"
+            ],
+            "description": "Profile parameters are example/representative declarations, not verified catalog facts."
+          }
+        ],
+        "position": {
+          "x": -1.4699999999999982,
+          "y": 8.75,
+          "z": 0
+        },
+        "size": {
+          "width": 4.24,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FDE68A",
+            "borderColor": "#A16207",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_payload",
+        "name": "Payload Profile",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_spacecraft",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_payload_transponders",
+            "name": "Transponders / beams",
+            "type": "object",
+            "description": "profiles:payload.transponders",
+            "sourceFields": [
+              "profiles:payload.transponders"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_payload_bandwidth",
+            "name": "Bandwidth (MHz)",
+            "type": "array",
+            "description": "profiles:payload.bandwidth_MHz",
+            "sourceFields": [
+              "profiles:payload.bandwidth_MHz"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_payload_polarization",
+            "name": "Polarization by band",
+            "type": "object",
+            "description": "profiles:payload.polarization",
+            "sourceFields": [
+              "profiles:payload.polarization"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_payload_frequencies",
+            "name": "Uplink / downlink (GHz)",
+            "type": "object",
+            "description": "profiles:payload.frequency_bands_ghz",
+            "sourceFields": [
+              "profiles:payload.frequency_bands_ghz"
+            ]
+          }
+        ],
+        "position": {
+          "x": 2.4700000000000015,
+          "y": 4.949999999999999,
+          "z": 0
+        },
+        "size": {
+          "width": 3.6999999999999997,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FDE68A",
+            "borderColor": "#A16207",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_display",
+        "name": "Display Asset",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_spacecraft",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_display_id",
+            "name": "Asset ID",
+            "type": "string",
+            "description": "display:id",
+            "sourceFields": [
+              "display:id"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_display_name",
+            "name": "Display name",
+            "type": "string",
+            "description": "display:displayName",
+            "sourceFields": [
+              "display:displayName",
+              "display:description"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_display_type",
+            "name": "Format (OBJ/MTL, GLB)",
+            "type": "string",
+            "description": "display:type",
+            "sourceFields": [
+              "display:type",
+              "display:@document.schemaVersion"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_display_files",
+            "name": "Asset files",
+            "type": "object",
+            "description": "display:files",
+            "sourceFields": [
+              "display:files",
+              "display:@document.basePath"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_display_textures",
+            "name": "Textures",
+            "type": "array",
+            "description": "display:textures",
+            "sourceFields": [
+              "display:textures"
+            ]
+          },
+          {
+            "id": "satellite_world_simple_structure_display_tags",
+            "name": "Display tags",
+            "type": "array",
+            "description": "display:tags",
+            "sourceFields": [
+              "display:tags"
+            ]
+          }
+        ],
+        "position": {
+          "x": -5.589999999999998,
+          "y": 4.949999999999999,
+          "z": 0
+        },
+        "size": {
+          "width": 3.34,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FDE68A",
+            "borderColor": "#A16207",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_decay",
+        "name": "Decay Record",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_catalog",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_decay_norad",
+            "name": "NORAD catalog ID",
+            "type": "string",
+            "sourceFields": [
+              "decayed:NORAD_CAT_ID",
+              "tracked:norad_id",
+              "satcat:NORAD_CAT_ID"
+            ],
+            "description": "Join by positive decimal NORAD ID, never by the object-name bucket."
+          },
+          {
+            "id": "satellite_world_simple_structure_decay_name",
+            "name": "Recorded object name",
+            "type": "string",
+            "sourceFields": [
+              "decayed:OBJECT_NAME"
+            ],
+            "description": "decayed:OBJECT_NAME"
+          },
+          {
+            "id": "satellite_world_simple_structure_decay_designator",
+            "name": "Intl designator",
+            "type": "string",
+            "sourceFields": [
+              "decayed:OBJECT_ID"
+            ],
+            "description": "decayed:OBJECT_ID"
+          },
+          {
+            "id": "satellite_world_simple_structure_decay_kind",
+            "name": "Recorded object type",
+            "type": "string",
+            "sourceFields": [
+              "decayed:OBJECT_TYPE",
+              "tracked:object_type",
+              "satcat:OBJECT_TYPE"
+            ],
+            "description": "decayed.json has PAY payloads only; tracked/SATCAT decay dates also cover debris, rocket bodies and unknown types."
+          },
+          {
+            "id": "satellite_world_simple_structure_decay_date",
+            "name": "Recorded decay date",
+            "type": "string",
+            "sourceFields": [
+              "decayed:DECAY_DATE",
+              "tracked:decay_date",
+              "satcat:DECAY_DATE",
+              "launches:decay_date",
+              "gp:decay_date"
+            ],
+            "description": "Only nonempty recorded dates form a decay record. This is not a forecast, a timed reentry event, or evidence that all historical objects are in decayed.json."
+          },
+          {
+            "id": "satellite_world_simple_structure_decay_launch",
+            "name": "Recorded launch date",
+            "type": "string",
+            "sourceFields": [
+              "decayed:LAUNCH_DATE"
+            ],
+            "description": "decayed:LAUNCH_DATE"
+          },
+          {
+            "id": "satellite_world_simple_structure_decay_site",
+            "name": "Recorded launch site",
+            "type": "string",
+            "sourceFields": [
+              "decayed:LAUNCH_SITE"
+            ],
+            "description": "decayed:LAUNCH_SITE"
+          }
+        ],
+        "position": {
+          "x": -15.1,
+          "y": -5.3,
+          "z": 0
+        },
+        "size": {
+          "width": 3.16,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#93C5FD",
+            "borderColor": "#1D4ED8",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033",
+          "titleColor": "#991b1b"
+        },
+        "sourceSelection": {
+          "decayed": "all records",
+          "tracked": "records with nonempty decay_date",
+          "satcat": "rows with nonempty DECAY_DATE",
+          "launches": "records with nonempty decay_date",
+          "gp": "records with nonempty decay_date"
+        }
+      },
+      {
+        "id": "satellite_world_simple_structure_refresh",
+        "name": "Refresh Status",
+        "type": "class",
+        "parentClassId": "satellite_world_simple_structure_hc_orbits",
+        "attributes": [
+          {
+            "id": "satellite_world_simple_structure_refresh_attempt",
+            "name": "Last attempt / success",
+            "type": "object",
+            "sourceFields": [
+              "refresh:last_attempt_at",
+              "refresh:last_success_at"
+            ],
+            "description": "An attempt timestamp does not establish a successful refresh."
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_times",
+            "name": "Fetch / reconcile times",
+            "type": "object",
+            "sourceFields": [
+              "refresh:fetched_at",
+              "refresh:retrieval_timestamp",
+              "refresh:last_reconciled_at",
+              "refresh:last_local_enrichment_at",
+              "refresh:revalidated_at"
+            ],
+            "description": "refresh:fetched_at; refresh:retrieval_timestamp; refresh:last_reconciled_at; refresh:last_local_enrichment_at; refresh:revalidated_at"
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_result",
+            "name": "Last status / error",
+            "type": "object",
+            "sourceFields": [
+              "refresh:last_status",
+              "refresh:last_error"
+            ],
+            "description": "refresh:last_status; refresh:last_error"
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_health",
+            "name": "Source health / partial",
+            "type": "object",
+            "sourceFields": [
+              "refresh:source_status",
+              "refresh:partial_update",
+              "refresh:satcat_refresh"
+            ],
+            "description": "refresh:source_status; refresh:partial_update; refresh:satcat_refresh"
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_scope",
+            "name": "Requested / verified scope",
+            "type": "object",
+            "sourceFields": [
+              "refresh:source_groups",
+              "refresh:catalog_source_groups",
+              "refresh:source_scope",
+              "refresh:source_scope_verified"
+            ],
+            "description": "Configured debris groups are not verified coverage. Last-known-good GP catalog groups contain active only."
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_format",
+            "name": "Format / compatibility",
+            "type": "object",
+            "sourceFields": [
+              "refresh:dataset_format",
+              "refresh:source_format",
+              "refresh:parser_version",
+              "refresh:deprecated_compatibility"
+            ],
+            "description": "TLE metadata declares deprecated_compatibility=true; GP is the OMM source."
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_counts",
+            "name": "Reconcile counters",
+            "type": "object",
+            "sourceFields": [
+              "refresh:mode",
+              "refresh:counts"
+            ],
+            "description": "Retained_history counts in a derived feed are not tracked historical chunk counts. Decay counts.objects is the number of name buckets, not distinct NORAD IDs."
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_tags",
+            "name": "Tag enrichment",
+            "type": "object",
+            "sourceFields": [
+              "refresh:tag_enrichment",
+              "refresh:last_tag_metadata_refresh_at"
+            ],
+            "description": "refresh:tag_enrichment; refresh:last_tag_metadata_refresh_at"
+          },
+          {
+            "id": "satellite_world_simple_structure_refresh_transport",
+            "name": "Retrieval / rate policy",
+            "type": "object",
+            "sourceFields": [
+              "refresh:urls",
+              "refresh:celestrak_min_refresh_hours"
+            ],
+            "description": "refresh:urls; refresh:celestrak_min_refresh_hours"
+          }
+        ],
+        "position": {
+          "x": 12.16,
+          "y": -5.3,
+          "z": 0
+        },
+        "size": {
+          "width": 3.52,
+          "height": 2
+        },
+        "rendering": {
+          "class": {
+            "color": "#86EFAC",
+            "borderColor": "#15803D",
+            "borderWidth": 0.025,
+            "material": "metallic",
+            "metalness": 0.15,
+            "roughness": 0.65
+          },
+          "textColor": "#172033"
+        }
+      }
+    ],
+    "link": [
+      {
+        "id": "satellite_world_simple_structure_link_space_object_lifecycle",
+        "sourceClassId": "satellite_world_simple_structure_space_object",
+        "targetClassId": "satellite_world_simple_structure_lifecycle",
+        "name": "references",
+        "description": "Observed NORAD joins: each feed has at most one row per ID in this snapshot; 50 launch-date sidecar values conflict with the tracked date. Across source revisions, retain multiple assertions.",
+        "rendering": {
+          "labelText": "references",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "NORAD join",
+          "sourceFields": [
+            "tracked:norad_id",
+            "launches:norad_id",
+            "launch_dates:norad_id"
+          ],
+          "cardinality": "0..1 record per source snapshot; multiple source assertions",
+          "joinRule": "Positive decimal NORAD IDs as strings; preserve conflicting dates with their source.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_space_object_tracking",
+        "sourceClassId": "satellite_world_simple_structure_space_object",
+        "targetClassId": "satellite_world_simple_structure_tracking",
+        "name": "exhibits",
+        "description": "Identity and status fields coexist in tracked records; statuses are independent dimensions.",
+        "rendering": {
+          "labelText": "exhibits",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "record projection",
+          "sourceFields": [
+            "tracked:norad_id",
+            "tracked:catalog_membership_status",
+            "tracked:observation_status"
+          ],
+          "cardinality": "1 state projection per tracked record",
+          "joinRule": "Fields coexist in the same tracked record.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_space_object_elements",
+        "sourceClassId": "satellite_world_simple_structure_space_object",
+        "targetClassId": "satellite_world_simple_structure_elements",
+        "name": "references",
+        "description": "Join NORAD ID only where elements exist. Catalog membership alone does not imply an available orbit.",
+        "rendering": {
+          "labelText": "references",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "optional NORAD join",
+          "sourceFields": [
+            "tracked:element_reference",
+            "gp:norad_id",
+            "tle:norad_id"
+          ],
+          "cardinality": "0..1 row per orbital feed snapshot",
+          "joinRule": "Use element_reference for current GP availability; same-ID GP rows for decayed objects do not enable propagation.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_elements_orbit_summary",
+        "sourceClassId": "satellite_world_simple_structure_elements",
+        "targetClassId": "satellite_world_simple_structure_orbit_summary",
+        "name": "describes",
+        "description": "GP/TLE source records contain both element fields and derived orbital summaries.",
+        "rendering": {
+          "labelText": "describes",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "record projection",
+          "sourceFields": [
+            "gp:element_set",
+            "gp:inclination_deg",
+            "tle:inclination_deg"
+          ],
+          "cardinality": "0..1 summary per source record",
+          "joinRule": "Orbital element and summary fields coexist within GP or TLE records.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_space_object_orbit_summary",
+        "sourceClassId": "satellite_world_simple_structure_space_object",
+        "targetClassId": "satellite_world_simple_structure_orbit_summary",
+        "name": "is summarized by",
+        "description": "Tracked records can retain SATCAT summaries without current propagatable elements.",
+        "rendering": {
+          "labelText": "is summarized by",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "record projection",
+          "sourceFields": [
+            "tracked:norad_id",
+            "tracked:satcat_orbit_summary"
+          ],
+          "cardinality": "0..1 summary per source record",
+          "joinRule": "Read the embedded SATCAT summary; it is not itself propagatable orbital elements.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_snapshot_space_object",
+        "sourceClassId": "satellite_world_simple_structure_snapshot",
+        "targetClassId": "satellite_world_simple_structure_space_object",
+        "name": "catalogs",
+        "description": "Tracked manifest chunks and history_chunks locate catalog records.",
+        "rendering": {
+          "labelText": "catalogs",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "manifest containment",
+          "sourceFields": [
+            "tracked:@manifest.chunks[].path",
+            "tracked:@manifest.history_chunks[].path",
+            "tracked:norad_id"
+          ],
+          "cardinality": "0..N records in each manifest snapshot",
+          "joinRule": "Resolve chunk paths and records arrays. Every accepted ID occurs once across this snapshot.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_snapshot_elements",
+        "sourceClassId": "satellite_world_simple_structure_snapshot",
+        "targetClassId": "satellite_world_simple_structure_elements",
+        "name": "records",
+        "description": "GP/TLE sidecars describe refresh status and source revisions.",
+        "rendering": {
+          "labelText": "records",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "dataset provenance",
+          "sourceFields": [
+            "refresh:dataset_hash",
+            "refresh:source_format",
+            "refresh:source_urls",
+            "gp:element_set.source"
+          ],
+          "cardinality": "0..N orbital records per source dataset",
+          "joinRule": "Pair GP/TLE files with their named sidecars; no dataset foreign-key field is present on every orbital row.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_tracking_snapshot",
+        "sourceClassId": "satellite_world_simple_structure_tracking",
+        "targetClassId": "satellite_world_simple_structure_snapshot",
+        "name": "uses scope of",
+        "description": "Manifest scope distinguishes current and historical chunks.",
+        "rendering": {
+          "labelText": "uses scope of",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "labelPlacement": "best-segment",
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155"
+        },
+        "sourceEvidence": {
+          "kind": "containing-file provenance",
+          "sourceFields": [
+            "tracked:@manifest.scope",
+            "tracked:@manifest.chunks[].scope",
+            "tracked:@manifest.history_chunks[].scope"
+          ],
+          "cardinality": "1 containing tracked snapshot per state projection",
+          "joinRule": "Scope comes from the owning chunk descriptor, independently of the record membership status.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_profile_space_object",
+        "sourceClassId": "satellite_world_simple_structure_profile",
+        "targetClassId": "satellite_world_simple_structure_space_object",
+        "name": "may identify",
+        "description": "Unverified references: the OneWeb profile ID 44072 resolves to PRISMA, and OneWeb / Starlink V1 launch dates conflict with catalog dates. Matching a numeric ID alone is insufficient.",
+        "rendering": {
+          "labelText": "may identify",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "dashed",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "unverified cross-file reference",
+          "sourceFields": [
+            "profiles:meta.norad_id",
+            "profiles:meta.cospar_id",
+            "tracked:norad_id",
+            "tracked:international_designator"
+          ],
+          "cardinality": "0..1 candidate by ID; not a verified association",
+          "joinRule": "Reject zero/placeholders and independently compare identity/date evidence; OneWeb and Starlink V1 contain conflicts.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_profile_payload",
+        "sourceClassId": "satellite_world_simple_structure_profile",
+        "targetClassId": "satellite_world_simple_structure_payload",
+        "name": "owns",
+        "description": "Nested profiles:payload object; profile/template values may be incomplete.",
+        "rendering": {
+          "labelText": "owns",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "nested object",
+          "sourceFields": [
+            "profiles:payload"
+          ],
+          "cardinality": "0..1 nested payload object per profile",
+          "joinRule": "Read payload directly; preserve empty objects and placeholder band definitions.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_profile_display",
+        "sourceClassId": "satellite_world_simple_structure_profile",
+        "targetClassId": "satellite_world_simple_structure_display",
+        "name": "may use",
+        "description": "Conceptual display association by curated profile/asset identity; no foreign-key field is supplied by the data.",
+        "rendering": {
+          "labelText": "may use",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "dashed",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "inferred presentation association",
+          "sourceFields": [
+            "profiles:name",
+            "display:id",
+            "display:displayName"
+          ],
+          "cardinality": "Unspecified; requires a curated mapping",
+          "joinRule": "No foreign key links profiles to display assets; do not infer identity from a similar name.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_space_object_decay",
+        "sourceClassId": "satellite_world_simple_structure_space_object",
+        "targetClassId": "satellite_world_simple_structure_decay",
+        "name": "is recorded in",
+        "description": "Per snapshot: one object has zero or one recorded decay date; one record refers to one NORAD identity. The same assertion may appear in several sources; do not count them as repeated physical decay events.",
+        "rendering": {
+          "labelText": "is recorded in",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "NORAD join with date filter",
+          "sourceFields": [
+            "tracked:norad_id",
+            "tracked:decay_date",
+            "satcat:NORAD_CAT_ID",
+            "satcat:DECAY_DATE",
+            "decayed:NORAD_CAT_ID",
+            "decayed:DECAY_DATE"
+          ],
+          "cardinality": "0..1 nonempty decay-date assertion per object per source snapshot",
+          "joinRule": "Multiple feeds can repeat one assertion. Decayed.json is the payload subset; include other object types from tracked/SATCAT.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_decay_snapshot",
+        "sourceClassId": "satellite_world_simple_structure_decay",
+        "targetClassId": "satellite_world_simple_structure_snapshot",
+        "name": "is reported in",
+        "description": "A decay assertion belongs to a source snapshot. Decayed feed: 7,636 payloads; tracked history: 35,570 objects. Preserve source-specific provenance.",
+        "rendering": {
+          "labelText": "is reported in",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "containing-file provenance",
+          "sourceFields": [
+            "tracked:@manifest.history_chunks[].path",
+            "refresh:catalog_revision",
+            "refresh:newest_confirmed_decay_date"
+          ],
+          "cardinality": "1 source snapshot per assertion; an assertion can be repeated across sources",
+          "joinRule": "Retain the owning file and revision; a grouping name is not an identity or event sequence.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "satellite_world_simple_structure_link_snapshot_refresh",
+        "sourceClassId": "satellite_world_simple_structure_snapshot",
+        "targetClassId": "satellite_world_simple_structure_refresh",
+        "name": "reports",
+        "description": "Each supplied dataset sidecar describes its latest attempt/result; there is no array of previous refresh events.",
+        "rendering": {
+          "labelText": "reports",
+          "orthogonalStyle": "auto",
+          "lineColor": "#475569",
+          "lineWidth": 0.022,
+          "arrowDirection": "source-to-target",
+          "arrowType": "triangle",
+          "arrowheadSize": 0.28,
+          "maxArrowheadSize": 0.32,
+          "lineStyle": "solid",
+          "labelColor": "#172033",
+          "labelBackgroundColor": "#ffffff",
+          "font": {
+            "size": 20
+          },
+          "parallelRouteGap": 0.36,
+          "obstacleRouteGap": 0.5,
+          "arrowheadScale": 1,
+          "arrowheadMinPixels": 11,
+          "arrowColor": "#334155",
+          "labelPlacement": "best-segment"
+        },
+        "sourceEvidence": {
+          "kind": "dataset sidecar convention",
+          "sourceFields": [
+            "refresh:last_attempt_at",
+            "refresh:last_success_at",
+            "refresh:last_status"
+          ],
+          "cardinality": "0..1 latest sidecar per dataset",
+          "joinRule": "Pair files with named metadata sidecars; no refresh-history records are supplied.",
+          "scope": "Observed supplied snapshots; not a universal HBDS constraint."
+        },
+        "allowSelfLink": true
+      }
+    ],
+    "membership": [
+      {
+        "classId": "satellite_world_simple_structure_decay",
+        "hyperclassId": "satellite_world_simple_structure_hc_catalog",
+        "id": "membership:4f2cd8694dfb9b301eba60d2"
+      },
+      {
+        "classId": "satellite_world_simple_structure_display",
+        "hyperclassId": "satellite_world_simple_structure_hc_spacecraft",
+        "id": "membership:3a437b95698252abe4e14c65"
+      },
+      {
+        "classId": "satellite_world_simple_structure_elements",
+        "hyperclassId": "satellite_world_simple_structure_hc_orbits",
+        "id": "membership:0f668ab2628d5effa957894c"
+      },
+      {
+        "classId": "satellite_world_simple_structure_lifecycle",
+        "hyperclassId": "satellite_world_simple_structure_hc_catalog",
+        "id": "membership:c96ffbae4d633f791b51446c"
+      },
+      {
+        "classId": "satellite_world_simple_structure_orbit_summary",
+        "hyperclassId": "satellite_world_simple_structure_hc_orbits",
+        "id": "membership:5256e63b5522af007a9d23cf"
+      },
+      {
+        "classId": "satellite_world_simple_structure_payload",
+        "hyperclassId": "satellite_world_simple_structure_hc_spacecraft",
+        "id": "membership:ac9f6c2f0546080829794519"
+      },
+      {
+        "classId": "satellite_world_simple_structure_profile",
+        "hyperclassId": "satellite_world_simple_structure_hc_spacecraft",
+        "id": "membership:1c3aea8eedf6ef61933d2538"
+      },
+      {
+        "classId": "satellite_world_simple_structure_refresh",
+        "hyperclassId": "satellite_world_simple_structure_hc_orbits",
+        "id": "membership:3e391f5db4fbdff6c833e8c9"
+      },
+      {
+        "classId": "satellite_world_simple_structure_snapshot",
+        "hyperclassId": "satellite_world_simple_structure_hc_orbits",
+        "id": "membership:f5af0e869a76acec982488f4"
+      },
+      {
+        "classId": "satellite_world_simple_structure_space_object",
+        "hyperclassId": "satellite_world_simple_structure_hc_catalog",
+        "id": "membership:8ac6ddbec3816f65d56a1747"
+      },
+      {
+        "classId": "satellite_world_simple_structure_tracking",
+        "hyperclassId": "satellite_world_simple_structure_hc_catalog",
+        "id": "membership:8408513802d93bcf47ce3646"
+      }
+    ],
+    "inheritance": []
+  }
+}

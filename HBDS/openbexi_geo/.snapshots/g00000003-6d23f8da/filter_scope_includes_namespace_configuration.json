@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_scope_ns:obgeo_scope:obgeo_namespace",
+  "classLinkId": "obgeo_link_scope_ns",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_scope_ns",
+      "id": "obgeo_ol_scope_ns_scope_all_earthquake",
+      "sourceObjectId": "obgeo_obj_scope_all",
+      "targetObjectId": "obgeo_obj_earthquake"
+    },
+    {
+      "classLinkId": "obgeo_link_scope_ns",
+      "id": "obgeo_ol_scope_ns_scope_all_volcano",
+      "sourceObjectId": "obgeo_obj_scope_all",
+      "targetObjectId": "obgeo_obj_volcano"
+    },
+    {
+      "classLinkId": "obgeo_link_scope_ns",
+      "id": "obgeo_ol_scope_ns_scope_earthquake_earthquake",
+      "sourceObjectId": "obgeo_obj_scope_earthquake",
+      "targetObjectId": "obgeo_obj_earthquake"
+    },
+    {
+      "classLinkId": "obgeo_link_scope_ns",
+      "id": "obgeo_ol_scope_ns_scope_volcano_volcano",
+      "sourceObjectId": "obgeo_obj_scope_volcano",
+      "targetObjectId": "obgeo_obj_volcano"
+    }
+  ]
+}

@@ -1,0 +1,1472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hbds-json-storage-v1.schema.json",
+  "title": "HBDS JSON database envelopes version 1",
+  "description": "One authoritative manifest selects immutable collections. New metamodels contain permanent attribute IDs and explicit membership/inheritance (embedded-schema-v1); schemaMap is accepted only for legacy reads. Named object attributes bind to effective declaration IDs in the manifest collection specification. Cross-file bindings, IDs, checksums, limits, revision consistency and types require DatabaseStore validation. The typed graph has its own schema.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/registry"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/inlineCollection"
+    },
+    {
+      "$ref": "#/$defs/collectionEntry"
+    },
+    {
+      "$ref": "#/$defs/collectionIndex"
+    },
+    {
+      "$ref": "#/$defs/collectionPart"
+    },
+    {
+      "$ref": "#/$defs/schemaMap"
+    },
+    {
+      "$ref": "#/$defs/minimalCollection"
+    },
+    {
+      "$ref": "#/$defs/minimalEntry"
+    }
+  ],
+  "$defs": {
+    "jsonValue": {
+      "oneOf": [
+        {
+          "type": [
+            "null",
+            "boolean",
+            "string",
+            "number"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      ]
+    },
+    "attributeValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attributeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/jsonValue"
+        }
+      },
+      "required": [
+        "attributeId",
+        "value"
+      ]
+    },
+    "legacyObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "isPrototype": {
+          "type": "boolean"
+        },
+        "prototypeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        "attributeValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attributeValue"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "classId"
+      ]
+    },
+    "namedObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "isPrototype": {
+          "type": "boolean"
+        },
+        "prototypeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overrides": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "attributes"
+      ]
+    },
+    "object": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/legacyObject"
+        },
+        {
+          "$ref": "#/$defs/namedObject"
+        }
+      ]
+    },
+    "attributeBindings": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "objectLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classLinkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceObjectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetObjectId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "classLinkId",
+        "sourceObjectId",
+        "targetObjectId"
+      ]
+    },
+    "minimalObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "attributes"
+      ]
+    },
+    "minimalObjectLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "sourceObjectId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "targetObjectId": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "id",
+        "sourceObjectId",
+        "targetObjectId"
+      ]
+    },
+    "minimalCollection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "objects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/minimalObject"
+              }
+            }
+          },
+          "required": [
+            "objects"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "objectLinks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/minimalObjectLink"
+              }
+            }
+          },
+          "required": [
+            "objectLinks"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "objectIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            }
+          },
+          "required": [
+            "objectIds"
+          ]
+        }
+      ]
+    },
+    "minimalEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "partsIndex": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        }
+      },
+      "required": [
+        "partsIndex"
+      ]
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        },
+        "codec": {
+          "enum": [
+            "none",
+            "gzip"
+          ]
+        },
+        "storedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decodedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "storedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decodedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "maxDecodedBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "path",
+        "codec",
+        "storedBytes",
+        "decodedBytes",
+        "storedSha256",
+        "decodedSha256",
+        "maxDecodedBytes"
+      ]
+    },
+    "partReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        },
+        "codec": {
+          "enum": [
+            "none",
+            "gzip"
+          ]
+        },
+        "storedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "decodedBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "storedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decodedSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "maxDecodedBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "firstId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "oversize": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "codec",
+        "storedBytes",
+        "decodedBytes",
+        "storedSha256",
+        "decodedSha256",
+        "maxDecodedBytes",
+        "partId",
+        "count",
+        "firstId",
+        "lastId",
+        "oversize"
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targetPartBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targetPartObjects": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "compression": {
+          "enum": [
+            "none",
+            "gzip",
+            "auto"
+          ]
+        },
+        "compressionMinBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compressionMinSaving": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "gzipLevel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "maxDecodedPartBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "targetPartBytes",
+        "targetPartObjects",
+        "compression",
+        "compressionMinBytes",
+        "compressionMinSaving",
+        "gzipLevel",
+        "maxDecodedPartBytes"
+      ]
+    },
+    "collectionReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "object",
+            "objectLink",
+            "hyperclassView"
+          ]
+        },
+        "entryPath": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        },
+        "recordKey": {
+          "enum": [
+            "objects",
+            "objectLinks",
+            "objectIds"
+          ]
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hyperclassId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classLinkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceClassId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetClassId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "data": {
+          "$ref": "#/$defs/file"
+        },
+        "entryData": {
+          "$ref": "#/$defs/file"
+        },
+        "nextPartNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recordEncoding": {
+          "const": "named-attributes-v1"
+        },
+        "attributeBindings": {
+          "$ref": "#/$defs/attributeBindings"
+        },
+        "fileFormat": {
+          "const": "minimal-collections-v1"
+        },
+        "storageMode": {
+          "enum": [
+            "inline",
+            "sharded"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "entryPath",
+        "recordKey",
+        "count",
+        "data"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "classId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "object"
+            },
+            "recordKey": {
+              "const": "objects"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              },
+              {
+                "required": [
+                  "sourceClassId"
+                ]
+              },
+              {
+                "required": [
+                  "targetClassId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "hyperclassId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hyperclassView"
+            },
+            "recordKey": {
+              "const": "objectIds"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              },
+              {
+                "required": [
+                  "sourceClassId"
+                ]
+              },
+              {
+                "required": [
+                  "targetClassId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "classLinkId",
+            "sourceClassId",
+            "targetClassId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "objectLink"
+            },
+            "recordKey": {
+              "const": "objectLinks"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dependentRequired": {
+        "recordEncoding": [
+          "attributeBindings"
+        ],
+        "attributeBindings": [
+          "recordEncoding"
+        ],
+        "fileFormat": [
+          "storageMode",
+          "entryData"
+        ],
+        "storageMode": [
+          "fileFormat"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "recordEncoding"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatVersion": {
+          "const": 1
+        },
+        "structureId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "string",
+          "pattern": "^g[0-9]{8,}-[a-f0-9]{8}$"
+        },
+        "generationNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "committedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/collectionReference"
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "objects": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "objectLinks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attributeValues": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "objects",
+            "objectLinks",
+            "attributeValues"
+          ]
+        },
+        "storagePolicy": {
+          "$ref": "#/$defs/policy"
+        },
+        "queryProfile": {
+          "const": "hbds-json-instance-v1"
+        },
+        "requiredFeatures": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "semantic-v1",
+              "typed-graph-v1",
+              "named-attributes-v1",
+              "minimal-collections-v1",
+              "embedded-schema-v1",
+              "typed-classification-v1"
+            ]
+          }
+        },
+        "metamodel": {
+          "$ref": "#/$defs/file"
+        },
+        "schemaMap": {
+          "$ref": "#/$defs/file"
+        },
+        "typedGraph": {
+          "$ref": "#/$defs/file"
+        }
+      },
+      "required": [
+        "formatVersion",
+        "structureId",
+        "generation",
+        "generationNumber",
+        "committedAt",
+        "collections",
+        "counts",
+        "storagePolicy",
+        "queryProfile",
+        "metamodel",
+        "typedGraph"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "requiredFeatures"
+            ],
+            "properties": {
+              "requiredFeatures": {
+                "contains": {
+                  "const": "embedded-schema-v1"
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "schemaMap"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "schemaMap"
+            ]
+          }
+        }
+      ]
+    },
+    "registryEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+\\.json$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        },
+        "metamodelPath": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        },
+        "manifestPath": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\]).+$"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "label",
+        "value",
+        "metamodelPath",
+        "manifestPath"
+      ]
+    },
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatVersion": {
+          "const": 1
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/registryEntry"
+          }
+        },
+        "retired": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "formatVersion",
+        "models",
+        "retired"
+      ]
+    },
+    "inlineCollection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "formatVersion": {
+              "const": 1
+            },
+            "structureId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "collectionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "objectCollection"
+            },
+            "storageMode": {
+              "const": "inline"
+            },
+            "classId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/object"
+              }
+            }
+          },
+          "required": [
+            "formatVersion",
+            "structureId",
+            "collectionId",
+            "kind",
+            "storageMode",
+            "classId",
+            "objects"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "formatVersion": {
+              "const": 1
+            },
+            "structureId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "collectionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "objectLinkCollection"
+            },
+            "storageMode": {
+              "const": "inline"
+            },
+            "classLinkId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectLinks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/objectLink"
+              }
+            }
+          },
+          "required": [
+            "formatVersion",
+            "structureId",
+            "collectionId",
+            "kind",
+            "storageMode",
+            "classLinkId",
+            "objectLinks"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "formatVersion": {
+              "const": 1
+            },
+            "structureId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "collectionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kind": {
+              "const": "hyperclassViewCollection"
+            },
+            "storageMode": {
+              "const": "inline"
+            },
+            "hyperclassId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "objectIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "formatVersion",
+            "structureId",
+            "collectionId",
+            "kind",
+            "storageMode",
+            "hyperclassId",
+            "objectIds"
+          ]
+        }
+      ]
+    },
+    "collectionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatVersion": {
+          "const": 1
+        },
+        "structureId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collectionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hyperclassId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classLinkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "objectCollectionEntry"
+        },
+        "storageMode": {
+          "const": "sharded"
+        },
+        "manifestCollection": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "formatVersion",
+        "structureId",
+        "collectionId",
+        "kind",
+        "storageMode",
+        "manifestCollection"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "classId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "hyperclassId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "classLinkId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "collectionIndex": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatVersion": {
+          "const": 1
+        },
+        "structureId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collectionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hyperclassId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classLinkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "objectCollectionIndex"
+        },
+        "storageMode": {
+          "const": "sharded"
+        },
+        "storageRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "$ref": "#/$defs/policy"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/partReference"
+          }
+        }
+      },
+      "required": [
+        "formatVersion",
+        "structureId",
+        "collectionId",
+        "kind",
+        "storageMode",
+        "storageRevision",
+        "policy",
+        "count",
+        "parts"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "classId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "hyperclassId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "classLinkId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "collectionPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatVersion": {
+          "const": 1
+        },
+        "structureId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "collectionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hyperclassId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "classLinkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/object"
+              },
+              {
+                "$ref": "#/$defs/objectLink"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "formatVersion",
+        "structureId",
+        "collectionId",
+        "partId",
+        "records"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "classId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "hyperclassId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "classLinkId"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "classLinkId"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "classId"
+                ]
+              },
+              {
+                "required": [
+                  "hyperclassId"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "schemaMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatVersion": {
+          "const": 1
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ownerId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string"
+              },
+              "ordinal": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sourcePointer": {
+                "type": "string",
+                "pattern": "^/hypergraph/class/[0-9]+/attributes/[0-9]+$"
+              }
+            },
+            "required": [
+              "id",
+              "ownerId",
+              "name",
+              "ordinal",
+              "sourcePointer"
+            ]
+          }
+        },
+        "membership": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "classId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "hyperclassId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "classId",
+              "hyperclassId"
+            ]
+          }
+        },
+        "inheritance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subClassId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "superClassId": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "subClassId",
+              "superClassId"
+            ]
+          }
+        }
+      },
+      "required": [
+        "formatVersion",
+        "attributes",
+        "membership",
+        "inheritance"
+      ]
+    }
+  }
+}

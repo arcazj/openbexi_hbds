@@ -1,0 +1,4578 @@
+{
+  "metadata": {
+    "id": "satellite_world_complex_structure",
+    "name": "Satellite World Complex Structure",
+    "purpose": "Trace published satellite records, their provenance, and conditional identification across source catalogs.",
+    "semanticVersion": 1,
+    "preserveLayout": true,
+    "layout": {
+      "algorithm": "grid",
+      "mode": "grid"
+    },
+    "regressionTags": [
+      "satellite",
+      "source-provenance",
+      "dense-member-zoom",
+      "CONT"
+    ],
+    "sourceDatasets": {
+      "satcat": "satcat.csv",
+      "tracked": "tracked/chunks/*.json",
+      "manifest": "tracked/TRACKED.manifest.json",
+      "quarantine": "tracked/chunks/*-quarantine.json",
+      "gp": "gp/GP.json",
+      "tle": "tle/TLE.json",
+      "launch": "launches/launches.json",
+      "date": "tle/satellite_launch_dates.json",
+      "decay": "decayed/decayed.json",
+      "profile": "satellites/*.json",
+      "display": "display_satellite_models.json",
+      "satcatmeta": "satcat.meta.json",
+      "trackmeta": "tracked/TRACKED.meta.json",
+      "gpmeta": "gp/GP.meta.json",
+      "tlemeta": "tle/TLE.meta.json",
+      "launchmeta": "launches/launches.meta.json",
+      "decaymeta": "decayed/decayed.meta.json"
+    }
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "satellite_world_complex_structure_entries",
+        "name": "Space object source records",
+        "type": "hyperclass",
+        "position": {
+          "x": -24,
+          "y": 16,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_entries_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_entries_attr_Catalog_identifier",
+            "name": "Catalog identifier",
+            "sourceFields": [
+              "NORAD_CAT_ID (SATCAT and historical decay); norad_id (other entry sources)."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#2563eb",
+            "opacity": 0.16,
+            "borderColor": "#2563eb"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_satcat_row",
+          "satellite_world_complex_structure_tracked_row",
+          "satellite_world_complex_structure_gp_row",
+          "satellite_world_complex_structure_tle_row",
+          "satellite_world_complex_structure_launch_row",
+          "satellite_world_complex_structure_date_row",
+          "satellite_world_complex_structure_decay_row"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_satcat_row",
+        "name": "Satellite catalog observation",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_satcat_row_attr_OBJECT_NAME",
+            "name": "OBJECT NAME",
+            "sourceFields": [
+              "satcat.*.OBJECT_NAME"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_satcat_row_attr_OBJECT_TYPE",
+            "name": "OBJECT TYPE",
+            "sourceFields": [
+              "satcat.*.OBJECT_TYPE"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_satcat_row_attr_OWNER",
+            "name": "OWNER",
+            "sourceFields": [
+              "satcat.*.OWNER"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_satcat_row_attr_RCS",
+            "name": "RCS",
+            "sourceFields": [
+              "satcat.*.RCS"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "satcat.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_tracked_row",
+        "name": "Tracked catalog observation",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tracked_row_attr_name",
+            "name": "name",
+            "sourceFields": [
+              "tracked.records.*.name"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_row_attr_observation_status",
+            "name": "observation status",
+            "sourceFields": [
+              "tracked.records.*.observation_status"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_row_attr_catalog_membership_status",
+            "name": "catalog membership status",
+            "sourceFields": [
+              "tracked.records.*.catalog_membership_status"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_row_attr_rcs_m2",
+            "name": "rcs m2",
+            "sourceFields": [
+              "tracked.records.*.rcs_m2"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tracked.records.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_gp_row",
+        "name": "General perturbations observation",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_gp_row_attr_name",
+            "name": "name",
+            "sourceFields": [
+              "gp.*.name"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_row_attr_source_format",
+            "name": "source format",
+            "sourceFields": [
+              "gp.*.source_format"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_row_attr_orbit_class",
+            "name": "orbit class",
+            "sourceFields": [
+              "gp.*.orbit_class"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_row_attr_lifecycle_status",
+            "name": "lifecycle status",
+            "sourceFields": [
+              "gp.*.lifecycle_status"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gp.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_tle_row",
+        "name": "Two-line element observation",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tle_row_attr_satellite_name",
+            "name": "satellite name",
+            "sourceFields": [
+              "tle.*.satellite_name"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_row_attr_tle_line1",
+            "name": "tle line1",
+            "sourceFields": [
+              "tle.*.tle_line1"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_row_attr_tle_line2",
+            "name": "tle line2",
+            "sourceFields": [
+              "tle.*.tle_line2"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_row_attr_mean_motion_rev_per_day",
+            "name": "mean motion rev per day",
+            "sourceFields": [
+              "tle.*.mean_motion_rev_per_day"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tle.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_launch_row",
+        "name": "Catalog launch observation",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_launch_row_attr_launch_date",
+            "name": "launch date",
+            "sourceFields": [
+              "launch.*.launch_date"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_launch_row_attr_launch_site",
+            "name": "launch site",
+            "sourceFields": [
+              "launch.*.launch_site"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_launch_row_attr_details_only",
+            "name": "details only",
+            "sourceFields": [
+              "launch.*.details_only"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "launch.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_date_row",
+        "name": "Launch date sidecar observation",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_date_row_attr_name",
+            "name": "name",
+            "sourceFields": [
+              "date.*.name"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_date_row_attr_launch_date",
+            "name": "launch date",
+            "sourceFields": [
+              "date.*.launch_date"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "date.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_decay_row",
+        "name": "Historical decay observation",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": 14.55,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_decay_row_attr_OBJECT_NAME",
+            "name": "OBJECT NAME",
+            "sourceFields": [
+              "decay.*.*.OBJECT_NAME"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_decay_row_attr_DECAY_DATE",
+            "name": "DECAY DATE",
+            "sourceFields": [
+              "decay.*.*.DECAY_DATE"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_decay_row_attr_LAUNCH_DATE",
+            "name": "LAUNCH DATE",
+            "sourceFields": [
+              "decay.*.*.LAUNCH_DATE"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "decay.*.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_publications",
+        "name": "Published data files",
+        "type": "hyperclass",
+        "position": {
+          "x": 0,
+          "y": 16,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_publications_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#047857",
+            "opacity": 0.16,
+            "borderColor": "#047857"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_satcat_file",
+          "satellite_world_complex_structure_tracked_file",
+          "satellite_world_complex_structure_gp_file",
+          "satellite_world_complex_structure_tle_file",
+          "satellite_world_complex_structure_launch_file",
+          "satellite_world_complex_structure_date_file",
+          "satellite_world_complex_structure_decay_file",
+          "satellite_world_complex_structure_manifest",
+          "satellite_world_complex_structure_quarantine_file",
+          "satellite_world_complex_structure_profile_file",
+          "satellite_world_complex_structure_display_file"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_satcat_file",
+        "name": "Satellite catalog table",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "satcat",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_tracked_file",
+        "name": "Tracked catalog partition file",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tracked_file_attr_scope",
+            "name": "scope",
+            "sourceFields": [
+              "tracked.scope"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_file_attr_object_type",
+            "name": "object type",
+            "sourceFields": [
+              "tracked.object_type"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_file_attr_schema_version",
+            "name": "schema version",
+            "sourceFields": [
+              "tracked.schema_version"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tracked",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_gp_file",
+        "name": "General perturbations catalog file",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gp",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_tle_file",
+        "name": "Two-line element catalog file",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tle",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_launch_file",
+        "name": "Launch observation catalog file",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "launch",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_date_file",
+        "name": "Launch date sidecar file",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "date",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_decay_file",
+        "name": "Recorded decay catalog file",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": 14.55,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "decay",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_manifest",
+        "name": "Tracked publication manifest",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": 14.55,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_manifest_attr_schema_version",
+            "name": "schema version",
+            "sourceFields": [
+              "manifest.schema_version"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_manifest_attr_catalog_revision",
+            "name": "catalog revision",
+            "sourceFields": [
+              "manifest.catalog_revision"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_manifest_attr_generated_at",
+            "name": "generated at",
+            "sourceFields": [
+              "manifest.generated_at"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_quarantine_file",
+        "name": "Tracked quarantine file",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": 14.55,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_quarantine_file_attr_schema_version",
+            "name": "schema version",
+            "sourceFields": [
+              "quarantine.schema_version"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "quarantine",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_profile_file",
+        "name": "Spacecraft profile source file",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": 11.7,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_display_file",
+        "name": "Display asset catalog file",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": 11.7,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_display_file_attr_schemaVersion",
+            "name": "schemaVersion",
+            "sourceFields": [
+              "display.schemaVersion"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_display_file_attr_basePath",
+            "name": "basePath",
+            "sourceFields": [
+              "display.basePath"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "display",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_refresh",
+        "name": "Dataset refresh reports",
+        "type": "hyperclass",
+        "position": {
+          "x": 24,
+          "y": 16,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_refresh_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_refresh_attr_last_attempt_at",
+            "name": "last attempt at",
+            "sourceFields": [
+              "satcatmeta.last_attempt_at",
+              "trackmeta.last_attempt_at",
+              "gpmeta.last_attempt_at",
+              "tlemeta.last_attempt_at",
+              "launchmeta.last_attempt_at",
+              "decaymeta.last_attempt_at"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_refresh_attr_last_success_at",
+            "name": "last success at",
+            "sourceFields": [
+              "satcatmeta.last_success_at",
+              "trackmeta.last_success_at",
+              "gpmeta.last_success_at",
+              "tlemeta.last_success_at",
+              "launchmeta.last_success_at",
+              "decaymeta.last_success_at"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_refresh_attr_last_status",
+            "name": "last status",
+            "sourceFields": [
+              "satcatmeta.last_status",
+              "trackmeta.last_status",
+              "gpmeta.last_status",
+              "tlemeta.last_status",
+              "launchmeta.last_status",
+              "decaymeta.last_status"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_refresh_attr_catalog_revision",
+            "name": "catalog revision",
+            "sourceFields": [
+              "satcatmeta.catalog_revision",
+              "trackmeta.catalog_revision",
+              "gpmeta.catalog_revision",
+              "tlemeta.catalog_revision",
+              "launchmeta.catalog_revision",
+              "decaymeta.catalog_revision"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#7c3aed",
+            "opacity": 0.16,
+            "borderColor": "#7c3aed"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_satcat_refresh",
+          "satellite_world_complex_structure_tracked_refresh",
+          "satellite_world_complex_structure_gp_refresh",
+          "satellite_world_complex_structure_tle_refresh",
+          "satellite_world_complex_structure_launch_refresh",
+          "satellite_world_complex_structure_decay_refresh"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_satcat_refresh",
+        "name": "Satellite catalog refresh report",
+        "type": "class",
+        "position": {
+          "x": 17.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_satcat_refresh_attr_source_url",
+            "name": "source url",
+            "sourceFields": [
+              "satcatmeta.source_url"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_satcat_refresh_attr_fetched_at",
+            "name": "fetched at",
+            "sourceFields": [
+              "satcatmeta.fetched_at"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "satcatmeta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_tracked_refresh",
+        "name": "Tracked reconciliation report",
+        "type": "class",
+        "position": {
+          "x": 24.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tracked_refresh_attr_input_revision",
+            "name": "input revision",
+            "sourceFields": [
+              "trackmeta.input_revision"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_refresh_attr_source_satcat_revision",
+            "name": "source satcat revision",
+            "sourceFields": [
+              "trackmeta.source_satcat_revision"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tracked_refresh_attr_source_gp_revision",
+            "name": "source gp revision",
+            "sourceFields": [
+              "trackmeta.source_gp_revision"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "trackmeta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_gp_refresh",
+        "name": "General perturbations refresh report",
+        "type": "class",
+        "position": {
+          "x": 31.0,
+          "y": 20.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_gp_refresh_attr_partial_update",
+            "name": "partial update",
+            "sourceFields": [
+              "gpmeta.partial_update"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_refresh_attr_source_status",
+            "name": "source status",
+            "sourceFields": [
+              "gpmeta.source_status"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_refresh_attr_newest_orbital_epoch",
+            "name": "newest orbital epoch",
+            "sourceFields": [
+              "gpmeta.newest_orbital_epoch"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gpmeta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_tle_refresh",
+        "name": "Compatibility element refresh report",
+        "type": "class",
+        "position": {
+          "x": 17.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tle_refresh_attr_deprecated_compatibility",
+            "name": "deprecated compatibility",
+            "sourceFields": [
+              "tlemeta.deprecated_compatibility"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_refresh_attr_partial_update",
+            "name": "partial update",
+            "sourceFields": [
+              "tlemeta.partial_update"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_refresh_attr_mode",
+            "name": "mode",
+            "sourceFields": [
+              "tlemeta.mode"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tlemeta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_launch_refresh",
+        "name": "Launch catalog build report",
+        "type": "class",
+        "position": {
+          "x": 24.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_launch_refresh_attr_built_at",
+            "name": "built at",
+            "sourceFields": [
+              "launchmeta.built_at"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_launch_refresh_attr_newest_launch_date",
+            "name": "newest launch date",
+            "sourceFields": [
+              "launchmeta.newest_launch_date"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_launch_refresh_attr_mode",
+            "name": "mode",
+            "sourceFields": [
+              "launchmeta.mode"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "launchmeta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_decay_refresh",
+        "name": "Decay catalog build report",
+        "type": "class",
+        "position": {
+          "x": 31.0,
+          "y": 17.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_decay_refresh_attr_built_at",
+            "name": "built at",
+            "sourceFields": [
+              "decaymeta.built_at"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_decay_refresh_attr_newest_confirmed_decay_date",
+            "name": "newest confirmed decay date",
+            "sourceFields": [
+              "decaymeta.newest_confirmed_decay_date"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_decay_refresh_attr_satcat_refresh",
+            "name": "satcat refresh",
+            "sourceFields": [
+              "decaymeta.satcat_refresh"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "decaymeta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_manifest_records",
+        "name": "Tracked manifest declarations",
+        "type": "hyperclass",
+        "position": {
+          "x": -24,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_manifest_records_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#b45309",
+            "opacity": 0.16,
+            "borderColor": "#b45309"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_scope",
+          "satellite_world_complex_structure_population",
+          "satellite_world_complex_structure_coverage",
+          "satellite_world_complex_structure_invariants",
+          "satellite_world_complex_structure_taxonomy",
+          "satellite_world_complex_structure_lineage",
+          "satellite_world_complex_structure_join_policy",
+          "satellite_world_complex_structure_partition",
+          "satellite_world_complex_structure_quarantine"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_scope",
+        "name": "Catalog partition scope",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_scope_attr_default",
+            "name": "default",
+            "sourceFields": [
+              "manifest.scope.default"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_scope_attr_current_records",
+            "name": "current records",
+            "sourceFields": [
+              "manifest.scope.current_records"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_scope_attr_historical_records",
+            "name": "historical records",
+            "sourceFields": [
+              "manifest.scope.historical_records"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.scope",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_population",
+        "name": "Catalog population counts",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_population_attr_current",
+            "name": "current",
+            "sourceFields": [
+              "manifest.counts.current"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_population_attr_historical",
+            "name": "historical",
+            "sourceFields": [
+              "manifest.counts.historical"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_population_attr_total",
+            "name": "total",
+            "sourceFields": [
+              "manifest.counts.total"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_population_attr_quarantined",
+            "name": "quarantined",
+            "sourceFields": [
+              "manifest.counts.quarantined"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_coverage",
+        "name": "Provider coverage assessment",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_coverage_attr_expected",
+            "name": "expected",
+            "sourceFields": [
+              "manifest.coverage.expected"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_coverage_attr_received",
+            "name": "received",
+            "sourceFields": [
+              "manifest.coverage.received"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_coverage_attr_accepted",
+            "name": "accepted",
+            "sourceFields": [
+              "manifest.coverage.accepted"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_coverage_attr_complete_source_snapshot",
+            "name": "complete source snapshot",
+            "sourceFields": [
+              "manifest.coverage.complete_source_snapshot"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.coverage",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_invariants",
+        "name": "Catalog partition checks",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_invariants_attr_catalog_partition_holds",
+            "name": "catalog partition holds",
+            "sourceFields": [
+              "manifest.invariants.catalog_partition_holds"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_invariants_attr_current_chunk_count_holds",
+            "name": "current chunk count holds",
+            "sourceFields": [
+              "manifest.invariants.current_chunk_count_holds"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_invariants_attr_history_chunk_count_holds",
+            "name": "history chunk count holds",
+            "sourceFields": [
+              "manifest.invariants.history_chunk_count_holds"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.invariants",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_taxonomy",
+        "name": "Catalog taxonomy declaration",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_taxonomy_attr_lifecycle_semantics",
+            "name": "lifecycle semantics",
+            "sourceFields": [
+              "manifest.taxonomy.lifecycle_semantics"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_taxonomy_attr_duplicate_policy",
+            "name": "duplicate policy",
+            "sourceFields": [
+              "manifest.taxonomy.duplicate_policy"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_taxonomy_attr_rcs_semantics",
+            "name": "rcs semantics",
+            "sourceFields": [
+              "manifest.taxonomy.rcs_semantics"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.taxonomy",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_lineage",
+        "name": "Input revision provenance",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_lineage_attr_provider",
+            "name": "provider",
+            "sourceFields": [
+              "manifest.provenance.provider"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_lineage_attr_satcat_revision",
+            "name": "satcat revision",
+            "sourceFields": [
+              "manifest.provenance.satcat_revision"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_lineage_attr_gp_revision",
+            "name": "gp revision",
+            "sourceFields": [
+              "manifest.provenance.gp_revision"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.provenance",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_join_policy",
+        "name": "Catalog intersection policy",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_join_policy_attr_satcat_intersection",
+            "name": "satcat intersection",
+            "sourceFields": [
+              "manifest.provenance.gp_join.satcat_intersection"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_join_policy_attr_gp_only_excluded_from_tracked_scope",
+            "name": "gp only excluded from tracked scope",
+            "sourceFields": [
+              "manifest.provenance.gp_join.gp_only_excluded_from_tracked_scope"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_join_policy_attr_policy",
+            "name": "policy",
+            "sourceFields": [
+              "manifest.provenance.gp_join.policy"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.provenance.gp_join",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_partition",
+        "name": "Publication partition descriptor",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_partition_attr_id",
+            "name": "id",
+            "sourceFields": [
+              "manifest.chunks.*.id",
+              "manifest.history_chunks.*.id"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_partition_attr_scope",
+            "name": "scope",
+            "sourceFields": [
+              "manifest.chunks.*.scope",
+              "manifest.history_chunks.*.scope"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_partition_attr_count",
+            "name": "count",
+            "sourceFields": [
+              "manifest.chunks.*.count",
+              "manifest.history_chunks.*.count"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_partition_attr_path",
+            "name": "path",
+            "sourceFields": [
+              "manifest.chunks.*.path",
+              "manifest.history_chunks.*.path"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_partition_attr_sha256",
+            "name": "sha256",
+            "sourceFields": [
+              "manifest.chunks.*.sha256",
+              "manifest.history_chunks.*.sha256"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_partition_attr_bytes",
+            "name": "bytes",
+            "sourceFields": [
+              "manifest.chunks.*.bytes",
+              "manifest.history_chunks.*.bytes"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.chunks.*|manifest.history_chunks.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_quarantine",
+        "name": "Quarantine artifact descriptor",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_quarantine_attr_path",
+            "name": "path",
+            "sourceFields": [
+              "manifest.quarantine.path"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_quarantine_attr_sha256",
+            "name": "sha256",
+            "sourceFields": [
+              "manifest.quarantine.sha256"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_quarantine_attr_count",
+            "name": "count",
+            "sourceFields": [
+              "manifest.quarantine.count"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_quarantine_attr_bytes",
+            "name": "bytes",
+            "sourceFields": [
+              "manifest.quarantine.bytes"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "manifest.quarantine",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_accounting",
+        "name": "Refresh accounting records",
+        "type": "hyperclass",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_accounting_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#0e7490",
+            "opacity": 0.16,
+            "borderColor": "#0e7490"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_table_counts",
+          "satellite_world_complex_structure_track_counts",
+          "satellite_world_complex_structure_gp_counts",
+          "satellite_world_complex_structure_tle_counts",
+          "satellite_world_complex_structure_launch_counts",
+          "satellite_world_complex_structure_decay_counts",
+          "satellite_world_complex_structure_tag_summary",
+          "satellite_world_complex_structure_source_scope",
+          "satellite_world_complex_structure_retrieval"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_table_counts",
+        "name": "Satellite table ingestion totals",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_table_counts_attr_bytes",
+            "name": "bytes",
+            "sourceFields": [
+              "satcatmeta.counts.bytes"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_table_counts_attr_records",
+            "name": "records",
+            "sourceFields": [
+              "satcatmeta.counts.records"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "satcatmeta.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_track_counts",
+        "name": "Tracked reconciliation totals",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_track_counts_attr_expected",
+            "name": "expected",
+            "sourceFields": [
+              "trackmeta.counts.expected"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_track_counts_attr_received",
+            "name": "received",
+            "sourceFields": [
+              "trackmeta.counts.received"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_track_counts_attr_accepted",
+            "name": "accepted",
+            "sourceFields": [
+              "trackmeta.counts.accepted"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_track_counts_attr_duplicates",
+            "name": "duplicates",
+            "sourceFields": [
+              "trackmeta.counts.duplicates"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "trackmeta.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_gp_counts",
+        "name": "Orbital element ingestion totals",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_gp_counts_attr_existing",
+            "name": "existing",
+            "sourceFields": [
+              "gpmeta.counts.existing"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_counts_attr_added",
+            "name": "added",
+            "sourceFields": [
+              "gpmeta.counts.added"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_counts_attr_updated",
+            "name": "updated",
+            "sourceFields": [
+              "gpmeta.counts.updated"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_gp_counts_attr_omm",
+            "name": "omm",
+            "sourceFields": [
+              "gpmeta.counts.omm"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gpmeta.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_tle_counts",
+        "name": "Compatibility element totals",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tle_counts_attr_existing",
+            "name": "existing",
+            "sourceFields": [
+              "tlemeta.counts.existing"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_counts_attr_fetched",
+            "name": "fetched",
+            "sourceFields": [
+              "tlemeta.counts.fetched"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_counts_attr_rejected",
+            "name": "rejected",
+            "sourceFields": [
+              "tlemeta.counts.rejected"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tle_counts_attr_sidecar_updated",
+            "name": "sidecar updated",
+            "sourceFields": [
+              "tlemeta.counts.sidecar_updated"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tlemeta.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_launch_counts",
+        "name": "Launch compilation totals",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_launch_counts_attr_satcat_records",
+            "name": "satcat records",
+            "sourceFields": [
+              "launchmeta.counts.satcat_records"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_launch_counts_attr_source_records",
+            "name": "source records",
+            "sourceFields": [
+              "launchmeta.counts.source_records"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_launch_counts_attr_retained_history",
+            "name": "retained history",
+            "sourceFields": [
+              "launchmeta.counts.retained_history"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "launchmeta.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_decay_counts",
+        "name": "Decay compilation totals",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_decay_counts_attr_objects",
+            "name": "objects",
+            "sourceFields": [
+              "decaymeta.counts.objects"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_decay_counts_attr_records",
+            "name": "records",
+            "sourceFields": [
+              "decaymeta.counts.records"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_decay_counts_attr_retained_history",
+            "name": "retained history",
+            "sourceFields": [
+              "decaymeta.counts.retained_history"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "decaymeta.counts",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_tag_summary",
+        "name": "Catalog tag enrichment summary",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_tag_summary_attr_matched_records",
+            "name": "matched records",
+            "sourceFields": [
+              "gpmeta.tag_enrichment.matched_records"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tag_summary_attr_unmatched_records",
+            "name": "unmatched records",
+            "sourceFields": [
+              "gpmeta.tag_enrichment.unmatched_records"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_tag_summary_attr_tag_map_revision",
+            "name": "tag map revision",
+            "sourceFields": [
+              "gpmeta.tag_enrichment.tag_map_revision"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gpmeta.tag_enrichment",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_source_scope",
+        "name": "Requested orbital source scope",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_source_scope_attr_kind",
+            "name": "kind",
+            "sourceFields": [
+              "gpmeta.source_scope.kind"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_source_scope_attr_active_group",
+            "name": "active group",
+            "sourceFields": [
+              "gpmeta.source_scope.active_group"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_source_scope_attr_all_debris",
+            "name": "all debris",
+            "sourceFields": [
+              "gpmeta.source_scope.all_debris"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gpmeta.source_scope",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_retrieval",
+        "name": "URL retrieval outcome",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_retrieval_attr_status",
+            "name": "status",
+            "sourceFields": [
+              "gpmeta.urls.*.status",
+              "tlemeta.urls.*.status",
+              "satcatmeta.urls.*.status"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_retrieval_attr_last_attempt_at",
+            "name": "last attempt at",
+            "sourceFields": [
+              "gpmeta.urls.*.last_attempt_at",
+              "tlemeta.urls.*.last_attempt_at",
+              "satcatmeta.urls.*.last_attempt_at"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gpmeta.urls.*|tlemeta.urls.*|satcatmeta.urls.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_specifications",
+        "name": "Spacecraft profile records",
+        "type": "hyperclass",
+        "position": {
+          "x": 24,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_specifications_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#be185d",
+            "opacity": 0.16,
+            "borderColor": "#be185d"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_profile",
+          "satellite_world_complex_structure_platform",
+          "satellite_world_complex_structure_orbit",
+          "satellite_world_complex_structure_attitude",
+          "satellite_world_complex_structure_envelope",
+          "satellite_world_complex_structure_slot",
+          "satellite_world_complex_structure_payload",
+          "satellite_world_complex_structure_footprints"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_profile",
+        "name": "Published spacecraft profile",
+        "type": "class",
+        "position": {
+          "x": 17.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_profile_attr_name",
+            "name": "name",
+            "sourceFields": [
+              "profile.*.name"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_platform",
+        "name": "Spacecraft platform specification",
+        "type": "class",
+        "position": {
+          "x": 24.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_platform_attr_type",
+            "name": "type",
+            "sourceFields": [
+              "profile.*.meta.type"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_platform_attr_bus",
+            "name": "bus",
+            "sourceFields": [
+              "profile.*.meta.bus"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_platform_attr_manufacturer",
+            "name": "manufacturer",
+            "sourceFields": [
+              "profile.*.meta.manufacturer"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_platform_attr_dry_mass_kg",
+            "name": "dry mass kg",
+            "sourceFields": [
+              "profile.*.meta.dry_mass_kg"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_platform_attr_launch_mass_kg",
+            "name": "launch mass kg",
+            "sourceFields": [
+              "profile.*.meta.launch_mass_kg"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.meta",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_orbit",
+        "name": "Profile orbital position",
+        "type": "class",
+        "position": {
+          "x": 31.0,
+          "y": 4.25,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_orbit_attr_latitude",
+            "name": "latitude",
+            "sourceFields": [
+              "profile.*.meta.orbit.latitude",
+              "profile.*.orbit.latitude"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_orbit_attr_longitude",
+            "name": "longitude",
+            "sourceFields": [
+              "profile.*.meta.orbit.longitude",
+              "profile.*.orbit.longitude"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_orbit_attr_altitude",
+            "name": "altitude",
+            "sourceFields": [
+              "profile.*.meta.orbit.altitude",
+              "profile.*.orbit.altitude"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.meta.orbit|profile.*.orbit",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_attitude",
+        "name": "Profile attitude declaration",
+        "type": "class",
+        "position": {
+          "x": 17.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_attitude_attr_roll",
+            "name": "roll",
+            "sourceFields": [
+              "profile.*.meta.attitude.roll",
+              "profile.*.attitude.roll"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_attitude_attr_pitch",
+            "name": "pitch",
+            "sourceFields": [
+              "profile.*.meta.attitude.pitch",
+              "profile.*.attitude.pitch"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_attitude_attr_yaw",
+            "name": "yaw",
+            "sourceFields": [
+              "profile.*.meta.attitude.yaw",
+              "profile.*.attitude.yaw"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.meta.attitude|profile.*.attitude",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_envelope",
+        "name": "Profile attitude capability",
+        "type": "class",
+        "position": {
+          "x": 24.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_envelope_attr_minRoll",
+            "name": "minRoll",
+            "sourceFields": [
+              "profile.*.meta.attitudeCapability.minRoll",
+              "profile.*.attitudeCapability.minRoll"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_envelope_attr_maxRoll",
+            "name": "maxRoll",
+            "sourceFields": [
+              "profile.*.meta.attitudeCapability.maxRoll",
+              "profile.*.attitudeCapability.maxRoll"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_envelope_attr_minPitch",
+            "name": "minPitch",
+            "sourceFields": [
+              "profile.*.meta.attitudeCapability.minPitch",
+              "profile.*.attitudeCapability.minPitch"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_envelope_attr_maxPitch",
+            "name": "maxPitch",
+            "sourceFields": [
+              "profile.*.meta.attitudeCapability.maxPitch",
+              "profile.*.attitudeCapability.maxPitch"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_envelope_attr_canFlyInverted",
+            "name": "canFlyInverted",
+            "sourceFields": [
+              "profile.*.meta.attitudeCapability.canFlyInverted",
+              "profile.*.attitudeCapability.canFlyInverted"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.meta.attitudeCapability|profile.*.attitudeCapability",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_slot",
+        "name": "Profile orbital slot declaration",
+        "type": "class",
+        "position": {
+          "x": 31.0,
+          "y": 1.4,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_slot_attr_nominal",
+            "name": "nominal",
+            "sourceFields": [
+              "profile.*.meta.orbital_slot.nominal",
+              "profile.*.orbital_slot.nominal"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_slot_attr_operational_history",
+            "name": "operational history",
+            "sourceFields": [
+              "profile.*.meta.orbital_slot.operational_history",
+              "profile.*.orbital_slot.operational_history"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.meta.orbital_slot|profile.*.orbital_slot",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_payload",
+        "name": "Radio payload specification",
+        "type": "class",
+        "position": {
+          "x": 17.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_payload_attr_bandwidth_MHz",
+            "name": "bandwidth MHz",
+            "sourceFields": [
+              "profile.*.payload.bandwidth_MHz"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_payload_attr_polarization",
+            "name": "polarization",
+            "sourceFields": [
+              "profile.*.payload.polarization"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.payload",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_footprints",
+        "name": "Footprint feature collection",
+        "type": "class",
+        "position": {
+          "x": 24.0,
+          "y": -1.4500000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_footprints_attr_type",
+            "name": "type",
+            "sourceFields": [
+              "profile.*.footprints.type"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.footprints",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_components",
+        "name": "Payload and display records",
+        "type": "hyperclass",
+        "position": {
+          "x": -24,
+          "y": -16,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_components_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#475569",
+            "opacity": 0.16,
+            "borderColor": "#475569"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_band",
+          "satellite_world_complex_structure_beam",
+          "satellite_world_complex_structure_frequencies",
+          "satellite_world_complex_structure_feature",
+          "satellite_world_complex_structure_geometry",
+          "satellite_world_complex_structure_asset",
+          "satellite_world_complex_structure_asset_files",
+          "satellite_world_complex_structure_texture"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_band",
+        "name": "Transponder band specification",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": -11.75,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_band_attr_num_36MHz_eq",
+            "name": "num 36MHz eq",
+            "sourceFields": [
+              "profile.*.payload.transponders.*.num_36MHz_eq"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.payload.transponders.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_beam",
+        "name": "Radio beam class specification",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": -11.75,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_beam_attr_beam_peak_eirp_dBW",
+            "name": "beam peak eirp dBW",
+            "sourceFields": [
+              "profile.*.payload.transponders.*.beam_classes.*.beam_peak_eirp_dBW"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_beam_attr_edge_eirp_dBW",
+            "name": "edge eirp dBW",
+            "sourceFields": [
+              "profile.*.payload.transponders.*.beam_classes.*.edge_eirp_dBW"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_beam_attr_beam_peak_G_T_dBK",
+            "name": "beam peak G T dBK",
+            "sourceFields": [
+              "profile.*.payload.transponders.*.beam_classes.*.beam_peak_G_T_dBK"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.payload.transponders.*.beam_classes.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_frequencies",
+        "name": "Frequency band allocation",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": -11.75,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_frequencies_attr_downlink",
+            "name": "downlink",
+            "sourceFields": [
+              "profile.*.payload.frequency_bands_ghz.*.downlink"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_frequencies_attr_uplink",
+            "name": "uplink",
+            "sourceFields": [
+              "profile.*.payload.frequency_bands_ghz.*.uplink"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.payload.frequency_bands_ghz.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_feature",
+        "name": "Beam footprint feature",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": -14.6,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_feature_attr_type",
+            "name": "type",
+            "sourceFields": [
+              "profile.*.footprints.features.*.type"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.footprints.features.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_geometry",
+        "name": "Footprint geometry declaration",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": -14.6,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_geometry_attr_type",
+            "name": "type",
+            "sourceFields": [
+              "profile.*.footprints.features.*.geometry.type"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_geometry_attr_coordinates",
+            "name": "coordinates",
+            "sourceFields": [
+              "profile.*.footprints.features.*.geometry.coordinates"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "profile.*.footprints.features.*.geometry",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_asset",
+        "name": "Spacecraft display asset",
+        "type": "class",
+        "position": {
+          "x": -17.0,
+          "y": -14.6,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_asset_attr_id",
+            "name": "id",
+            "sourceFields": [
+              "display.models.*.id"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_asset_attr_displayName",
+            "name": "displayName",
+            "sourceFields": [
+              "display.models.*.displayName"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_asset_attr_type",
+            "name": "type",
+            "sourceFields": [
+              "display.models.*.type"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_asset_attr_description",
+            "name": "description",
+            "sourceFields": [
+              "display.models.*.description"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "display.models.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_asset_files",
+        "name": "Display asset file mapping",
+        "type": "class",
+        "position": {
+          "x": -31.0,
+          "y": -17.45,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_asset_files_attr_obj",
+            "name": "obj",
+            "sourceFields": [
+              "display.models.*.files.obj"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_asset_files_attr_mtl",
+            "name": "mtl",
+            "sourceFields": [
+              "display.models.*.files.mtl"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_asset_files_attr_glb",
+            "name": "glb",
+            "sourceFields": [
+              "display.models.*.files.glb"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "display.models.*.files",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_texture",
+        "name": "Display texture reference",
+        "type": "class",
+        "position": {
+          "x": -24.0,
+          "y": -17.45,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_texture_attr_path",
+            "name": "path",
+            "sourceFields": [
+              "display.models.*.textures.*.path"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_texture_attr_required",
+            "name": "required",
+            "sourceFields": [
+              "display.models.*.textures.*.required"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "display.models.*.textures.*",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_elements",
+        "name": "Published orbit subrecords",
+        "type": "hyperclass",
+        "position": {
+          "x": 0,
+          "y": -16,
+          "z": 0
+        },
+        "size": {
+          "width": 22.5,
+          "height": 14.5
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_elements_attr_Source_locator",
+            "name": "Source locator",
+            "sourceFields": [
+              "Derived from the source revision, file path and record selector."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#4d7c0f",
+            "opacity": 0.16,
+            "borderColor": "#4d7c0f"
+          },
+          "titleColor": "#142337"
+        },
+        "children": [
+          "satellite_world_complex_structure_element_set",
+          "satellite_world_complex_structure_omm",
+          "satellite_world_complex_structure_orbit_summary"
+        ]
+      },
+      {
+        "id": "satellite_world_complex_structure_element_set",
+        "name": "Native orbital element set",
+        "type": "class",
+        "position": {
+          "x": -7.0,
+          "y": -11.75,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_element_set_attr_format",
+            "name": "format",
+            "sourceFields": [
+              "gp.*.element_set.format"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_element_set_attr_epoch",
+            "name": "epoch",
+            "sourceFields": [
+              "gp.*.element_set.epoch"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_element_set_attr_native_frame",
+            "name": "native frame",
+            "sourceFields": [
+              "gp.*.element_set.native_frame"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_element_set_attr_time_scale",
+            "name": "time scale",
+            "sourceFields": [
+              "gp.*.element_set.time_scale"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_element_set_attr_propagation_theory",
+            "name": "propagation theory",
+            "sourceFields": [
+              "gp.*.element_set.propagation_theory"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gp.*.element_set",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_elements"
+      },
+      {
+        "id": "satellite_world_complex_structure_omm",
+        "name": "Orbit mean-elements message",
+        "type": "class",
+        "position": {
+          "x": 0.0,
+          "y": -11.75,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_omm_attr_EPOCH",
+            "name": "EPOCH",
+            "sourceFields": [
+              "gp.*.element_set.omm.EPOCH"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_omm_attr_REF_FRAME",
+            "name": "REF FRAME",
+            "sourceFields": [
+              "gp.*.element_set.omm.REF_FRAME"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_omm_attr_ECCENTRICITY",
+            "name": "ECCENTRICITY",
+            "sourceFields": [
+              "gp.*.element_set.omm.ECCENTRICITY"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_omm_attr_INCLINATION",
+            "name": "INCLINATION",
+            "sourceFields": [
+              "gp.*.element_set.omm.INCLINATION"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_omm_attr_MEAN_MOTION",
+            "name": "MEAN MOTION",
+            "sourceFields": [
+              "gp.*.element_set.omm.MEAN_MOTION"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_omm_attr_ELEMENT_SET_NO",
+            "name": "ELEMENT SET NO",
+            "sourceFields": [
+              "gp.*.element_set.omm.ELEMENT_SET_NO"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "gp.*.element_set.omm",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_elements"
+      },
+      {
+        "id": "satellite_world_complex_structure_orbit_summary",
+        "name": "Satellite catalog orbit summary",
+        "type": "class",
+        "position": {
+          "x": 7.0,
+          "y": -11.75,
+          "z": 0
+        },
+        "size": {
+          "width": 3.5,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_orbit_summary_attr_period_min",
+            "name": "period min",
+            "sourceFields": [
+              "tracked.records.*.satcat_orbit_summary.period_min"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_orbit_summary_attr_inclination_deg",
+            "name": "inclination deg",
+            "sourceFields": [
+              "tracked.records.*.satcat_orbit_summary.inclination_deg"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_orbit_summary_attr_perigee_km",
+            "name": "perigee km",
+            "sourceFields": [
+              "tracked.records.*.satcat_orbit_summary.perigee_km"
+            ]
+          },
+          {
+            "id": "satellite_world_complex_structure_orbit_summary_attr_apogee_km",
+            "name": "apogee km",
+            "sourceFields": [
+              "tracked.records.*.satcat_orbit_summary.apogee_km"
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#dbeaf4",
+            "opacity": 0.95,
+            "borderColor": "#dbeaf4"
+          },
+          "titleColor": "#142337"
+        },
+        "sourceEvidence": {
+          "selector": "tracked.records.*.satcat_orbit_summary",
+          "identity": "Source revision, file path and record selector"
+        },
+        "parentClassId": "satellite_world_complex_structure_elements"
+      },
+      {
+        "id": "satellite_world_complex_structure_space_object",
+        "name": "Catalogued Space Object",
+        "type": "class",
+        "position": {
+          "x": 24,
+          "y": -16,
+          "z": 0
+        },
+        "size": {
+          "width": 5.5,
+          "height": 2.6
+        },
+        "attributes": [
+          {
+            "id": "satellite_world_complex_structure_space_object_attr_NORAD_catalog_number",
+            "name": "NORAD catalog number",
+            "sourceFields": [
+              "Normalized positive decimal catalog number across supplied catalog feeds."
+            ]
+          }
+        ],
+        "rendering": {
+          "class": {
+            "material": "metallic",
+            "color": "#fde68a",
+            "opacity": 0.95,
+            "borderColor": "#fde68a"
+          },
+          "titleColor": "#142337"
+        }
+      }
+    ],
+    "link": [
+      {
+        "id": "satellite_world_complex_structure_link_satcat_file_satcat_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_satcat_file",
+        "targetClassId": "satellite_world_complex_structure_satcat_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "satcat.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tracked_file_tracked_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_tracked_file",
+        "targetClassId": "satellite_world_complex_structure_tracked_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "tracked.records.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_file_gp_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_gp_file",
+        "targetClassId": "satellite_world_complex_structure_gp_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "gp.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tle_file_tle_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_tle_file",
+        "targetClassId": "satellite_world_complex_structure_tle_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "tle.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_launch_file_launch_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_launch_file",
+        "targetClassId": "satellite_world_complex_structure_launch_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "launch.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_date_file_date_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_date_file",
+        "targetClassId": "satellite_world_complex_structure_date_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "date.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_decay_file_decay_row",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_decay_file",
+        "targetClassId": "satellite_world_complex_structure_decay_row",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "decay.*.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_scope",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_scope",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.scope"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_population",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_population",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_coverage",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_coverage",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.coverage"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_invariants",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_invariants",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.invariants"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_taxonomy",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_taxonomy",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.taxonomy"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_lineage",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_lineage",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.provenance"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_lineage_join_policy",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_lineage",
+        "targetClassId": "satellite_world_complex_structure_join_policy",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.provenance.gp_join"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_partition",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_partition",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.chunks.*|manifest.history_chunks.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_manifest_quarantine",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_manifest",
+        "targetClassId": "satellite_world_complex_structure_quarantine",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "manifest.quarantine"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_satcat_refresh_table_counts",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_satcat_refresh",
+        "targetClassId": "satellite_world_complex_structure_table_counts",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "satcatmeta.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tracked_refresh_track_counts",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_tracked_refresh",
+        "targetClassId": "satellite_world_complex_structure_track_counts",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "trackmeta.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_refresh_gp_counts",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_gp_refresh",
+        "targetClassId": "satellite_world_complex_structure_gp_counts",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "gpmeta.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tle_refresh_tle_counts",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_tle_refresh",
+        "targetClassId": "satellite_world_complex_structure_tle_counts",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "tlemeta.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_launch_refresh_launch_counts",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_launch_refresh",
+        "targetClassId": "satellite_world_complex_structure_launch_counts",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "launchmeta.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_decay_refresh_decay_counts",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_decay_refresh",
+        "targetClassId": "satellite_world_complex_structure_decay_counts",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "decaymeta.counts"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_refresh_tag_summary",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_gp_refresh",
+        "targetClassId": "satellite_world_complex_structure_tag_summary",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "gpmeta.tag_enrichment"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_refresh_source_scope",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_gp_refresh",
+        "targetClassId": "satellite_world_complex_structure_source_scope",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "gpmeta.source_scope"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_file_profile",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile_file",
+        "targetClassId": "satellite_world_complex_structure_profile",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_platform",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_platform",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.meta"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_orbit",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_orbit",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.meta.orbit|profile.*.orbit"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_attitude",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_attitude",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.meta.attitude|profile.*.attitude"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_envelope",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_envelope",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.meta.attitudeCapability|profile.*.attitudeCapability"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_slot",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_slot",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.meta.orbital_slot|profile.*.orbital_slot"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_payload",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_payload",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.payload"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_footprints",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_footprints",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.footprints"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_payload_band",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_payload",
+        "targetClassId": "satellite_world_complex_structure_band",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.payload.transponders.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_band_beam",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_band",
+        "targetClassId": "satellite_world_complex_structure_beam",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.payload.transponders.*.beam_classes.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_payload_frequencies",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_payload",
+        "targetClassId": "satellite_world_complex_structure_frequencies",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.payload.frequency_bands_ghz.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_footprints_feature",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_footprints",
+        "targetClassId": "satellite_world_complex_structure_feature",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.footprints.features.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_feature_geometry",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_feature",
+        "targetClassId": "satellite_world_complex_structure_geometry",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "profile.*.footprints.features.*.geometry"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_display_file_asset",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_display_file",
+        "targetClassId": "satellite_world_complex_structure_asset",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "display.models.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_asset_asset_files",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_asset",
+        "targetClassId": "satellite_world_complex_structure_asset_files",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "display.models.*.files"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_asset_texture",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_asset",
+        "targetClassId": "satellite_world_complex_structure_texture",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "display.models.*.textures.*"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_row_element_set",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_gp_row",
+        "targetClassId": "satellite_world_complex_structure_element_set",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "gp.*.element_set"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_element_set_omm",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_element_set",
+        "targetClassId": "satellite_world_complex_structure_omm",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "gp.*.element_set.omm"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tracked_row_orbit_summary",
+        "name": "contains",
+        "sourceClassId": "satellite_world_complex_structure_tracked_row",
+        "targetClassId": "satellite_world_complex_structure_orbit_summary",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "contains"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "tracked.records.*.satcat_orbit_summary"
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_entries_space_object",
+        "name": "identifies",
+        "sourceClassId": "satellite_world_complex_structure_entries",
+        "targetClassId": "satellite_world_complex_structure_space_object",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "identifies"
+        },
+        "sourceEvidence": {
+          "kind": "observed catalog join",
+          "rule": "Normalize the positive decimal NORAD catalog ID. Each entry has its own source identity."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_platform_space_object",
+        "name": "may identify",
+        "sourceClassId": "satellite_world_complex_structure_platform",
+        "targetClassId": "satellite_world_complex_structure_space_object",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "may identify"
+        },
+        "sourceEvidence": {
+          "kind": "conditional",
+          "rule": "Profiles contain placeholders and conflicting identifications; resolve only with corroborating evidence."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_profile_asset",
+        "name": "may use",
+        "sourceClassId": "satellite_world_complex_structure_profile",
+        "targetClassId": "satellite_world_complex_structure_asset",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "may use"
+        },
+        "sourceEvidence": {
+          "kind": "conditional",
+          "rule": "Curated display association requires independent confirmation."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_partition_tracked_file",
+        "name": "describes",
+        "sourceClassId": "satellite_world_complex_structure_partition",
+        "targetClassId": "satellite_world_complex_structure_tracked_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "describes"
+        },
+        "sourceEvidence": {
+          "kind": "observed artifact reference",
+          "rule": "Match the manifest path and SHA-256 to the partition file."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_quarantine_quarantine_file",
+        "name": "describes",
+        "sourceClassId": "satellite_world_complex_structure_quarantine",
+        "targetClassId": "satellite_world_complex_structure_quarantine_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "describes"
+        },
+        "sourceEvidence": {
+          "kind": "observed artifact reference",
+          "rule": "Match the manifest path and SHA-256 to the quarantine file."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_satcat_refresh_satcat_file",
+        "name": "reports on",
+        "sourceClassId": "satellite_world_complex_structure_satcat_refresh",
+        "targetClassId": "satellite_world_complex_structure_satcat_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "reports on"
+        },
+        "sourceEvidence": {
+          "kind": "sidecar provenance",
+          "rule": "Adjacent dataset sidecar records the outcome for its publication."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tracked_refresh_manifest",
+        "name": "reports on",
+        "sourceClassId": "satellite_world_complex_structure_tracked_refresh",
+        "targetClassId": "satellite_world_complex_structure_manifest",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "reports on"
+        },
+        "sourceEvidence": {
+          "kind": "sidecar provenance",
+          "rule": "Adjacent dataset sidecar records the outcome for its publication."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_refresh_gp_file",
+        "name": "reports on",
+        "sourceClassId": "satellite_world_complex_structure_gp_refresh",
+        "targetClassId": "satellite_world_complex_structure_gp_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "reports on"
+        },
+        "sourceEvidence": {
+          "kind": "sidecar provenance",
+          "rule": "Adjacent dataset sidecar records the outcome for its publication."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tle_refresh_tle_file",
+        "name": "reports on",
+        "sourceClassId": "satellite_world_complex_structure_tle_refresh",
+        "targetClassId": "satellite_world_complex_structure_tle_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "reports on"
+        },
+        "sourceEvidence": {
+          "kind": "sidecar provenance",
+          "rule": "Adjacent dataset sidecar records the outcome for its publication."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_launch_refresh_launch_file",
+        "name": "reports on",
+        "sourceClassId": "satellite_world_complex_structure_launch_refresh",
+        "targetClassId": "satellite_world_complex_structure_launch_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "reports on"
+        },
+        "sourceEvidence": {
+          "kind": "sidecar provenance",
+          "rule": "Adjacent dataset sidecar records the outcome for its publication."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_decay_refresh_decay_file",
+        "name": "reports on",
+        "sourceClassId": "satellite_world_complex_structure_decay_refresh",
+        "targetClassId": "satellite_world_complex_structure_decay_file",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "reports on"
+        },
+        "sourceEvidence": {
+          "kind": "sidecar provenance",
+          "rule": "Adjacent dataset sidecar records the outcome for its publication."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_gp_refresh_retrieval",
+        "name": "records",
+        "sourceClassId": "satellite_world_complex_structure_gp_refresh",
+        "targetClassId": "satellite_world_complex_structure_retrieval",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "records"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "The sidecar urls map keys retrieval outcomes by URL."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_tle_refresh_retrieval",
+        "name": "records",
+        "sourceClassId": "satellite_world_complex_structure_tle_refresh",
+        "targetClassId": "satellite_world_complex_structure_retrieval",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "records"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "The sidecar urls map keys retrieval outcomes by URL."
+        }
+      },
+      {
+        "id": "satellite_world_complex_structure_link_satcat_refresh_retrieval",
+        "name": "records",
+        "sourceClassId": "satellite_world_complex_structure_satcat_refresh",
+        "targetClassId": "satellite_world_complex_structure_retrieval",
+        "allowSelfLink": false,
+        "rendering": {
+          "labelText": "records"
+        },
+        "sourceEvidence": {
+          "kind": "document containment",
+          "rule": "The sidecar urls map keys retrieval outcomes by URL."
+        }
+      }
+    ],
+    "membership": [
+      {
+        "id": "satellite_world_complex_structure_member_satcat_row",
+        "classId": "satellite_world_complex_structure_satcat_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tracked_row",
+        "classId": "satellite_world_complex_structure_tracked_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_gp_row",
+        "classId": "satellite_world_complex_structure_gp_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tle_row",
+        "classId": "satellite_world_complex_structure_tle_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_launch_row",
+        "classId": "satellite_world_complex_structure_launch_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_date_row",
+        "classId": "satellite_world_complex_structure_date_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_decay_row",
+        "classId": "satellite_world_complex_structure_decay_row",
+        "hyperclassId": "satellite_world_complex_structure_entries"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_satcat_file",
+        "classId": "satellite_world_complex_structure_satcat_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tracked_file",
+        "classId": "satellite_world_complex_structure_tracked_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_gp_file",
+        "classId": "satellite_world_complex_structure_gp_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tle_file",
+        "classId": "satellite_world_complex_structure_tle_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_launch_file",
+        "classId": "satellite_world_complex_structure_launch_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_date_file",
+        "classId": "satellite_world_complex_structure_date_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_decay_file",
+        "classId": "satellite_world_complex_structure_decay_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_manifest",
+        "classId": "satellite_world_complex_structure_manifest",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_quarantine_file",
+        "classId": "satellite_world_complex_structure_quarantine_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_profile_file",
+        "classId": "satellite_world_complex_structure_profile_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_display_file",
+        "classId": "satellite_world_complex_structure_display_file",
+        "hyperclassId": "satellite_world_complex_structure_publications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_satcat_refresh",
+        "classId": "satellite_world_complex_structure_satcat_refresh",
+        "hyperclassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tracked_refresh",
+        "classId": "satellite_world_complex_structure_tracked_refresh",
+        "hyperclassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_gp_refresh",
+        "classId": "satellite_world_complex_structure_gp_refresh",
+        "hyperclassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tle_refresh",
+        "classId": "satellite_world_complex_structure_tle_refresh",
+        "hyperclassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_launch_refresh",
+        "classId": "satellite_world_complex_structure_launch_refresh",
+        "hyperclassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_decay_refresh",
+        "classId": "satellite_world_complex_structure_decay_refresh",
+        "hyperclassId": "satellite_world_complex_structure_refresh"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_scope",
+        "classId": "satellite_world_complex_structure_scope",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_population",
+        "classId": "satellite_world_complex_structure_population",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_coverage",
+        "classId": "satellite_world_complex_structure_coverage",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_invariants",
+        "classId": "satellite_world_complex_structure_invariants",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_taxonomy",
+        "classId": "satellite_world_complex_structure_taxonomy",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_lineage",
+        "classId": "satellite_world_complex_structure_lineage",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_join_policy",
+        "classId": "satellite_world_complex_structure_join_policy",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_partition",
+        "classId": "satellite_world_complex_structure_partition",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_quarantine",
+        "classId": "satellite_world_complex_structure_quarantine",
+        "hyperclassId": "satellite_world_complex_structure_manifest_records"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_table_counts",
+        "classId": "satellite_world_complex_structure_table_counts",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_track_counts",
+        "classId": "satellite_world_complex_structure_track_counts",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_gp_counts",
+        "classId": "satellite_world_complex_structure_gp_counts",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tle_counts",
+        "classId": "satellite_world_complex_structure_tle_counts",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_launch_counts",
+        "classId": "satellite_world_complex_structure_launch_counts",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_decay_counts",
+        "classId": "satellite_world_complex_structure_decay_counts",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_tag_summary",
+        "classId": "satellite_world_complex_structure_tag_summary",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_source_scope",
+        "classId": "satellite_world_complex_structure_source_scope",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_retrieval",
+        "classId": "satellite_world_complex_structure_retrieval",
+        "hyperclassId": "satellite_world_complex_structure_accounting"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_profile",
+        "classId": "satellite_world_complex_structure_profile",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_platform",
+        "classId": "satellite_world_complex_structure_platform",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_orbit",
+        "classId": "satellite_world_complex_structure_orbit",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_attitude",
+        "classId": "satellite_world_complex_structure_attitude",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_envelope",
+        "classId": "satellite_world_complex_structure_envelope",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_slot",
+        "classId": "satellite_world_complex_structure_slot",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_payload",
+        "classId": "satellite_world_complex_structure_payload",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_footprints",
+        "classId": "satellite_world_complex_structure_footprints",
+        "hyperclassId": "satellite_world_complex_structure_specifications"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_band",
+        "classId": "satellite_world_complex_structure_band",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_beam",
+        "classId": "satellite_world_complex_structure_beam",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_frequencies",
+        "classId": "satellite_world_complex_structure_frequencies",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_feature",
+        "classId": "satellite_world_complex_structure_feature",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_geometry",
+        "classId": "satellite_world_complex_structure_geometry",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_asset",
+        "classId": "satellite_world_complex_structure_asset",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_asset_files",
+        "classId": "satellite_world_complex_structure_asset_files",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_texture",
+        "classId": "satellite_world_complex_structure_texture",
+        "hyperclassId": "satellite_world_complex_structure_components"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_element_set",
+        "classId": "satellite_world_complex_structure_element_set",
+        "hyperclassId": "satellite_world_complex_structure_elements"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_omm",
+        "classId": "satellite_world_complex_structure_omm",
+        "hyperclassId": "satellite_world_complex_structure_elements"
+      },
+      {
+        "id": "satellite_world_complex_structure_member_orbit_summary",
+        "classId": "satellite_world_complex_structure_orbit_summary",
+        "hyperclassId": "satellite_world_complex_structure_elements"
+      }
+    ],
+    "inheritance": []
+  }
+}

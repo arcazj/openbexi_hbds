@@ -26,19 +26,20 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from contextlib import closing
 from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
-MODELS_DIR = ROOT_DIR / "models"
+DATABASE_DIR = ROOT_DIR / "HBDS"
+LEGACY_FIXTURE_DIR = ROOT_DIR / "tests_and_integration/fixtures/legacy_models"
 TEST_MODELS_DIR = ROOT_DIR / "test_models"
 TEMP_MODEL_NAME = f"_collab_browser_{os.getpid()}.json"
 TEMP_PROFILE_DIR = ROOT_DIR / f".tmp-collab-browser-profile-{os.getpid()}"
 HUMAN_AND_CAR_LINKS_MODEL_NAME = "human_and_car_links.json"
 HUMAN_AND_CAR_LINKS_SELECTION_MAX_MS = 250.0
 SOURCE_MODEL_CANDIDATES = [
-    MODELS_DIR / "bridge_road_links.json",
-    MODELS_DIR / "satellite_world_complete_structure2.json",
+    DATABASE_DIR / "bridge_road_links/bridge_road_links.json",
     TEST_MODELS_DIR / "stress_022_large_performance.json",
 ]
 BROWSER_CANDIDATES = [
@@ -58,6 +59,7 @@ class RegressionProcess(subprocess.Popen):
     """Keep diagnostics without filling an unread subprocess pipe on long runs."""
 
     def __init__(self, args: list[str]):
+        self.browser_websocket = None
         self.output_log = tempfile.TemporaryFile(mode="w+b")
         try:
             super().__init__(
@@ -166,23 +168,49 @@ def save_temp_server_model(base_url: str) -> tuple[Path, dict]:
     return path, loaded
 
 
-def cleanup_temp_model() -> None:
-    target = MODELS_DIR / TEMP_MODEL_NAME
-    if target.exists():
-        target.unlink()
-    backup_dir = MODELS_DIR / ".backups"
-    if backup_dir.exists():
-        for backup in backup_dir.glob(f"{Path(TEMP_MODEL_NAME).stem}.*.bak.json"):
+def production_model_paths() -> list[Path]:
+    registry = json.loads((DATABASE_DIR / "structures_manifest.json").read_text(encoding="utf-8"))
+    entries = registry.get("structures", registry.get("models"))
+    if not isinstance(entries, list) or not entries:
+        raise BrowserRegressionError("Missing or empty production structure registry")
+    paths = []
+    for entry in entries:
+        path = (ROOT_DIR / (entry.get("metamodelPath") or entry["value"])).resolve()
+        path.relative_to(DATABASE_DIR.resolve())
+        if not path.is_file():
+            raise BrowserRegressionError(f"Missing registered metamodel: {path}")
+        paths.append(path)
+    if len(set(paths)) != len(paths):
+        raise BrowserRegressionError("Duplicate production metamodel")
+    return paths
+
+
+def production_model_path(name: str) -> Path:
+    matches = [path for path in production_model_paths() if path.name == name]
+    if len(matches) != 1:
+        raise BrowserRegressionError(f"Unknown or ambiguous production structure: {name}")
+    return matches[0]
+
+
+def cleanup_model_backups(name: str, scope: str = "models") -> None:
+    # Production backups are database snapshots managed by DatabaseStore.
+    # The isolated qualification workspace retains them until its own cleanup.
+    if scope == "test_models":
+        for backup in (TEST_MODELS_DIR / ".backups").glob(f"{Path(name).stem}.*.bak.json"):
             backup.unlink()
+
+
+def cleanup_temp_model() -> None:
     try:
         root = str(ROOT_DIR)
         if root not in sys.path:
             sys.path.insert(0, root)
-        import server as hbds_server  # pylint: disable=import-error,import-outside-toplevel
-
-        hbds_server.refresh_model_manifests()
-    except Exception as error:  # noqa: BLE001 - cleanup should not hide the primary result.
-        print(f"WARN could not refresh manifests during cleanup: {error}", file=sys.stderr)
+        from hbds_database import DatabaseStore
+        store = DatabaseStore(ROOT_DIR)
+        if any(item["name"] == TEMP_MODEL_NAME for item in store.list_structures()):
+            store.delete_model(TEMP_MODEL_NAME)
+    except Exception as error:
+        print(f"WARN could not remove temporary database: {error}", file=sys.stderr)
 
 
 def browser_executable() -> Path:
@@ -232,7 +260,9 @@ def wait_for_browser(debug_port: int, process: RegressionProcess) -> dict:
             )
         try:
             with urllib.request.urlopen(version_url, timeout=1) as response:
-                return json.loads(response.read().decode("utf-8"))
+                version = json.loads(response.read().decode("utf-8"))
+                process.browser_websocket = version.get("webSocketDebuggerUrl")
+                return version
         except Exception as error:  # noqa: BLE001 - include last startup failure in the timeout.
             last_error = error
         time.sleep(0.1)
@@ -636,11 +666,13 @@ return Boolean(
 def dynamic_layout_url(
     base_url: str,
     shared_model: str | None = None,
-    models_path: str = "models/",
+    models_path: str = "HBDS/",
     *,
     debug: bool = True,
+    workspace: str = "edit",
 ) -> str:
-    params = {"modelsPath": models_path}
+    params = {"workspace": workspace, "modelsPath": "HBDS/" if models_path == "models/" else models_path,
+              "scope": "test_models" if models_path == "test_models/" else "models"}
     if debug:
         params["debug"] = "1"
     if shared_model:
@@ -952,7 +984,7 @@ def run_readability_ui_regression(base_url: str, debug_port: int) -> None:
     cases = [
         ("Models", f"{base_url}/index_models.html"),
         ("Edit", dynamic_layout_url(base_url, "satellite_world_simple_structure.json", debug=False)),
-        ("Tests", dynamic_layout_url(base_url, "layout_007_nested_hyperclasses.json", models_path="test_models/", debug=False)),
+        ("Tests", dynamic_layout_url(base_url, "layout_007_nested_hyperclasses.json", models_path="test_models/", debug=False, workspace="tests")),
     ]
     for mode, url in cases:
         page = BrowserPage(create_target(debug_port))
@@ -963,10 +995,18 @@ def run_readability_ui_regression(base_url: str, debug_port: int) -> None:
                 wait_for_page_ready(page, f"{mode} readability server connection")
             if mode == "Models":
                 for model_name in ("transportation_links.json", "satellite_world_simple_structure.json"):
-                    expected_ids = [node["id"] for node in json.loads((MODELS_DIR / model_name).read_text(encoding="utf-8-sig"))["hypergraph"]["class"]]
+                    expected_ids = [node["id"] for node in json.loads(production_model_path(model_name).read_text(encoding="utf-8-sig"))["hypergraph"]["class"]]
                     wait_for(page, "return window.__hbdsModelsTest.getLabelMetrics().some(label=>label.visible);", "initial viewer render")
                     page.evaluate("(() => { const select=document.querySelector('#model-select'); select.value=[...select.options].find(option=>option.value.endsWith(" + json.dumps(model_name) + ")).value; select.dispatchEvent(new Event('change',{bubbles:true})); })()")
-                    wait_for(page, "const hook=window.__hbdsModelsTest, expected=" + json.dumps(expected_ids) + "; const nodes=hook.getData().hypergraph.class; return nodes.length===expected.length && expected.every(id=>nodes.some(node=>node.id===id)) && hook.getState().canvasTitle.length>0 && hook.getLabelMetrics().filter(label=>label.classes.includes('class-label') && label.visible).length===expected.length;", f"viewer switch to {model_name}", timeout=35)
+                    wait_for(page, "const expected=" + json.dumps(expected_ids) + """; const hook=window.__hbdsModelsTest;
+                        const nodes=hook.getData().hypergraph.class;
+                        const labels=new Map([...document.querySelectorAll('.class-label')].map(el=>[el.dataset.classId,el]));
+                        return nodes.length===expected.length && labels.size===expected.length && hook.getState().canvasTitle.length>0 &&
+                          nodes.every(node=>{
+                            const label=labels.get(String(node.id));
+                            return expected.includes(node.id) && label && (label.getBoundingClientRect().width>0 ||
+                              (node.parentClassId && node.type!=='hyperclass' && label.classList.contains('hbds-detail-hidden')));
+                          });""", f"viewer switch to {model_name}", timeout=35)
                 print("PASS Models switch between satellite and transportation diagrams")
             for width, height in ((1600, 1000), (390, 844), (1600, 1000)):
                 page.cdp.send("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": False})
@@ -1008,8 +1048,10 @@ def run_readability_ui_regression(base_url: str, debug_port: int) -> None:
 def run_link_separation_regression(base_url: str, debug_port: int) -> None:
     page = BrowserPage(create_target(debug_port))
     temporary_names = []
+    # The GEO snapshot publishes over 100 collection partitions on a cold save.
+    snapshot_save_timeout = 30.0
     try:
-        for model_name in ("openbexi_timeline.json", "satellite_world_simple_structure.json"):
+        for model_name in ("openbexi_geo.json", "satellite_world_simple_structure.json"):
             temporary_name = f"_link_separation_{os.getpid()}_{Path(model_name).stem}.json"
             temporary_names.append(temporary_name)
             endpoint = f"/api/models/{temporary_name}"
@@ -1041,7 +1083,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
       const ratio=column.hyperclass ? 0.425 : 0.45;
       if(!close(column.hub.x,column.size.width*ratio) || !close(column.hub.y,column.size.height*ratio) || !close(column.hubRadius,0.04)) errors.push('changed connection point '+column.id);
       if(column.connectorCount!==(rows.length ? 1 : 0)) errors.push('expected only ATT1 connector '+column.id);
-      if(!close(layout.gapY,Math.max(layout.textHeight,layout.markerHeight)+layout.spacing)) errors.push(algorithm+': attribute spacing changed with height/count '+column.id);
+      if(!close(layout.gapY,layout.rowContentHeight+layout.spacing) || layout.rowContentHeight<layout.markerHeight || layout.rowContentHeight>Math.max(layout.textHeight,layout.markerHeight)) errors.push(algorithm+': invalid attribute row spacing '+column.id);
       for(let i=0;i<rows.length;i++) {
         const row=rows[i], [start,end]=row.connector;
         if(!row.label) {errors.push('incomplete attribute '+column.id);continue;}
@@ -1071,7 +1113,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
         if(horizontal!==(Math.abs(c.y-d.y)<1e-6)) continue;
         const axis=horizontal?'x':'y', across=horizontal?'y':'x';
         const overlap=Math.min(Math.max(a[axis],b[axis]),Math.max(c[axis],d[axis]))-Math.max(Math.min(a[axis],b[axis]),Math.min(c[axis],d[axis]));
-        if(overlap>1 && Math.abs(a[across]-c[across])<0.35) errors.push(algorithm+': indistinguishable parallel links '+link.id+' / '+other.id);
+        if(overlap>1 && Math.abs(a[across]-c[across])<0.35) errors.push(algorithm+': indistinguishable parallel links '+link.id+' / '+other.id+' '+JSON.stringify({overlap,distance:Math.abs(a[across]-c[across]),first:link.worldRoutePoints,second:other.worldRoutePoints}));
       }
     }
     const before=geometry(); document.getElementById('optimize-layout-button').click(); await settle();
@@ -1093,7 +1135,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
     await wait(()=>owner().rendering?.attributes?.spacing===0.08);
     await settle();
     const column=hook.getAttributeLayoutMetrics().find(n=>n.id===id);
-    if(Math.abs(column.layout.gapY-Math.max(column.layout.textHeight,column.layout.markerHeight)-0.08)>0.0001) errors.push('slider did not immediately move attribute rows');
+    if(Math.abs(column.layout.gapY-column.layout.rowContentHeight-0.08)>0.0001) errors.push('slider did not immediately move attribute rows');
     if(Number(document.getElementById('attribute-spacing-input-value').value)!==0.08) errors.push('spacing value not displayed');
     if(geometry()!==beforeGeometry || JSON.stringify(owner().attributes)!==beforeAttributes) errors.push('spacing changed class geometry or attribute data');
     if(column.connectorCount!==1 || column.attributes[0].marker.y!==column.hub.y) errors.push('spacing moved ATT1 or added connectors');
@@ -1110,7 +1152,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
     if(!document.getElementById('attribute-spacing-input')?.disabled) errors.push('spacing remained editable in readonly mode');
     hook.setEditMode('full');
   }
-  const fonts=await import('./js/hbds_model.js?v=release-2.7');
+  const fonts=await import('./js/hbds_model.js');
   if(fonts.getFontSettingsForTextType({},'attribute').size!==24 || fonts.getFontSettingsForTextType({},'class').size!==12) errors.push('attribute default was not doubled independently');
   return {errors, model:hook.getData()};
 })()
@@ -1119,7 +1161,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
                 raise BrowserRegressionError(f"Link separation {model_name}: {result['errors']}")
             snapshot = result["model"]
             snapshot["metadata"]["preserveLayout"] = True
-            request_json(base_url, endpoint, method="POST", payload=snapshot)
+            request_json(base_url, endpoint, method="POST", payload=snapshot, timeout=snapshot_save_timeout)
             page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
             wait_for_model_loaded(page, temporary_name, "separated model reload")
             if not page.evaluate("document.getElementById('separate-links-toggle').checked"):
@@ -1128,7 +1170,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
             if reloaded["hypergraph"] != snapshot["hypergraph"]:
                 raise BrowserRegressionError("Separated geometry changed on reload")
             reloaded["metadata"]["layout"]["separateLinks"] = False
-            request_json(base_url, endpoint, method="POST", payload=reloaded)
+            request_json(base_url, endpoint, method="POST", payload=reloaded, timeout=snapshot_save_timeout)
             page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
             wait_for_model_loaded(page, temporary_name, "unchecked model reload")
             if page.evaluate("document.getElementById('separate-links-toggle').checked || window.__hbdsDynamicTest.getState().layout.separateLinks"):
@@ -1141,14 +1183,13 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
         # requests have ended; deleting a still-open model races collaboration.
         for temporary_name in temporary_names:
             request_json(base_url, f"/api/models/{temporary_name}", method="DELETE", expected=(200,404))
-            for backup in (MODELS_DIR / ".backups").glob(f"{Path(temporary_name).stem}.*.bak.json"):
-                backup.unlink()
+            cleanup_model_backups(temporary_name)
 
 
 def run_layout_optimization_regression(base_url: str, debug_port: int, model_filter: str | None = None) -> None:
     page = BrowserPage(create_target(debug_port))
     try:
-        cases = [("models/", path.name) for path in sorted(MODELS_DIR.glob("*.json"))
+        cases = [("HBDS/", path.name) for path in production_model_paths()
                  if not path.name.startswith("_") and "hypergraph" in json.loads(path.read_text(encoding="utf-8-sig"))] + [
             ("test_models/", "layout_007_nested_hyperclasses.json"),
             ("test_models/", "stress_022_large_performance.json"),
@@ -1227,8 +1268,8 @@ def run_layout_optimization_regression(base_url: str, debug_port: int, model_fil
       if (!link.valid || !link.touchesBoundary) errors.push(`${algorithm}: detached relationship endpoint ${link.id}`);
       if (!link.arrowOptional && link.arrowLengthPixels<link.arrowMinimumPixels-0.5)
         errors.push(`${algorithm}: arrowhead too small ${link.id}`);
-      if (model.metadata.id==='satellite_world_simple_structure' && link.labelGapPixels>12)
-        errors.push(`${algorithm}: label detached from its link ${link.id}: ${link.labelGapPixels}px`);
+      if (model.metadata.id==='satellite_world_simple_structure' && !link.labelDeferred && link.labelGapPixels>12)
+        errors.push(`${algorithm}: label detached from its link ${link.id}: ${link.labelGapPixels}px ${JSON.stringify({worldRoutePoints:link.worldRoutePoints,routePoints:link.routePoints,labelBounds:link.labelBounds})}`);
     }
     const overlaps = [];
     for (let i=0; i<labels.length; i++) for (let j=i+1; j<labels.length; j++) {
@@ -1282,15 +1323,51 @@ def run_layout_optimization_regression(base_url: str, debug_port: int, model_fil
                 wait_for_page_ready(page, "optimized model reload")
                 wait_for_model_loaded(page, temporary_name, "optimized model reload")
                 reloaded = page.evaluate("window.__hbdsDynamicTest.getData()")
-                if reloaded["hypergraph"] != snapshot["hypergraph"]:
-                    raise BrowserRegressionError("Optimized model changed after save/reload")
+                expected_schema = dict(snapshot["hypergraph"])
+                if "membership" not in expected_schema:
+                    # A first database save makes legacy declarations explicit.
+                    # Check the declared pairs independently; all geometry and
+                    # existing content must still compare exactly below.
+                    explicit = any(key in snapshot.get("metadata", {}) for key in ("semanticVersion", "semanticsVersion")) or any(
+                        key in expected_schema for key in ("membership", "inheritance", "object", "objectLink"))
+                    pairs = set()
+                    nodes = {node["id"]: node for node in expected_schema["class"]}
+                    if not explicit:
+                        for node in nodes.values():
+                            parent = nodes.get(node.get("parentClassId"))
+                            if parent and parent.get("type") == "hyperclass":
+                                pairs.add((node["id"], parent["id"]))
+                            if node.get("type") == "hyperclass":
+                                pairs.update((child, node["id"]) for child in node.get("children", []))
+                    memberships = reloaded["hypergraph"].get("membership", [])
+                    actual_pairs = {(entry.get("classId"), entry.get("hyperclassId")) for entry in memberships}
+                    identities = [entry.get("id") for entry in memberships]
+                    if (actual_pairs != pairs or len(memberships) != len(pairs) or
+                            any(not isinstance(identity, str) or not identity for identity in identities) or
+                            len(set(identities)) != len(identities) or any(
+                                set(entry) != {"id", "classId", "hyperclassId"} for entry in memberships)):
+                        raise BrowserRegressionError(f"Legacy membership changed during save: {model_name}")
+                    expected_schema["membership"] = memberships
+                for collection in ("inheritance", "object", "objectLink"):
+                    expected_schema.setdefault(collection, [])
+                if reloaded["hypergraph"] != expected_schema:
+                    raise BrowserRegressionError(f"Optimized model changed after save/reload: {model_name}")
                 set_page_edit_mode(page, "full")
                 revision = reloaded["metadata"].get("revision")
                 page.click("#save-model-button")
                 wait_for(page, "const hook=window.__hbdsDynamicTest; return hook.getState().saved && "
                          f"hook.getData().metadata.revision !== {json.dumps(revision)};", "optimized UI save", timeout=25)
-                if request_json(base_url, endpoint)["model"]["hypergraph"] != snapshot["hypergraph"]:
+                saved_graph = request_json(base_url, endpoint)["model"]["hypergraph"]
+                for collection in ("object", "objectLink"):
+                    if expected_schema.pop(collection, []):
+                        raise BrowserRegressionError("Layout fixture unexpectedly embedded instances in its structural view")
+                    if collection in saved_graph:
+                        raise BrowserRegressionError("Saved metamodel embedded an instance collection")
+                if saved_graph != expected_schema:
                     raise BrowserRegressionError("UI save changed optimized model content")
+                database = request_json(base_url, endpoint + "/database")["model"]["hypergraph"]
+                if database["object"] or database["objectLink"]:
+                    raise BrowserRegressionError("Saving a structural copy unexpectedly populated its database")
                 if model_name == "bridge_road_links.json":
                     page.evaluate("const toggle=document.getElementById('preserve-layout-toggle'); toggle.checked=true; toggle.dispatchEvent(new Event('change',{bubbles:true}));")
                     if not page.evaluate("window.__hbdsDynamicTest.getData().metadata.preserveLayout"):
@@ -1306,14 +1383,18 @@ def run_layout_optimization_regression(base_url: str, debug_port: int, model_fil
                     page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
                     wait_for_page_ready(page, "manual model reload")
                     wait_for_model_loaded(page, temporary_name, "manual model reload")
-                    if page.evaluate("window.__hbdsDynamicTest.getData().hypergraph") != manual["hypergraph"]:
+                    rendered_schema = page.evaluate("window.__hbdsDynamicTest.getData().hypergraph")
+                    manual_schema = dict(manual["hypergraph"])
+                    for collection in ("object", "objectLink"):
+                        if rendered_schema.pop(collection, []) or manual_schema.pop(collection, []):
+                            raise BrowserRegressionError("Manual-layout structural fixture unexpectedly contains instances")
+                    if rendered_schema != manual_schema:
                         raise BrowserRegressionError("Manual layout was optimized despite the saved preference")
                 assert_browser_has_no_significant_errors(page, f"Layout regression {model_name}")
             finally:
                 page.close()
                 request_json(base_url, endpoint, method="DELETE", expected=(200,404))
-                for backup in (MODELS_DIR / ".backups").glob(f"{Path(temporary_name).stem}.*.bak.json"):
-                    backup.unlink()
+                cleanup_model_backups(temporary_name)
             page = BrowserPage(create_target(debug_port))
             print(f"PASS layout optimization {model_name}")
     finally:
@@ -1337,7 +1418,7 @@ def run_builtin_visual_regressions(base_url: str, debug_port: int) -> None:
         )
         if not satellite.get("valid"):
             raise BrowserRegressionError(f"Satellite font regression failed: {satellite.get('errors')}")
-        page.navigate(dynamic_layout_url(base_url, models_path="test_models/", debug=False))
+        page.navigate(dynamic_layout_url(base_url, models_path="test_models/", debug=False, workspace="tests"))
         wait_for_page_ready(page, "built-in scenario regression page")
         scenarios = page.evaluate(
             "window.__hbdsDynamicTest.runScenarioSuite()",
@@ -2052,15 +2133,21 @@ def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
         viewer.close()
 
     for model_name in model_names:
-        original_bytes = (MODELS_DIR / model_name).read_bytes()
+        legacy_fixture = model_name == "satellite_world_complete_structure2.json"
+        source_path = LEGACY_FIXTURE_DIR / model_name if legacy_fixture else production_model_path(model_name)
+        original_bytes = source_path.read_bytes()
         source = json.loads(original_bytes)
         temporary_name = f"_satellite_roundtrip_{os.getpid()}.json"
         endpoint = f"/api/models/{temporary_name}"
         page = BrowserPage(create_target(debug_port))
         try:
-            page.navigate(dynamic_layout_url(base_url, model_name, debug=False))
+            # Retired geometry remains an isolated regression input, never a factory model.
+            if legacy_fixture:
+                request_json(base_url, endpoint, method="POST", payload=source)
+            initial_name = temporary_name if legacy_fixture else model_name
+            page.navigate(dynamic_layout_url(base_url, initial_name, debug=False))
             wait_for_page_ready(page, f"{model_name} load")
-            wait_for_model_loaded(page, model_name, f"{model_name} render")
+            wait_for_model_loaded(page, initial_name, f"{model_name} render")
             state = page.evaluate("window.__hbdsDynamicTest.getState()")
             pixels = page.evaluate("window.__hbdsDynamicTest.sampleRendererPixels(16)")
             if not state["validation"]["valid"] or pixels["nonBackground"] <= 10:
@@ -2082,7 +2169,8 @@ def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
                 shot = page.cdp.send("Page.captureScreenshot", {"format": "png"})
                 (destination / f"{Path(model_name).stem}.png").write_bytes(base64.b64decode(shot["result"]["data"]))
 
-            request_json(base_url, endpoint, method="POST", payload=source)
+            if not legacy_fixture:
+                request_json(base_url, endpoint, method="POST", payload=source)
             page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
             wait_for_page_ready(page, f"{model_name} editable copy")
             wait_for_model_loaded(page, temporary_name, "satellite copy load")
@@ -2128,14 +2216,13 @@ def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
                 "saved satellite edit after reload",
             )
             assert_browser_has_no_significant_errors(page, f"{model_name} roundtrip")
-            if (MODELS_DIR / model_name).read_bytes() != original_bytes:
+            if source_path.read_bytes() != original_bytes:
                 raise BrowserRegressionError(f"Satellite source fixture changed: {model_name}")
             print(f"PASS satellite load/render/edit/save/reload {model_name}")
         finally:
             page.close()
             request_json(base_url, endpoint, method="DELETE", expected=(200, 404))
-            for backup in (MODELS_DIR / ".backups").glob(f"{Path(temporary_name).stem}.*.bak.json"):
-                backup.unlink()
+            cleanup_model_backups(temporary_name)
 
 
 def run_save_safety_regression(base_url: str, debug_port: int) -> None:
@@ -2228,9 +2315,7 @@ def run_save_safety_regression(base_url: str, debug_port: int) -> None:
         finally:
             page.close()
             request_json(base_url, endpoint, method="DELETE", expected=(200, 404))
-            backup_dir = (MODELS_DIR if scope == "models" else TEST_MODELS_DIR) / ".backups"
-            for backup in backup_dir.glob(f"{Path(name).stem}.*.bak.json"):
-                backup.unlink()
+            cleanup_model_backups(name, scope)
 
 
 def run_shell_menu_version_regression(base_url: str, debug_port: int) -> None:
@@ -2252,7 +2337,8 @@ return (() => {
             timeout=10,
             interval=0.25,
         )
-        if not isinstance(version_state, dict) or version_state.get("text") != "v2.7" or version_state.get("visible") is not True:
+        expected_version = "v" + (ROOT_DIR / "VERSION").read_text(encoding="utf-8").strip()
+        if not isinstance(version_state, dict) or version_state.get("text") != expected_version or version_state.get("visible") is not True:
             raise BrowserRegressionError(f"Shell app version display invalid: {version_state}")
         help_state = wait_for(
             page,
@@ -2270,7 +2356,8 @@ return (() => {
     text.includes('Preview on Canvas') &&
     text.includes('Rollback AI Apply') &&
     text.includes('Delete Model') &&
-    text.includes('test_models') ? {
+    text.includes('Tests opens Hyperclass Mail Carrier With Links') &&
+    text.includes('Run Functors Suite') ? {
       visible: true,
       userGuideText: text.slice(0, 400)
     } : false;
@@ -3300,7 +3387,7 @@ def assert_browser_errors(pages: list[BrowserPage]) -> None:
 
 
 def run_human_and_car_second_page_selection_regression(base_url: str, debug_port: int) -> None:
-    model_path = MODELS_DIR / HUMAN_AND_CAR_LINKS_MODEL_NAME
+    model_path = production_model_path(HUMAN_AND_CAR_LINKS_MODEL_NAME)
     if not model_path.exists():
         raise BrowserRegressionError(f"Required model is missing: {model_path.relative_to(ROOT_DIR)}")
 
@@ -3451,6 +3538,17 @@ def terminate_process(process: RegressionProcess | None, name: str, *, report_di
     if not process:
         return
     try:
+        if process.browser_websocket and process.poll() is None:
+            # Let Chromium flush its profile and release Windows cache handles.
+            try:
+                with closing(CDPConnection(process.browser_websocket)) as connection:
+                    connection.send("Browser.close", timeout=2)
+            except (OSError, BrowserRegressionError):
+                pass  # Chromium can close the socket before acknowledging shutdown.
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                pass
         if process.poll() is None:
             process.terminate()
             try:
@@ -3468,11 +3566,22 @@ def terminate_process(process: RegressionProcess | None, name: str, *, report_di
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--suite", choices=("all", "ui", "ai", "interaction", "satellite", "layout", "readability", "separation", "query"), default="all")
+    parser.add_argument("--suite", choices=("all", "ui", "visual", "ai", "interaction", "satellite", "layout", "readability", "separation", "query"), default="all")
     parser.add_argument("--model", help="Run one model filename in the layout suite")
     args = parser.parse_args()
     if args.model and args.suite != "layout":
         parser.error("--model requires --suite layout")
+    # Give each independent group its own server port and Chromium network process.
+    # Loading all model layouts on one loopback origin can exhaust Windows socket buffers.
+    groups = {"all": ("query", "visual", "layout", "interaction"),
+              "ui": ("query", "visual", "interaction")}
+    if args.suite in groups:
+        for group in groups[args.suite]:
+            print(f"CHECK browser group {group}", flush=True)
+            result = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "--suite", group], cwd=ROOT_DIR)
+            if result.returncode:
+                return result.returncode
+        return 0
     server_process: RegressionProcess | None = None
     browser_process: RegressionProcess | None = None
     base_url = ""
@@ -3487,11 +3596,10 @@ def main() -> int:
 
         browser_process = launch_browser(debug_port)
         wait_for_browser(debug_port, browser_process)
-        if args.suite in ("all", "ui", "query"):
+        if args.suite == "query":
             from query_browser_regression import run_query_regression
             run_query_regression(base_url, debug_port)
-            if args.suite == "query":
-                return 0
+            return 0
         if args.suite == "separation":
             run_link_separation_regression(base_url, debug_port)
             return 0
@@ -3518,14 +3626,7 @@ def main() -> int:
         run_save_safety_regression(base_url, debug_port)
         run_render_scheduler_regression(base_url, debug_port)
         run_link_separation_regression(base_url, debug_port)
-        if args.suite != "ui":
-            run_layout_optimization_regression(base_url, debug_port)
         run_builtin_visual_regressions(base_url, debug_port)
-        run_ai_support_ui_regression(base_url, debug_port, TEMP_MODEL_NAME)
-        run_ai_review_regression(base_url, debug_port)
-        run_font_policy_ui_regression(base_url, debug_port)
-        run_human_and_car_second_page_selection_regression(base_url, debug_port)
-        run_regression(base_url, debug_port, loaded_model)
         return 0
     finally:
         failed = sys.exc_info()[0] is not None

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "quick": {"stages": ["quick"], "purpose": "Offline contracts, registered HBDS snapshots, syntax, functor behavior and helper tests"},
+    "full": {"stages": ["quick", "full"], "purpose": "Quick plus actual servers, concurrent clients and real browsers"},
+    "release": {"stages": ["quick", "full", "release"], "purpose": "Full plus native installer, portable package and prior-version upgrade"}
+  },
+  "suites": ["all", "functors", "collaboration", "packaging", "framework"],
+  "requiredReleaseArchitectures": ["x64", "arm64"],
+  "policy": {
+    "productionInputs": "Exact retained HBDS registry and all committed registered assets; no flat models discovery or empty-inventory pass",
+    "unsupportedFunctors": "Visible baseline; rejection success never counts as implemented behavior",
+    "missingPrerequisite": "incomplete and nonzero",
+    "requiredSkippedCase": "incomplete and nonzero",
+    "sourceChangedDuringRun": "incomplete and nonzero",
+    "manualAcceptance": "Windows 10 and publishing review require separate explicit evidence"
+  }
+}

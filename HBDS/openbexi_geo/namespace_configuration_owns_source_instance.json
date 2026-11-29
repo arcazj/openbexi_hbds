@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_sources:obgeo_namespace:obgeo_source",
+  "classLinkId": "obgeo_link_sources",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_sources",
+      "id": "obgeo_ol_sources_earthquake_earthquake_source_input",
+      "sourceObjectId": "obgeo_obj_earthquake",
+      "targetObjectId": "obgeo_obj_earthquake_source_input"
+    },
+    {
+      "classLinkId": "obgeo_link_sources",
+      "id": "obgeo_ol_sources_volcano_volcano_source_input",
+      "sourceObjectId": "obgeo_obj_volcano",
+      "targetObjectId": "obgeo_obj_volcano_source_input"
+    }
+  ]
+}

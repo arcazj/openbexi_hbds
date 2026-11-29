@@ -1,0 +1,452 @@
+{
+  "metadata": {
+    "name": "Hyperclasse Link Human And Car",
+    "purpose": "Reference HBDS model for Hyperclasse Link Human And Car.",
+    "regressionTags": [
+      "model",
+      "hyperclasse",
+      "link",
+      "human",
+      "car",
+      "links",
+      "hyperclass"
+    ],
+    "sceneSettings": {
+      "background": "#eef2f6",
+      "ambient": 0,
+      "front": 0,
+      "sources": [
+        {
+          "intensity": 1,
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          }
+        },
+        {
+          "intensity": 0.6,
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          }
+        }
+      ]
+    },
+    "layout": {
+      "algorithm": "radial",
+      "fit": {
+        "padding": 1.18,
+        "fitHeightDistance": 10.4131,
+        "fitWidthDistance": 11.5371,
+        "distance": 12.832,
+        "diagramWidth": 14.1075,
+        "diagramHeight": 8.23,
+        "diagramDepth": 0.13,
+        "radius": 8.1666,
+        "center": {
+          "x": -1.5771,
+          "y": 0.0116,
+          "z": 0.065
+        },
+        "cameraAspect": 1.5472,
+        "cameraFov": 50,
+        "mode": "userView",
+        "savedView": true,
+        "subjectCount": 4
+      }
+    },
+    "font": {
+      "size": 34,
+      "family": "Arial, sans-serif",
+      "bold": false,
+      "italic": false,
+      "underline": false,
+      "classSize": null,
+      "hyperclassSize": null,
+      "attributeSize": 25,
+      "linkSize": null
+    },
+    "preserveLayout": false,
+    "semanticVersion": 1
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "hyperclasse_link_human_and_car_3",
+        "name": "Car",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Make",
+            "id": "hyperclasse_link_human_and_car_3_attr_001"
+          },
+          {
+            "name": "Model",
+            "id": "hyperclasse_link_human_and_car_3_attr_002"
+          },
+          {
+            "name": "Year",
+            "id": "hyperclasse_link_human_and_car_3_attr_003"
+          },
+          {
+            "name": "VIN",
+            "id": "hyperclasse_link_human_and_car_3_attr_004"
+          },
+          {
+            "name": "Color",
+            "id": "hyperclasse_link_human_and_car_3_attr_005"
+          },
+          {
+            "name": "Mileage",
+            "id": "hyperclasse_link_human_and_car_3_attr_006"
+          },
+          {
+            "name": "Engine type",
+            "id": "hyperclasse_link_human_and_car_3_attr_007"
+          },
+          {
+            "name": "Fuel type",
+            "id": "hyperclasse_link_human_and_car_3_attr_008"
+          },
+          {
+            "name": "Transmission",
+            "id": "hyperclasse_link_human_and_car_3_attr_009"
+          },
+          {
+            "name": "License plate",
+            "id": "hyperclasse_link_human_and_car_3_attr_010"
+          }
+        ],
+        "position": {
+          "x": 5,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 2.2,
+          "height": 2.5
+        },
+        "rendering": {
+          "class": {
+            "color": "#00BFFF",
+            "material": "metallic",
+            "borderColor": "#000080",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "hyperclasse_link_human_and_car_100",
+        "name": "Human",
+        "type": "hyperclass",
+        "attributes": [
+          {
+            "name": "Last name",
+            "id": "hyperclasse_link_human_and_car_100_attr_001"
+          },
+          {
+            "name": "First name",
+            "id": "hyperclasse_link_human_and_car_100_attr_002"
+          },
+          {
+            "name": "Middle name",
+            "id": "hyperclasse_link_human_and_car_100_attr_003"
+          },
+          {
+            "name": "Age",
+            "id": "hyperclasse_link_human_and_car_100_attr_004"
+          },
+          {
+            "name": "Weight",
+            "id": "hyperclasse_link_human_and_car_100_attr_005"
+          },
+          {
+            "name": "Height",
+            "id": "hyperclasse_link_human_and_car_100_attr_006"
+          },
+          {
+            "name": "Sex",
+            "id": "hyperclasse_link_human_and_car_100_attr_007"
+          },
+          {
+            "name": "Date of birth",
+            "id": "hyperclasse_link_human_and_car_100_attr_008"
+          },
+          {
+            "name": "Place of birth",
+            "id": "hyperclasse_link_human_and_car_100_attr_009"
+          },
+          {
+            "name": "Nationality",
+            "id": "hyperclasse_link_human_and_car_100_attr_010"
+          },
+          {
+            "name": "Marital status",
+            "id": "hyperclasse_link_human_and_car_100_attr_011"
+          },
+          {
+            "name": "Occupation",
+            "id": "hyperclasse_link_human_and_car_100_attr_012"
+          },
+          {
+            "name": "Education level",
+            "id": "hyperclasse_link_human_and_car_100_attr_013"
+          },
+          {
+            "name": "Address",
+            "id": "hyperclasse_link_human_and_car_100_attr_014"
+          },
+          {
+            "name": "Phone number",
+            "id": "hyperclasse_link_human_and_car_100_attr_015"
+          },
+          {
+            "name": "Email",
+            "id": "hyperclasse_link_human_and_car_100_attr_016"
+          },
+          {
+            "name": "Beard Style",
+            "id": "hyperclasse_link_human_and_car_1_attr_001"
+          },
+          {
+            "name": "Voice Pitch",
+            "id": "hyperclasse_link_human_and_car_1_attr_002"
+          },
+          {
+            "name": "Shoulder-to-Hip Ratio",
+            "id": "hyperclasse_link_human_and_car_1_attr_003"
+          },
+          {
+            "name": "Favorite Sport",
+            "id": "hyperclasse_link_human_and_car_1_attr_004"
+          },
+          {
+            "name": "Typical Tie Knot",
+            "id": "hyperclasse_link_human_and_car_1_attr_005"
+          },
+          {
+            "name": "Former family name",
+            "id": "hyperclasse_link_human_and_car_2_attr_001"
+          },
+          {
+            "name": "Hip-to-Waist Ratio",
+            "id": "hyperclasse_link_human_and_car_2_attr_002"
+          },
+          {
+            "name": "Hairstyle",
+            "id": "hyperclasse_link_human_and_car_2_attr_003"
+          },
+          {
+            "name": "Zodiac Sign",
+            "id": "hyperclasse_link_human_and_car_2_attr_004"
+          },
+          {
+            "name": "Preferred Handbag Style",
+            "id": "hyperclasse_link_human_and_car_2_attr_005"
+          }
+        ],
+        "position": {
+          "x": -5,
+          "y": 6.123233995736766e-16,
+          "z": 0
+        },
+        "size": {
+          "width": 5.215000000000001,
+          "height": 8.23
+        },
+        "rendering": {
+          "class": {
+            "color": "#ECECEC",
+            "material": "metallic",
+            "borderColor": "#333333",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "checkboxMaterial": "metallic",
+            "shape": "square",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            }
+          },
+          "connections": {
+            "lineColor": "#555555",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        },
+        "children": [
+          "hyperclasse_link_human_and_car_1",
+          "hyperclasse_link_human_and_car_2"
+        ]
+      },
+      {
+        "id": "hyperclasse_link_human_and_car_1",
+        "name": "Man",
+        "type": "roundedRectangle",
+        "position": {
+          "x": -6.002499999999999,
+          "y": 1.7150000000000012,
+          "z": 0
+        },
+        "size": {
+          "width": 1.8,
+          "height": 3
+        },
+        "rendering": {
+          "class": {
+            "color": "#ADD8E6",
+            "material": "metallic",
+            "borderColor": "#000080",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1
+          },
+          "textColor": "#000000",
+          "attributes": {}
+        },
+        "attributes": [],
+        "parentClassId": "hyperclasse_link_human_and_car_100"
+      },
+      {
+        "id": "hyperclasse_link_human_and_car_2",
+        "name": "Woman",
+        "type": "roundedRectangle",
+        "position": {
+          "x": -6.057499999999999,
+          "y": -2.064999999999999,
+          "z": 0
+        },
+        "size": {
+          "width": 1.8,
+          "height": 3
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFB6C1",
+            "material": "metallic",
+            "borderColor": "#800000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1
+          },
+          "textColor": "#000000",
+          "attributes": {}
+        },
+        "attributes": [],
+        "parentClassId": "hyperclasse_link_human_and_car_100"
+      }
+    ],
+    "link": [
+      {
+        "id": "hyperclasse_link_human_and_car_link_1001",
+        "name": "Owns",
+        "type": "tube",
+        "rendering": {
+          "labelText": "Owns",
+          "orthogonalStyle": "auto",
+          "lineColor": "#3498db",
+          "lineWidth": 0.02,
+          "lineStyle": "dashed",
+          "textColor": "#2980b9",
+          "labelFontSize": 22,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "sourceClassId": "hyperclasse_link_human_and_car_100",
+        "targetClassId": "hyperclasse_link_human_and_car_3",
+        "allowSelfLink": true
+      },
+      {
+        "id": "hyperclasse_link_human_and_car_link_1002",
+        "name": "Drives",
+        "type": "arrow",
+        "rendering": {
+          "labelText": "Drives",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2ecc71",
+          "lineWidth": 0.02,
+          "arrowheadSize": 0.1,
+          "textColor": "#27ae60",
+          "labelFontSize": 22,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "sourceClassId": "hyperclasse_link_human_and_car_100",
+        "targetClassId": "hyperclasse_link_human_and_car_3",
+        "allowSelfLink": true
+      },
+      {
+        "id": "hyperclasse_link_human_and_car_link_1003",
+        "name": "is married to",
+        "type": "bidirectional-arrow",
+        "rendering": {
+          "labelText": "is married to",
+          "orthogonalStyle": "auto",
+          "lineColor": "#e74c3c",
+          "lineWidth": 0.02,
+          "arrowheadSize": 0.1,
+          "textColor": "#c0392b",
+          "labelFontSize": 22,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "sourceClassId": "hyperclasse_link_human_and_car_100",
+        "targetClassId": "hyperclasse_link_human_and_car_100",
+        "allowSelfLink": true
+      },
+      {
+        "id": "hyperclasse_link_human_and_car_link_1004",
+        "name": "is a sibling of",
+        "type": "tube",
+        "rendering": {
+          "labelText": "is a sibling of",
+          "orthogonalStyle": "auto",
+          "lineColor": "#9b59b6",
+          "lineWidth": 0.015,
+          "lineStyle": "dotted",
+          "textColor": "#8e44ad",
+          "labelFontSize": 22,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "sourceClassId": "hyperclasse_link_human_and_car_100",
+        "targetClassId": "hyperclasse_link_human_and_car_100",
+        "allowSelfLink": true
+      }
+    ],
+    "membership": [
+      {
+        "classId": "hyperclasse_link_human_and_car_1",
+        "hyperclassId": "hyperclasse_link_human_and_car_100",
+        "id": "membership:912f6a20723b76638b4e1d91"
+      },
+      {
+        "classId": "hyperclasse_link_human_and_car_2",
+        "hyperclassId": "hyperclasse_link_human_and_car_100",
+        "id": "membership:4a8018b402246e968dcdbcd9"
+      }
+    ],
+    "inheritance": []
+  }
+}

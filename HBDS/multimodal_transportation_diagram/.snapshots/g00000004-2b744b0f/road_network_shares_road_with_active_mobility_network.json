@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_road_active_shares_road:multimodal_transportation_diagram_road_network:multimodal_transportation_diagram_active_mobility_network",
+  "classLinkId": "multimodal_transportation_diagram_link_road_active_shares_road",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

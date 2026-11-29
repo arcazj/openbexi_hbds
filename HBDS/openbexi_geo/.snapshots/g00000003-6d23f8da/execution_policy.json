@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_execution",
+  "classId": "obgeo_execution",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_earthquake_source_input_execution",
+      "name": "earthquake execution",
+      "attributes": {
+        "mode": "once",
+        "resume_on_restart": false
+      }
+    },
+    {
+      "id": "obgeo_obj_volcano_source_input_execution",
+      "name": "volcano execution",
+      "attributes": {
+        "mode": "once",
+        "resume_on_restart": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_listener",
+  "classId": "obgeo_listener",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_java_api",
+      "name": "java_api",
+      "attributes": {
+        "id": "java_api",
+        "type": "http",
+        "owner": "java",
+        "host": "127.0.0.1",
+        "port": 8080
+      }
+    },
+    {
+      "id": "obgeo_obj_python_api",
+      "name": "python_api",
+      "attributes": {
+        "id": "python_api",
+        "type": "http",
+        "owner": "python",
+        "host": "127.0.0.1",
+        "port": 8783
+      }
+    }
+  ]
+}

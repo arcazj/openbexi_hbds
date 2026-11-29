@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_workspace_profiles:obgeo_workspace:obgeo_profile",
+  "classLinkId": "obgeo_link_workspace_profiles",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_workspace_profiles",
+      "id": "obgeo_ol_workspace_profiles_workspace_profile_0",
+      "sourceObjectId": "obgeo_obj_workspace",
+      "targetObjectId": "obgeo_obj_profile_0"
+    }
+  ]
+}

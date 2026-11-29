@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_catalog_dataset:obgeo_catalog:obgeo_dataset",
+  "classLinkId": "obgeo_link_catalog_dataset",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_catalog_dataset",
+      "id": "obgeo_ol_catalog_dataset_catalog_filters_earthquake_catalog_python_geo_workspace_json_earthquake_dataset",
+      "sourceObjectId": "obgeo_obj_catalog_filters_earthquake_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_earthquake_dataset"
+    },
+    {
+      "classLinkId": "obgeo_link_catalog_dataset",
+      "id": "obgeo_ol_catalog_dataset_catalog_filters_volcano_catalog_python_geo_workspace_json_volcano_dataset",
+      "sourceObjectId": "obgeo_obj_catalog_filters_volcano_catalog_python_geo_workspace_json",
+      "targetObjectId": "obgeo_obj_volcano_dataset"
+    }
+  ]
+}

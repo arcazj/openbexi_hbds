@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_bus_bicycle_public_transit:multimodal_transportation_diagram_bus:multimodal_transportation_diagram_bicycle",
+  "classLinkId": "multimodal_transportation_diagram_link_bus_bicycle_public_transit",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

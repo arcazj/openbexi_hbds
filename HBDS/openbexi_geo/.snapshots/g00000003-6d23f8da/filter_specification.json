@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_filter_spec",
+  "hyperclassId": "obgeo_filter_spec",
+  "kind": "hyperclassViewCollection",
+  "storageMode": "inline",
+  "objectIds": [
+    "obgeo_obj_filter_all_all",
+    "obgeo_obj_filter_all_by_mag",
+    "obgeo_obj_filter_all_by_namespace",
+    "obgeo_obj_filter_volcano_all",
+    "obgeo_obj_profile_0_timeline_0_selection_0",
+    "obgeo_obj_profile_0_timeline_0_selection_1",
+    "obgeo_obj_profile_0_timeline_0_selection_2"
+  ]
+}

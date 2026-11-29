@@ -177,7 +177,7 @@ assert.deepEqual(selectObjectIdsByHyperclass(index, 'place'), ['city-a', 'city-b
 assert.equal(JSON.stringify(model), originalModel);
 
 for (const relativePath of [
-  '../models/hbds_semantic_object_layer_example.json',
+  '../tests_and_integration/fixtures/legacy_models/hbds_semantic_object_layer_example.json',
   '../test_models/semantics_035_object_layer_functors_profiles.json'
 ]) {
   const fixtureUrl = new URL(relativePath, import.meta.url);

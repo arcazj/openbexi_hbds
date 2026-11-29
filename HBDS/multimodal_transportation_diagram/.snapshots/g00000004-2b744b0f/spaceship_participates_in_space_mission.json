@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_space_transport_space_mission:multimodal_transportation_diagram_spaceship:multimodal_transportation_diagram_space_mission",
+  "classLinkId": "multimodal_transportation_diagram_link_space_transport_space_mission",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

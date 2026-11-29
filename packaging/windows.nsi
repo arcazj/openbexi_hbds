@@ -10,10 +10,10 @@ Name "OpenBEXI HBDS ${VERSION} (${ARCH})"
 OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\Programs\OpenBEXI HBDS"
 InstallDirRegKey HKCU "Software\OpenBEXI\HBDS" "InstallDir"
-VIProductVersion "${VERSION}.0.0"
+VIProductVersion "${FILE_VERSION}"
 VIAddVersionKey /LANG=1033 "ProductName" "OpenBEXI HBDS"
 VIAddVersionKey /LANG=1033 "ProductVersion" "${VERSION}"
-VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}.0.0"
+VIAddVersionKey /LANG=1033 "FileVersion" "${FILE_VERSION}"
 VIAddVersionKey /LANG=1033 "FileDescription" "OpenBEXI HBDS ${ARCH} Installer (unsigned)"
 VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright 2026 Jean-Christophe Arcaz and contributors"
 !define MUI_ABORTWARNING
@@ -53,6 +53,18 @@ Section "OpenBEXI HBDS" Main
     Abort
   ${EndIf}
   fresh:
+  ; Run trusted new code before the overlay. Archive only checked legacy assets
+  ; inside this installation; never delete or modify the writable user workspace.
+  InitPluginsDir
+  SetOutPath "$PLUGINSDIR\upgrade-runtime"
+  File /r "${PAYLOAD}\runtime\*.*"
+  SetOutPath "$PLUGINSDIR"
+  File /oname=archive-installed-models.py "${PAYLOAD}\packaging\archive_installed_models.py"
+  ExecWait '"$PLUGINSDIR\upgrade-runtime\pythonw.exe" -I -B "$PLUGINSDIR\archive-installed-models.py" --installation-root "$INSTDIR"' $0
+  ${If} $0 != 0
+    MessageBox MB_ICONSTOP "OpenBEXI HBDS could not archive the previous installation's models. Installation stopped before changing application files. Inspect migration_archives under the installation folder."
+    Abort
+  ${EndIf}
   SetOutPath "$INSTDIR"
   File /r "${PAYLOAD}\*.*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"

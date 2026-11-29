@@ -1,7 +1,8 @@
 /* ─────────────────────────────── Imports ─────────────────────────────── */
 import * as THREE from 'three';
-import { fitTextSize } from './hbds_text_metrics.js?v=release-2.7';
-import { getAttributeColumnLayout } from './hbds_layout.js?v=release-2.7';
+import { productionModelPath } from './hbds_structure_registry.js?v=release-2.7.1';
+import { fitTextSize } from './hbds_text_metrics.js?v=release-2.7.1';
+import { getAttributeColumnLayout } from './hbds_layout.js?v=release-2.7.1';
 import {CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 
 const DEFAULT_EMPTY_ICON_PATH = './icons/empty.png';
@@ -145,10 +146,10 @@ export const Loader = {
         }
     },
 
-    /** Fetch `/models/<modelName>.json`; fall back to built-in “Human”. */
+    /** Fetch the production metamodel; fall back to the built-in Human example. */
     async load(modelName) {
         try {
-            const res = await fetch(`./models/${modelName}.json`);
+            const res = await fetch(`./${productionModelPath(modelName)}`);
             if (!res.ok) throw new Error(`Model not found: ${modelName}`);
             return await res.json();
         } catch (err) {
@@ -920,9 +921,12 @@ export function attachAttributesToMesh(classMesh, attributes, options = {}) {
     const column = getAttributeColumnLayout(size, attributes.length, attrCfg, hub.position);
     const {gapY, startY, markerX:colX, labelX, z} = column;
     classMesh.userData.attributeLayout = column;
+    const list = {mesh:classMesh, column, rows:[], largestFont:0};
+    if (attributes.length) attributeColumns.push(list);
 
     attributes.forEach((attribute, idx) => {
         const attrName = getAttributeDisplayName(attribute, idx);
+        const declaredVisible = attrCfg.visible !== false && attribute?.visible !== false && attribute?.rendering?.visible !== false;
         const y = startY - idx * gapY;
 
         const marker = new THREE.Mesh(
@@ -930,6 +934,7 @@ export function attachAttributesToMesh(classMesh, attributes, options = {}) {
             createAttributeMarkerMaterial(attrCfg)
         );
         marker.name = 'attribute-marker';
+        marker.visible = declaredVisible;
         marker.userData.attributeName = attrName;
         marker.userData.attributeIndex = idx;
         marker.userData.attributeShape = attrCfg.shape;
@@ -952,6 +957,7 @@ export function attachAttributesToMesh(classMesh, attributes, options = {}) {
                 })
             );
             line.name = 'attribute-connector';
+            line.visible = declaredVisible;
             line.userData.attributeIndex = idx;
             line.userData.attributeName = attrName;
             line.raycast = () => {};
@@ -962,16 +968,21 @@ export function attachAttributesToMesh(classMesh, attributes, options = {}) {
         const aDiv = document.createElement('div');
         const fontSettings = resolveLabelFontSettings(getAttributeFontSettings(attribute) ?? attrCfg.font, modelFont);
         aDiv.className = 'label attribute-label';
+        if (attribute?.id != null) aDiv.dataset.attributeId = attribute.id;
         aDiv.style.color = textColor;
         applyLabelFontSettings(aDiv, fontSettings);
         aDiv.style.lineHeight = '1.05';
         aDiv.style.whiteSpace = 'nowrap';
-        aDiv.textContent = attrName;
+        const attrText = document.createElement('span');
+        attrText.textContent = attrName;
+        aDiv.append(attrText);
         const aLbl = new CSS2DObject(aDiv);
+        aLbl.visible = declaredVisible;
         aLbl.position.set(labelX, y, z);
         aLbl.center.set(0, 0.5);
         aLbl.userData = {
             labelKind: 'attribute',
+            attributeId: attribute?.id,
             text: attrName,
             attributeIndex: idx,
             gapY,
@@ -981,7 +992,23 @@ export function attachAttributesToMesh(classMesh, attributes, options = {}) {
         };
         classMesh.add(aLbl);
         labels.push(aLbl);
+        list.rows.push({label:aLbl, marker});
+        list.largestFont = Math.max(list.largestFont, getConfiguredLabelSize(aLbl,24));
     });
+}
+
+export function updateTitleQueryAction(label) {
+    const hyperclass = label.dataset.hyperclass === 'true';
+    const enabled = document.body?.classList.contains(hyperclass ? 'hbds-browse-hyperclasses' : 'hbds-browse-classes');
+    if (enabled && label.dataset.classId) {
+        label.tabIndex = 0;
+        label.setAttribute('role', 'button');
+        label.setAttribute('aria-label', (hyperclass ? 'Show direct member classes of ' : 'Show objects of ') + label.dataset.class);
+    } else {
+        label.removeAttribute('tabindex');
+        label.removeAttribute('role');
+        label.removeAttribute('aria-label');
+    }
 }
 
 export function createIconTitleLabel(classData, options = {}) {
@@ -994,7 +1021,9 @@ export function createIconTitleLabel(classData, options = {}) {
         { bold: true, ...(options.modelFont ?? classData?.modelFont) });
     label.className = options.className ?? 'label class-label';
     label.setAttribute('data-class', name);
+    if (classData?.id != null) label.dataset.classId = classData.id;
     label.setAttribute('data-hyperclass', options.isHyperclass ? 'true' : 'false');
+    updateTitleQueryAction(label);
     label.style.color = options.textColor ?? '#000000';
     applyLabelFontSettings(label, fontSettings);
     label.style.maxWidth = `${maxTextWidth}px`;
@@ -1397,7 +1426,7 @@ function isPathLike(value) {
     return /^(?:\.{0,2}\/|\/|https?:|data:)/i.test(value) || value.includes('/');
 }
 
-function getAttributeDisplayName(attribute, index) {
+export function getAttributeDisplayName(attribute, index) {
     if (typeof attribute === 'string') return attribute;
     if (typeof attribute === 'number' || typeof attribute === 'boolean') return String(attribute);
     if (!attribute || typeof attribute !== 'object') return `attribute${index + 1}`;
@@ -1413,12 +1442,14 @@ function getAttributeFontSettings(attribute) {
  * @param {THREE.Camera} camera - The scene camera.
  */
 const labels = []; // Store all labels for easy access
+const attributeColumns = [];
 let lastSizingCamera = null;
 let lastSizingRenderer = null;
 let labelFontSizeRefreshScheduled = false;
 
 export function clearLabelRegistry() {
     labels.length = 0;
+    attributeColumns.length = 0;
     labelFontSizeRefreshScheduled = false;
 }
 
@@ -1441,6 +1472,21 @@ export function updateLabelFontSizes(camera, renderer) {
     const cameraPos = new THREE.Vector3();
     camera.getWorldPosition(cameraPos);
     const viewportHeight = Math.max(1, renderer?.domElement?.clientHeight ?? globalThis.innerHeight ?? 800);
+    camera.updateMatrixWorld();
+    for (const {mesh,column,rows,largestFont} of attributeColumns) {
+        mesh.getWorldPosition(tempVec).applyMatrix4(camera.matrixWorldInverse);
+        const pixels = getPixelsPerWorldUnit(camera, -tempVec.z, viewportHeight);
+        // Once the glyphs reach their configured size, keep the list together.
+        // User spacing and marker height still provide their own clearance.
+        column.rowContentHeight = Math.max(column.markerHeight, Math.min(column.textHeight, largestFont*1.25/pixels));
+        const gap = column.rowContentHeight + column.spacing;
+        if (Math.abs(gap-column.gapY)<1e-6) continue;
+        column.gapY = gap;
+        rows.forEach(({label,marker},i)=>{
+            label.position.y = marker.position.y = column.startY-i*column.gapY;
+            label.userData.gapY = column.gapY;
+        });
+    }
 
     labels.forEach(label => {
         if (!label.element) return;
@@ -1471,11 +1517,11 @@ export function updateLabelFontSizes(camera, renderer) {
 
 function getPixelsPerWorldUnit(camera, distance, viewportHeight) {
     if (camera?.isPerspectiveCamera) {
-        const fov = camera.fov * Math.PI / 180;
+        const fov = camera.getEffectiveFOV() * Math.PI / 180;
         return viewportHeight / Math.max(1e-6, 2 * Math.tan(fov / 2) * Math.max(distance, 1e-6));
     }
     if (camera?.isOrthographicCamera) {
-        return viewportHeight / Math.max(1e-6, camera.top - camera.bottom);
+        return viewportHeight * camera.zoom / Math.max(1e-6, camera.top - camera.bottom);
     }
     return 80;
 }

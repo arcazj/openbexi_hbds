@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_rail_transport_rail_network:multimodal_transportation_diagram_tram:multimodal_transportation_diagram_rail_network",
+  "classLinkId": "multimodal_transportation_diagram_link_rail_transport_rail_network",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

@@ -1,23 +1,58 @@
-name: Windows release packages
+name: HBDS qualification and Windows packages
 
 on:
   workflow_dispatch:
+    inputs:
+      previous_x64_url:
+        description: Optional older x64 installer HTTPS URL (otherwise discover a published release)
+        type: string
+      previous_x64_sha256:
+        description: Optional explicit checksum for the older x64 installer
+        type: string
+      previous_arm64_url:
+        description: Optional older ARM64 installer HTTPS URL (otherwise discover a published release)
+        type: string
+      previous_arm64_sha256:
+        description: Optional explicit checksum for the older ARM64 installer
+        type: string
+  pull_request:
   push:
     branches: [master]
-    paths:
-      - VERSION
-      - launcher.py
-      - server.py
-      - packaging/**
-      - scripts/build_windows.py
-      - scripts/windows_package_test.py
-      - .github/workflows/windows-release.yml
+    tags: ['v*']
 
 permissions:
   contents: read
 
 jobs:
+  qualification:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.14']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Install qualification dependencies
+        run: python -m pip install -r tests_and_integration/requirements.txt
+      - name: Qualify registered HBDS data, source, server, browsers and collaboration
+        run: python -X utf8 -B tests_and_integration/scripts/run.py --profile full
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: qualification-source-${{ matrix.python }}
+          path: tests_and_integration/reports/
+          if-no-files-found: error
+          retention-days: 30
   windows:
+    needs: qualification
+    if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix:
@@ -27,20 +62,72 @@ jobs:
           - arch: arm64
             runner: windows-11-arm
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
           architecture: ${{ matrix.arch }}
-      - name: Build installer and portable package
+      - name: Build installer and portable package with committed HBDS snapshots
         run: python -B scripts/build_windows.py --arch ${{ matrix.arch }}
-      - name: Check native install, offline browser, upgrade and uninstall
-        run: python -B scripts/windows_package_test.py --arch ${{ matrix.arch }}
+      - name: Download checksum-verified previous release for upgrade qualification
+        id: previous
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PREVIOUS_URL: ${{ inputs[format('previous_{0}_url', matrix.arch)] }}
+          PREVIOUS_SHA256: ${{ inputs[format('previous_{0}_sha256', matrix.arch)] }}
+        shell: pwsh
+        run: |
+          $downloadArgs = @('-B', 'tests_and_integration/scripts/packaging/download_previous_release.py', '--arch', '${{ matrix.arch }}', '--github-output', $env:GITHUB_OUTPUT)
+          if ($env:PREVIOUS_URL) { $downloadArgs += @('--url', $env:PREVIOUS_URL) }
+          if ($env:PREVIOUS_SHA256) { $downloadArgs += @('--sha256', $env:PREVIOUS_SHA256) }
+          python @downloadArgs
+      - name: Qualify HBDS artifacts, portable, native installation and legacy workspace upgrade
+        if: ${{ !cancelled() }}
+        env:
+          PREVIOUS_INSTALLER: ${{ steps.previous.outputs.previous_installer }}
+          PREVIOUS_VERSION: ${{ steps.previous.outputs.previous_version }}
+        shell: pwsh
+        run: |
+          $qualificationArgs = @('-X', 'utf8', '-B', 'tests_and_integration/scripts/run.py', '--profile', 'release', '--suite', 'packaging', '--arch', '${{ matrix.arch }}', '--allow-install')
+          if ($env:PREVIOUS_INSTALLER) { $qualificationArgs += @('--previous-installer', $env:PREVIOUS_INSTALLER, '--previous-version', $env:PREVIOUS_VERSION) }
+          python @qualificationArgs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: qualification-native-${{ matrix.arch }}
+          path: tests_and_integration/reports/
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: windows-${{ matrix.arch }}
-          path: dist/*
+          path: |
+            dist/*.zip
+            dist/*.exe
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+  release-evidence:
+    needs: [qualification, windows]
+    if: ${{ always() && github.event_name != 'pull_request' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: qualification-*
+          path: tests_and_integration/reports/collected
+      - name: Require matching source and both native architecture reports
+        run: python -B tests_and_integration/scripts/release_gate.py --reports-dir tests_and_integration/reports/collected --commit "${{ github.sha }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: release-qualification-evidence
+          path: tests_and_integration/reports/release-gate.json
+          if-no-files-found: error
+          retention-days: 90

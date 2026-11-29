@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_rail_active_last_mile:multimodal_transportation_diagram_rail_network:multimodal_transportation_diagram_active_mobility_network",
+  "classLinkId": "multimodal_transportation_diagram_link_rail_active_last_mile",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

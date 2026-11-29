@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import urllib.request
 import zipfile
@@ -13,10 +14,42 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NSIS_URL = 'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip'
 NSIS_SHA = 'ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8'
-ROOT_FILES = {'VERSION','server.py','launcher.py','hbds_ai_contract.py','index.html','index_models.html',
+ROOT_FILES = {'VERSION','server.py','launcher.py','hbds_ai_contract.py','hbds_database.py','hbds_queries.py','hbds_typed_graph.py', 'hbds_workspace.py','index.html','index_models.html',
               'test_dynamic_hbds_layout.html','functor_queries.html','license.html','LICENSE.txt',
-              'COMMERCIAL_LICENSE.md','COMMERCIAL_ORDER_FORM.md','THIRD_PARTY_NOTICES.md','README.md','CHANGELOG.md'}
-DIRECTORIES = {'js','css','icons','images','pictures','models','test_models','schemas','LICENSES','openapi_docs','doc'}
+              'COMMERCIAL_LICENSE.md','COMMERCIAL_ORDER_FORM.md','THIRD_PARTY_NOTICES.md','README.md','CHANGELOG.md',
+              'packaging/archive_installed_models.py'}
+DIRECTORIES = {'js','css','icons','images','pictures','HBDS','test_models','schemas','LICENSES','openapi_docs','doc'}
+
+def payload_files(root=ROOT):
+    """Select source assets plus only the committed, registered database snapshot."""
+    if str(root) not in sys.path: sys.path.insert(0, str(root))
+    from hbds_database import DatabaseStore, registered_assets
+    if not DatabaseStore(root).list_structures():
+        raise ValueError('No registered HBDS package structures')
+    candidates = None
+    try:
+        top = subprocess.check_output(['git','rev-parse','--show-toplevel'],cwd=root,text=True,stderr=subprocess.DEVNULL).strip()
+        if Path(top).resolve() == root.resolve():
+            candidates = subprocess.check_output(['git','ls-files','-co','--exclude-standard'],cwd=root,text=True).splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    if candidates is None:
+        candidates = list(ROOT_FILES) + [p.relative_to(root).as_posix() for d in DIRECTORIES - {'HBDS'} for p in (root/d).rglob('*') if p.is_file()]
+    paths = set()
+    for value in candidates:
+        relative = Path(value)
+        if not relative.parts or relative.parts[0] == 'HBDS': continue
+        if not (value in ROOT_FILES or relative.parts[0] in DIRECTORIES): continue
+        if {'.backups','__pycache__','.git'} & set(relative.parts) or relative.suffix.lower() == '.pdf': continue
+        file = root/relative
+        if file.is_file() and not file.is_symlink(): paths.add(file)
+    assets = registered_assets(root)
+    if not assets: raise ValueError('No registered HBDS package assets')
+    for asset in assets:
+        if not asset.is_file() or asset.is_symlink():
+            raise ValueError('Missing or unsafe registered HBDS package asset: ' + str(asset))
+    paths.update(assets)
+    return sorted(paths)
 
 def fetch(url, expected, cache):
     path = cache / url.split('/')[-1]
@@ -31,8 +64,15 @@ def unpack(path, destination):
         for item in archive.infolist(): (destination / item.filename).resolve().relative_to(destination.resolve())
         archive.extractall(destination)
 
+def windows_file_version(version):
+    parts = version.split('.')
+    if len(parts) not in (2, 3) or any(not p.isascii() or not p.isdecimal() or int(p) > 65535 for p in parts):
+        raise ValueError(f'Invalid Windows release version: {version}')
+    return '.'.join(parts + ['0'] * (4 - len(parts)))
+
 def build(arch, compiler, cache, output):
     version = (ROOT/'VERSION').read_text().strip()
+    file_version = windows_file_version(version)
     runtime = json.loads((ROOT/'packaging/python-runtimes.json').read_text())[arch]
     source = fetch(runtime['url'], runtime['sha256'], cache)
     build_root = (ROOT/'build').resolve()
@@ -42,17 +82,12 @@ def build(arch, compiler, cache, output):
         stage.relative_to(build_root)
         payload = stage/'app'
         payload.mkdir()
-        paths = subprocess.check_output(['git','ls-files','-co','--exclude-standard'], cwd=ROOT, text=True).splitlines()
-        for value in sorted(set(paths)):
-            relative = Path(value)
-            if not (value in ROOT_FILES or relative.parts[0] in DIRECTORIES): continue
-            if '.backups' in relative.parts or '__pycache__' in relative.parts or relative.suffix.lower() == '.pdf': continue
-            file = ROOT/relative
-            if not file.is_file(): continue
+        for file in payload_files():
+            relative = file.relative_to(ROOT)
             target = payload/relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target)
-        for required in ('VERSION','launcher.py','LICENSE.txt','js/vendor/three/build/three.module.js',
+        for required in ('VERSION','launcher.py','hbds_database.py','hbds_queries.py','hbds_typed_graph.py', 'hbds_workspace.py','HBDS/structures_manifest.json','LICENSE.txt','js/vendor/three/build/three.module.js',
                          'js/vendor/three/build/three.core.js','js/vendor/swagger-ui-dist/swagger-ui-bundle.js'):
             if not (payload/required).is_file(): raise RuntimeError('Missing required package file: '+required)
         unpack(source, payload/'runtime')
@@ -74,7 +109,7 @@ def build(arch, compiler, cache, output):
         lines = ['Delete "$INSTDIR\\'+str(file.relative_to(payload)).replace('/','\\')+'"' for file in files]
         lines += ['RMDir "$INSTDIR\\'+str(file.relative_to(payload)).replace('/','\\')+'"' for file in directories]
         uninstall.write_text('\n'.join(lines)+'\n',encoding='utf-8')
-        subprocess.run([str(compiler),'/V2',f'/DVERSION={version}',f'/DARCH={arch}',f'/DPAYLOAD={payload}',
+        subprocess.run([str(compiler),'/V2',f'/DVERSION={version}',f'/DFILE_VERSION={file_version}',f'/DARCH={arch}',f'/DPAYLOAD={payload}',
                         f'/DOUTPUT={output/(basename+"-setup.exe")}',f'/DUNINSTALL_FILES={uninstall}',
                         str(ROOT/'packaging/windows.nsi')],check=True)
         print(f'Built {basename}: installer and portable ZIP',flush=True)

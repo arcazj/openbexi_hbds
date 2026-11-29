@@ -1,0 +1,301 @@
+{
+  "metadata": {
+    "name": "Human And Car Links",
+    "purpose": "Explore household membership, private car ownership, and actual drivers of each individual vehicle.",
+    "regressionTags": [
+      "model",
+      "human",
+      "car",
+      "links"
+    ],
+    "sceneSettings": {
+      "background": "#eef2f6",
+      "ambient": 0,
+      "front": 0,
+      "sources": [
+        {
+          "intensity": 1,
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          }
+        },
+        {
+          "intensity": 0.6,
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          }
+        }
+      ]
+    },
+    "layout": {
+      "algorithm": "grid",
+      "fit": {
+        "padding": 1.28
+      }
+    },
+    "font": {
+      "size": 18,
+      "family": "Arial, sans-serif",
+      "bold": false,
+      "italic": false,
+      "underline": false
+    },
+    "preserveLayout": false,
+    "semanticVersion": 1
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "human_and_car_links_1",
+        "name": "Human",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Last name",
+            "id": "human_and_car_links_1_attr_001"
+          },
+          {
+            "name": "First name",
+            "id": "human_and_car_links_1_attr_002"
+          },
+          {
+            "name": "Age",
+            "id": "human_and_car_links_1_attr_003",
+            "type": "integer",
+            "description": "Age in completed years on 2026-11-26, the reference date of this sample."
+          },
+          {
+            "name": "Occupation",
+            "id": "human_and_car_links_1_attr_004",
+            "description": "Primary activity on the reference date, including education and paid work."
+          }
+        ],
+        "position": {
+          "x": 20,
+          "y": 5,
+          "z": 0
+        },
+        "size": {
+          "width": 1.2,
+          "height": 2.2
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFD700",
+            "borderColor": "#000080",
+            "cornerRadius": 0.1
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000",
+          "font": {
+            "size": 32
+          }
+        }
+      },
+      {
+        "id": "human_and_car_links_2",
+        "name": "Car",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "name": "Make",
+            "id": "human_and_car_links_2_attr_001"
+          },
+          {
+            "name": "Model",
+            "id": "human_and_car_links_2_attr_002"
+          },
+          {
+            "name": "VIN",
+            "id": "human_and_car_links_2_attr_003"
+          }
+        ],
+        "position": {
+          "x": 24,
+          "y": 5,
+          "z": 0
+        },
+        "size": {
+          "width": 1.2,
+          "height": 2.2
+        },
+        "rendering": {
+          "class": {
+            "color": "#00BFFF",
+            "borderColor": "#000080",
+            "cornerRadius": 0.1
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000",
+          "font": {
+            "size": 38
+          }
+        }
+      },
+      {
+        "id": "human_and_car_links_3",
+        "name": "Household",
+        "type": "roundedRectangle",
+        "attributes": [
+          {
+            "id": "human_and_car_links_3_attr_001",
+            "name": "Name",
+            "type": "string",
+            "description": "Household display name."
+          },
+          {
+            "id": "human_and_car_links_3_attr_002",
+            "name": "Address",
+            "type": "string",
+            "description": "Residence on the reference date."
+          }
+        ],
+        "position": {
+          "x": 17.1,
+          "y": 8.15,
+          "z": 0
+        },
+        "size": {
+          "width": 1.85,
+          "height": 1.6
+        },
+        "rendering": {
+          "class": {
+            "color": "#B3DDBF",
+            "borderColor": "#38634C",
+            "cornerRadius": 0.1
+          },
+          "attributes": {
+            "checkboxColor": "#A9A9A9",
+            "size": {
+              "width": 0.1,
+              "height": 0.1
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000",
+          "font": {
+            "size": 24
+          }
+        },
+        "description": "People sharing one household on 26 November 2026. Each household has its own identity and residence."
+      }
+    ],
+    "link": [
+      {
+        "sourceClassId": "human_and_car_links_1",
+        "targetClassId": "human_and_car_links_2",
+        "rendering": {
+          "labelText": "drive",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.5,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 22,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.43,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8
+        },
+        "id": "human_and_car_links_link_1_to_2_001",
+        "allowSelfLink": true,
+        "name": "drive"
+      },
+      {
+        "sourceClassId": "human_and_car_links_1",
+        "targetClassId": "human_and_car_links_2",
+        "rendering": {
+          "labelText": "own",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.5,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 22,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.58,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8
+        },
+        "id": "human_and_car_links_link_1_to_2_002",
+        "allowSelfLink": true,
+        "name": "own"
+      },
+      {
+        "sourceClassId": "human_and_car_links_3",
+        "targetClassId": "human_and_car_links_1",
+        "rendering": {
+          "labelText": "has member",
+          "orthogonalStyle": "auto",
+          "lineColor": "#426B50",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.5,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 22,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.53,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8
+        },
+        "id": "human_and_car_links_link_3_to_1_001",
+        "allowSelfLink": false,
+        "name": "has member",
+        "description": "A resident belongs to this household on the reference date. Read in reverse as lives in."
+      }
+    ],
+    "membership": [],
+    "inheritance": []
+  }
+}

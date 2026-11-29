@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_active_mobility_network",
+  "classId": "multimodal_transportation_diagram_active_mobility_network",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": []
+}

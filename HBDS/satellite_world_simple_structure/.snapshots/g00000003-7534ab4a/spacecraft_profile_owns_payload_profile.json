@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "satellite_world_simple_structure",
+  "collectionId": "satellite_world_simple_structure_link_profile_payload:satellite_world_simple_structure_profile:satellite_world_simple_structure_payload",
+  "classLinkId": "satellite_world_simple_structure_link_profile_payload",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

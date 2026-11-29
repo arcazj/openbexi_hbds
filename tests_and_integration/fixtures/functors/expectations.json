@@ -1,0 +1,38 @@
+{
+  "basis": "Independent identity tables for structural.json, informed by CH10.2 pp.8-12,27-29,33,49-50 and CH10.4 pp.8-12. No expected result is computed by the production evaluator.",
+  "operations": [
+    {"name":"ATT","family":"attributes","inputType":"class","outputType":"classAttribute","ids":["a","b"],"expectedIds":["@legacy:/hypergraph/class/3/attributes/2","aa","aa2","ba"]},
+    {"name":"ATTOF","family":"attributes","inputType":"classAttribute","outputType":"class","ids":["aa","aa2","ba"],"expectedIds":["a","b"]},
+    {"name":"HATT","family":"attributes","inputType":"hyperclass","outputType":"hyperattribute","ids":["h","h2"],"expectedIds":["h2a","ha"]},
+    {"name":"HATTOF","family":"attributes","inputType":"hyperattribute","outputType":"hyperclass","ids":["ha","h2a"],"expectedIds":["h","h2"]},
+    {"name":"PSC","family":"relationships","inputType":"class","outputType":"classLink","ids":["a","b"],"expectedIds":["ab","ab2","ba-link","self"],"direction":"forward"},
+    {"name":"NSC","family":"relationships","inputType":"class","outputType":"classLink","ids":["a","b"],"expectedIds":["ab","ab2","ba-link","self"],"direction":"forward"},
+    {"name":"INI","family":"relationships","inputType":"classLink","outputType":"class","ids":["ab","ab2","ba-link"],"expectedIds":["a","b"]},
+    {"name":"FIN","family":"relationships","inputType":"classLink","outputType":"class","ids":["ab","ab2","ba-link"],"expectedIds":["a","b"]},
+    {"name":"INV","family":"relationships","inputType":"classLink","outputType":"classLink","ids":["ab","ab2"],"expectedIds":["ab","ab2"],"direction":"reverse"},
+    {"name":"HPSC","family":"relationships","inputType":"hyperclass","outputType":"hyperlink","ids":["h","h2"],"expectedIds":["hback","hh","hh2","hself"],"direction":"forward"},
+    {"name":"HNSC","family":"relationships","inputType":"hyperclass","outputType":"hyperlink","ids":["h","h2"],"expectedIds":["hback","hh","hh2","hself"],"direction":"forward"},
+    {"name":"HINI","family":"relationships","inputType":"hyperlink","outputType":"hyperclass","ids":["hh","hback"],"expectedIds":["h","h2"]},
+    {"name":"HFIN","family":"relationships","inputType":"hyperlink","outputType":"hyperclass","ids":["hh","hback"],"expectedIds":["h","h2"]},
+    {"name":"HINV","family":"relationships","inputType":"hyperlink","outputType":"hyperlink","ids":["hh","hback"],"expectedIds":["hback","hh"],"direction":"reverse"},
+    {"name":"COUPLE","family":"relationships","inputType":"class","outputType":"classLink","ids":["a","b"],"expectedIds":["ab","ab2"],"direction":"forward"},
+    {"name":"CONT","family":"containment","inputType":"hyperclass","outputType":"class","ids":["h","inner"],"expectedIds":["a","b","shared"]},
+    {"name":"CONTN","family":"containment","inputType":"hyperclass","outputType":"class","ids":["h","inner"],"expectedIds":["a","b","deep","shared"]},
+    {"name":"CONTOF","family":"containment","inputType":"class","outputType":"hyperclass","ids":["a","shared"],"expectedIds":["h","inner"]},
+    {"name":"HCONT","family":"containment","inputType":"hyperclass","outputType":"hyperclass","ids":["h","h2"],"expectedIds":["inner"]},
+    {"name":"HCONTOF","family":"containment","inputType":"hyperclass","outputType":"hyperclass","ids":["inner","h2"],"expectedIds":["h"]},
+    {"name":"CARD","family":"composition","inputType":"class","outputType":"scalar","ids":["a","b","c"],"value":3}
+  ],
+  "singletons": {
+    "ATT":["@legacy:/hypergraph/class/3/attributes/2","aa","aa2"],"ATTOF":["a"],"HATT":["ha"],"HATTOF":["h"],
+    "PSC":["ab","ab2","self"],"NSC":["ba-link","self"],"INI":["a"],"FIN":["b"],"INV":["ab"],
+    "HPSC":["hh","hh2","hself"],"HNSC":["hback","hself"],"HINI":["h"],"HFIN":["h2"],"HINV":["hh"],
+    "COUPLE":["ab","ab2"],"CONT":["a","shared"],"CONTN":["a","b","deep","shared"],"CONTOF":["h"],"HCONT":["inner"],"HCONTOF":["h"],"CARD":1
+  },
+  "allInputs": {
+    "ATT":["@legacy:/hypergraph/class/3/attributes/2","aa","aa2","ba"],"ATTOF":["a","b"],"HATT":["h2a","ha"],"HATTOF":["h","h2"],
+    "PSC":["ab","ab2","ba-link","self"],"NSC":["ab","ab2","ba-link","self"],"INI":["a","b"],"FIN":["a","b"],"INV":["ab","ab2","ba-link","self"],
+    "HPSC":["hback","hh","hh2","hself"],"HNSC":["hback","hh","hh2","hself"],"HINI":["h","h2"],"HFIN":["h","h2"],"HINV":["hback","hh","hh2","hself"],
+    "COUPLE":["ab","ab2"],"CONT":["a","b","shared"],"CONTN":["a","b","deep","shared"],"CONTOF":["h","inner"],"HCONT":["inner"],"HCONTOF":["h"],"CARD":5
+  }
+}

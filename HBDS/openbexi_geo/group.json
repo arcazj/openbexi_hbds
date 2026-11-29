@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_group",
+  "classId": "obgeo_group",
+  "kind": "objectCollection",
+  "storageMode": "inline",
+  "objects": [
+    {
+      "id": "obgeo_obj_group_admin",
+      "name": "Administrators",
+      "attributes": {
+        "id": "group_admin",
+        "name": "Administrators"
+      }
+    },
+    {
+      "id": "obgeo_obj_group_guest",
+      "name": "Guests",
+      "attributes": {
+        "id": "group_guest",
+        "name": "Guests"
+      }
+    }
+  ]
+}

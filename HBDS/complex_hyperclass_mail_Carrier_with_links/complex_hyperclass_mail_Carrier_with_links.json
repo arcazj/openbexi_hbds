@@ -1,0 +1,2520 @@
+{
+  "metadata": {
+    "name": "Complex Hyperclass Mail Carrier With Links",
+    "purpose": "Reference HBDS model for Complex Hyperclass Mail Carrier With Links.",
+    "regressionTags": [
+      "model",
+      "complex",
+      "hyperclass",
+      "mail",
+      "carrier",
+      "links"
+    ],
+    "sceneSettings": {
+      "background": "#eef2f6",
+      "ambient": 0,
+      "front": 0,
+      "sources": [
+        {
+          "intensity": 1,
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          }
+        },
+        {
+          "intensity": 0.6,
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          }
+        }
+      ]
+    },
+    "layout": {
+      "algorithm": "grid"
+    },
+    "font": {
+      "size": 18,
+      "family": "Arial, sans-serif",
+      "bold": false,
+      "italic": false,
+      "underline": false
+    },
+    "preserveLayout": false,
+    "semanticVersion": 1
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_1",
+        "name": "Carrier Assignment",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Employee ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_1_attr_003"
+          },
+          {
+            "name": "Shift",
+            "id": "complex_hyperclass_mail_carrier_with_links_1_attr_007"
+          },
+          {
+            "name": "Certification level",
+            "id": "complex_hyperclass_mail_carrier_with_links_1_attr_008"
+          }
+        ],
+        "position": {
+          "x": -14.097500000000004,
+          "y": 0.03999999999999915,
+          "z": 0
+        },
+        "size": {
+          "width": 3.2,
+          "height": 2.1500000000000004
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_2",
+        "name": "Person",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Last name",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_001"
+          },
+          {
+            "name": "First name",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_002"
+          },
+          {
+            "name": "Address",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_003"
+          },
+          {
+            "name": "Phone number",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_004"
+          },
+          {
+            "name": "Email",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_005"
+          },
+          {
+            "name": "Preferred delivery method",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_006"
+          },
+          {
+            "name": "Delivery instructions",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_007"
+          },
+          {
+            "name": "Identity verification status",
+            "id": "complex_hyperclass_mail_carrier_with_links_2_attr_008"
+          }
+        ],
+        "position": {
+          "x": -3.962500000000004,
+          "y": 0.03999999999999915,
+          "z": 0
+        },
+        "size": {
+          "width": 3.2,
+          "height": 1.83
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_3",
+        "name": "Mail",
+        "type": "hyperclass",
+        "attributes": [
+          {
+            "name": "Mail ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_001"
+          },
+          {
+            "name": "Sent date",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_002"
+          },
+          {
+            "name": "Received date",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_003"
+          },
+          {
+            "name": "Status",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_004"
+          },
+          {
+            "name": "Weight",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_005"
+          },
+          {
+            "name": "Priority",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_006"
+          },
+          {
+            "name": "Tracking code",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_007"
+          },
+          {
+            "name": "Service level",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_008"
+          },
+          {
+            "name": "Postage amount",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_009"
+          },
+          {
+            "name": "Declared value",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_010"
+          },
+          {
+            "name": "Delivery deadline",
+            "id": "complex_hyperclass_mail_carrier_with_links_3_attr_011"
+          }
+        ],
+        "children": [
+          "complex_hyperclass_mail_carrier_with_links_4",
+          "complex_hyperclass_mail_carrier_with_links_5"
+        ],
+        "position": {
+          "x": 9.499999999999996,
+          "y": 9.315,
+          "z": 0
+        },
+        "size": {
+          "width": 11.540000000000001,
+          "height": 5.8100000000000005
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_4",
+        "name": "Letter",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Format",
+            "id": "complex_hyperclass_mail_carrier_with_links_4_attr_001"
+          },
+          {
+            "name": "Stamp",
+            "id": "complex_hyperclass_mail_carrier_with_links_4_attr_002"
+          },
+          {
+            "name": "Sender address",
+            "id": "complex_hyperclass_mail_carrier_with_links_4_attr_003"
+          },
+          {
+            "name": "Recipient address",
+            "id": "complex_hyperclass_mail_carrier_with_links_4_attr_004"
+          },
+          {
+            "name": "Envelope type",
+            "id": "complex_hyperclass_mail_carrier_with_links_4_attr_005"
+          },
+          {
+            "name": "Confidential flag",
+            "id": "complex_hyperclass_mail_carrier_with_links_4_attr_006"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "position": {
+          "x": 11.417499999999997,
+          "y": 10.444999999999999,
+          "z": 0
+        },
+        "size": {
+          "width": 2.1,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_5",
+        "name": "Package",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Dimensions",
+            "id": "complex_hyperclass_mail_carrier_with_links_5_attr_001"
+          },
+          {
+            "name": "Contents",
+            "id": "complex_hyperclass_mail_carrier_with_links_5_attr_002"
+          },
+          {
+            "name": "Fragile",
+            "id": "complex_hyperclass_mail_carrier_with_links_5_attr_003"
+          },
+          {
+            "name": "Insurance",
+            "id": "complex_hyperclass_mail_carrier_with_links_5_attr_004"
+          },
+          {
+            "name": "Signature required",
+            "id": "complex_hyperclass_mail_carrier_with_links_5_attr_005"
+          },
+          {
+            "name": "Hazardous material flag",
+            "id": "complex_hyperclass_mail_carrier_with_links_5_attr_006"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "position": {
+          "x": 5.607499999999996,
+          "y": 7.874999999999999,
+          "z": 0
+        },
+        "size": {
+          "width": 2.1,
+          "height": 1.83
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_6",
+        "name": "Mail Registration",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Registration ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_6_attr_001"
+          },
+          {
+            "name": "Chain of custody",
+            "id": "complex_hyperclass_mail_carrier_with_links_6_attr_002"
+          },
+          {
+            "name": "Signature status",
+            "id": "complex_hyperclass_mail_carrier_with_links_6_attr_003"
+          },
+          {
+            "name": "Proof of delivery",
+            "id": "complex_hyperclass_mail_carrier_with_links_6_attr_004"
+          },
+          {
+            "name": "Security handling code",
+            "id": "complex_hyperclass_mail_carrier_with_links_6_attr_005"
+          }
+        ],
+        "position": {
+          "x": 20,
+          "y": 12,
+          "z": 0
+        },
+        "size": {
+          "width": 2.4,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_7",
+        "name": "Express Service Commitment",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Express ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_7_attr_001"
+          },
+          {
+            "name": "Guaranteed delivery date",
+            "id": "complex_hyperclass_mail_carrier_with_links_7_attr_002"
+          },
+          {
+            "name": "Cutoff time",
+            "id": "complex_hyperclass_mail_carrier_with_links_7_attr_003"
+          },
+          {
+            "name": "Expedited fee",
+            "id": "complex_hyperclass_mail_carrier_with_links_7_attr_004"
+          },
+          {
+            "name": "Delivery exception",
+            "id": "complex_hyperclass_mail_carrier_with_links_7_attr_005"
+          }
+        ],
+        "position": {
+          "x": 20,
+          "y": 6,
+          "z": 0
+        },
+        "size": {
+          "width": 2.4,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_8",
+        "name": "Postal Operations",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "complex_hyperclass_mail_carrier_with_links_9",
+          "complex_hyperclass_mail_carrier_with_links_10",
+          "complex_hyperclass_mail_carrier_with_links_11",
+          "complex_hyperclass_mail_carrier_with_links_12"
+        ],
+        "position": {
+          "x": 9.527499999999996,
+          "y": 0.03999999999999915,
+          "z": 0
+        },
+        "size": {
+          "width": 11.215,
+          "height": 5.890000000000001
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_9",
+        "name": "Route",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Route ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_9_attr_001"
+          },
+          {
+            "name": "Route name",
+            "id": "complex_hyperclass_mail_carrier_with_links_9_attr_002"
+          },
+          {
+            "name": "Coverage area",
+            "id": "complex_hyperclass_mail_carrier_with_links_9_attr_003"
+          },
+          {
+            "name": "Stop count",
+            "id": "complex_hyperclass_mail_carrier_with_links_9_attr_004"
+          },
+          {
+            "name": "Estimated duration",
+            "id": "complex_hyperclass_mail_carrier_with_links_9_attr_005"
+          },
+          {
+            "name": "Distance",
+            "id": "complex_hyperclass_mail_carrier_with_links_9_attr_006"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "position": {
+          "x": 5.759999999999996,
+          "y": -1.4400000000000008,
+          "z": 0
+        },
+        "size": {
+          "width": 2.2,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_10",
+        "name": "Sorting Task",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Task ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_001"
+          },
+          {
+            "name": "Sort code",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_002"
+          },
+          {
+            "name": "Destination bin",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_003"
+          },
+          {
+            "name": "Machine ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_004"
+          },
+          {
+            "name": "Operator",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_005"
+          },
+          {
+            "name": "Start time",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_006"
+          },
+          {
+            "name": "End time",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_007"
+          },
+          {
+            "name": "Error count",
+            "id": "complex_hyperclass_mail_carrier_with_links_10_attr_008"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "position": {
+          "x": 11.324999999999996,
+          "y": -1.4400000000000008,
+          "z": 0
+        },
+        "size": {
+          "width": 2.4,
+          "height": 1.83
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_11",
+        "name": "Delivery Attempt",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Attempt ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_001"
+          },
+          {
+            "name": "Attempt date",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_002"
+          },
+          {
+            "name": "Attempt time",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_003"
+          },
+          {
+            "name": "Result",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_004"
+          },
+          {
+            "name": "Reason code",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_005"
+          },
+          {
+            "name": "GPS location",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_006"
+          },
+          {
+            "name": "Photo evidence",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_007"
+          },
+          {
+            "name": "Customer note",
+            "id": "complex_hyperclass_mail_carrier_with_links_11_attr_008"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "position": {
+          "x": 5.8699999999999966,
+          "y": 1.1699999999999995,
+          "z": 0
+        },
+        "size": {
+          "width": 2.6,
+          "height": 1.83
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_12",
+        "name": "Delivery Exception",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Exception ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_001"
+          },
+          {
+            "name": "Exception type",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_002"
+          },
+          {
+            "name": "Description",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_003"
+          },
+          {
+            "name": "Detected time",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_004"
+          },
+          {
+            "name": "Resolution status",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_005"
+          },
+          {
+            "name": "Responsible team",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_006"
+          },
+          {
+            "name": "Customer notified",
+            "id": "complex_hyperclass_mail_carrier_with_links_12_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "position": {
+          "x": 11.269999999999996,
+          "y": 1.1699999999999995,
+          "z": 0
+        },
+        "size": {
+          "width": 2.7,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_13",
+        "name": "Facilities",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "complex_hyperclass_mail_carrier_with_links_14",
+          "complex_hyperclass_mail_carrier_with_links_15",
+          "complex_hyperclass_mail_carrier_with_links_16"
+        ],
+        "position": {
+          "x": -3.715000000000004,
+          "y": 9.315,
+          "z": 0
+        },
+        "size": {
+          "width": 5.94,
+          "height": 8.260000000000002
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_14",
+        "name": "Post Office",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Office ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_001"
+          },
+          {
+            "name": "Name",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_002"
+          },
+          {
+            "name": "Address",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_003"
+          },
+          {
+            "name": "Manager",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_004"
+          },
+          {
+            "name": "Phone number",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_005"
+          },
+          {
+            "name": "Opening hours",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_006"
+          },
+          {
+            "name": "Service counters",
+            "id": "complex_hyperclass_mail_carrier_with_links_14_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "position": {
+          "x": -4.620000000000004,
+          "y": 9.14,
+          "z": 0
+        },
+        "size": {
+          "width": 2.4,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_15",
+        "name": "Sorting Center",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Center ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_001"
+          },
+          {
+            "name": "Name",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_002"
+          },
+          {
+            "name": "Location",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_003"
+          },
+          {
+            "name": "Throughput per hour",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_004"
+          },
+          {
+            "name": "Machine count",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_005"
+          },
+          {
+            "name": "Dock count",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_006"
+          },
+          {
+            "name": "Operating shift",
+            "id": "complex_hyperclass_mail_carrier_with_links_15_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "position": {
+          "x": -4.702500000000003,
+          "y": 6.61,
+          "z": 0
+        },
+        "size": {
+          "width": 2.6,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_16",
+        "name": "Parcel Locker",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Locker ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_001"
+          },
+          {
+            "name": "Location",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_002"
+          },
+          {
+            "name": "Compartment count",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_003"
+          },
+          {
+            "name": "Available compartments",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_004"
+          },
+          {
+            "name": "Access code",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_005"
+          },
+          {
+            "name": "Temperature control",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_006"
+          },
+          {
+            "name": "Pickup deadline",
+            "id": "complex_hyperclass_mail_carrier_with_links_16_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "position": {
+          "x": -4.785000000000004,
+          "y": 11.67,
+          "z": 0
+        },
+        "size": {
+          "width": 2.5,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_17",
+        "name": "Transportation",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "complex_hyperclass_mail_carrier_with_links_18",
+          "complex_hyperclass_mail_carrier_with_links_19",
+          "complex_hyperclass_mail_carrier_with_links_20"
+        ],
+        "position": {
+          "x": -14.125000000000004,
+          "y": -9.275000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 5.82,
+          "height": 8.340000000000002
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_18",
+        "name": "Delivery Vehicle",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Vehicle ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_001"
+          },
+          {
+            "name": "License plate",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_002"
+          },
+          {
+            "name": "Vehicle type",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_003"
+          },
+          {
+            "name": "Capacity",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_004"
+          },
+          {
+            "name": "Fuel type",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_005"
+          },
+          {
+            "name": "Mileage",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_006"
+          },
+          {
+            "name": "Inspection date",
+            "id": "complex_hyperclass_mail_carrier_with_links_18_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "position": {
+          "x": -15.030000000000005,
+          "y": -6.920000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 2.7,
+          "height": 1.83
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_19",
+        "name": "Dispatch Plan",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Plan ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_19_attr_001"
+          },
+          {
+            "name": "Dispatch date",
+            "id": "complex_hyperclass_mail_carrier_with_links_19_attr_002"
+          },
+          {
+            "name": "Departure time",
+            "id": "complex_hyperclass_mail_carrier_with_links_19_attr_005"
+          },
+          {
+            "name": "Return time",
+            "id": "complex_hyperclass_mail_carrier_with_links_19_attr_006"
+          },
+          {
+            "name": "Load manifest",
+            "id": "complex_hyperclass_mail_carrier_with_links_19_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "position": {
+          "x": -15.085000000000004,
+          "y": -9.490000000000002,
+          "z": 0
+        },
+        "size": {
+          "width": 2.6,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_20",
+        "name": "Load Manifest",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Manifest ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_001"
+          },
+          {
+            "name": "Mail count",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_002"
+          },
+          {
+            "name": "Package count",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_003"
+          },
+          {
+            "name": "Total weight",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_004"
+          },
+          {
+            "name": "Route ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_005"
+          },
+          {
+            "name": "Vehicle ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_006"
+          },
+          {
+            "name": "Sealed status",
+            "id": "complex_hyperclass_mail_carrier_with_links_20_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "position": {
+          "x": -14.947500000000005,
+          "y": -12.020000000000003,
+          "z": 0
+        },
+        "size": {
+          "width": 2.6,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_21",
+        "name": "Delivery Events",
+        "type": "hyperclass",
+        "attributes": [],
+        "children": [
+          "complex_hyperclass_mail_carrier_with_links_22",
+          "complex_hyperclass_mail_carrier_with_links_23",
+          "complex_hyperclass_mail_carrier_with_links_24"
+        ],
+        "position": {
+          "x": -13.960000000000004,
+          "y": 9.315,
+          "z": 0
+        },
+        "size": {
+          "width": 6.0200000000000005,
+          "height": 8.260000000000002
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "metallic",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.12,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_22",
+        "name": "Tracking Event",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Event ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_22_attr_001"
+          },
+          {
+            "name": "Timestamp",
+            "id": "complex_hyperclass_mail_carrier_with_links_22_attr_002"
+          },
+          {
+            "name": "Location",
+            "id": "complex_hyperclass_mail_carrier_with_links_22_attr_003"
+          },
+          {
+            "name": "Event type",
+            "id": "complex_hyperclass_mail_carrier_with_links_22_attr_004"
+          },
+          {
+            "name": "Status message",
+            "id": "complex_hyperclass_mail_carrier_with_links_22_attr_005"
+          },
+          {
+            "name": "Recorded by",
+            "id": "complex_hyperclass_mail_carrier_with_links_22_attr_006"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "position": {
+          "x": -14.810000000000008,
+          "y": 6.61,
+          "z": 0
+        },
+        "size": {
+          "width": 2.7,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_23",
+        "name": "Proof of Delivery",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Proof ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_001"
+          },
+          {
+            "name": "Recipient name",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_002"
+          },
+          {
+            "name": "Signature image",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_003"
+          },
+          {
+            "name": "Delivery photo",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_004"
+          },
+          {
+            "name": "Delivery timestamp",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_005"
+          },
+          {
+            "name": "GPS location",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_006"
+          },
+          {
+            "name": "Carrier ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_23_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "position": {
+          "x": -14.920000000000007,
+          "y": 9.14,
+          "z": 0
+        },
+        "size": {
+          "width": 2.8,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_24",
+        "name": "Notification",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Notification ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_001"
+          },
+          {
+            "name": "Channel",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_002"
+          },
+          {
+            "name": "Recipient contact",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_003"
+          },
+          {
+            "name": "Message template",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_004"
+          },
+          {
+            "name": "Sent timestamp",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_005"
+          },
+          {
+            "name": "Delivery status",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_006"
+          },
+          {
+            "name": "Retry count",
+            "id": "complex_hyperclass_mail_carrier_with_links_24_attr_007"
+          }
+        ],
+        "parentClassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "position": {
+          "x": -14.892500000000007,
+          "y": 11.67,
+          "z": 0
+        },
+        "size": {
+          "width": 2.6,
+          "height": 1.75
+        },
+        "rendering": {
+          "class": {
+            "color": "#FFFFFF",
+            "material": "flat",
+            "borderColor": "#000000",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.2
+          },
+          "attributes": {
+            "checkboxColor": "#FFFFFF",
+            "checkboxMaterial": "flat",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            },
+            "font": {
+              "size": 14
+            }
+          },
+          "connections": {
+            "lineColor": "#000000",
+            "lineWidth": 0.01
+          },
+          "textColor": "#000000"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_fleet_operations_summary",
+        "name": "Fleet Operations Summary",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Transport network ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_17_attr_001"
+          },
+          {
+            "name": "Fleet size",
+            "id": "complex_hyperclass_mail_carrier_with_links_17_attr_002"
+          },
+          {
+            "name": "Fuel policy",
+            "id": "complex_hyperclass_mail_carrier_with_links_17_attr_003"
+          },
+          {
+            "name": "Maintenance status",
+            "id": "complex_hyperclass_mail_carrier_with_links_17_attr_004"
+          },
+          {
+            "name": "Dispatch region",
+            "id": "complex_hyperclass_mail_carrier_with_links_17_attr_005"
+          },
+          {
+            "name": "Daily mileage",
+            "id": "complex_hyperclass_mail_carrier_with_links_17_attr_006"
+          }
+        ],
+        "position": {
+          "x": 25,
+          "y": 14,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_postal_operations_summary",
+        "name": "Postal Operations Summary",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Operation ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_001"
+          },
+          {
+            "name": "Operating region",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_002"
+          },
+          {
+            "name": "Service window",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_003"
+          },
+          {
+            "name": "Daily volume",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_004"
+          },
+          {
+            "name": "Staff count",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_005"
+          },
+          {
+            "name": "SLA target",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_006"
+          },
+          {
+            "name": "Exception count",
+            "id": "complex_hyperclass_mail_carrier_with_links_8_attr_007"
+          }
+        ],
+        "position": {
+          "x": 34,
+          "y": 14,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_facility_network",
+        "name": "Facility Network",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Facility network ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_13_attr_001"
+          },
+          {
+            "name": "Region",
+            "id": "complex_hyperclass_mail_carrier_with_links_13_attr_002"
+          },
+          {
+            "name": "Operating hours",
+            "id": "complex_hyperclass_mail_carrier_with_links_13_attr_003"
+          },
+          {
+            "name": "Capacity",
+            "id": "complex_hyperclass_mail_carrier_with_links_13_attr_004"
+          },
+          {
+            "name": "Staffing level",
+            "id": "complex_hyperclass_mail_carrier_with_links_13_attr_005"
+          },
+          {
+            "name": "Automation level",
+            "id": "complex_hyperclass_mail_carrier_with_links_13_attr_006"
+          }
+        ],
+        "position": {
+          "x": 25,
+          "y": 8,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_tracking_summary",
+        "name": "Tracking Summary",
+        "type": "class",
+        "attributes": [
+          {
+            "name": "Event group ID",
+            "id": "complex_hyperclass_mail_carrier_with_links_21_attr_001"
+          },
+          {
+            "name": "Tracking code",
+            "id": "complex_hyperclass_mail_carrier_with_links_21_attr_002"
+          },
+          {
+            "name": "Current status",
+            "id": "complex_hyperclass_mail_carrier_with_links_21_attr_003"
+          },
+          {
+            "name": "Last updated",
+            "id": "complex_hyperclass_mail_carrier_with_links_21_attr_004"
+          },
+          {
+            "name": "Event count",
+            "id": "complex_hyperclass_mail_carrier_with_links_21_attr_005"
+          },
+          {
+            "name": "Exception flag",
+            "id": "complex_hyperclass_mail_carrier_with_links_21_attr_006"
+          }
+        ],
+        "position": {
+          "x": 34,
+          "y": 8,
+          "z": 0
+        },
+        "size": {
+          "width": 4.6,
+          "height": 2.8
+        }
+      }
+    ],
+    "link": [
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "labelText": "delivers",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.42,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -6.174999952465296,
+              "y": 7.937499976158143,
+              "z": 0
+            },
+            {
+              "x": -0.17499995246529565,
+              "y": 7.937499976158143,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_1_to_3_001",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_2",
+        "rendering": {
+          "labelText": "is received by",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.42,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -0.17499995246529565,
+              "y": 7.937499976158143,
+              "z": 0
+            },
+            {
+              "x": 5.825000047534704,
+              "y": 7.937499976158143,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_3_to_2_002",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_2",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "labelText": "sends",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": -0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.58,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 5.825000047534704,
+              "y": 7.937499976158143,
+              "z": 0
+            },
+            {
+              "x": -0.17499995246529565,
+              "y": 7.937499976158143,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_2_to_3_003",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_14",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_1",
+        "rendering": {
+          "labelText": "hosts assignment",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.45,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_14_to_1_004",
+        "allowSelfLink": true,
+        "name": "hosts assignment"
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_9",
+        "rendering": {
+          "labelText": "is assigned to",
+          "orthogonalStyle": "auto",
+          "lineColor": "#6a1b9a",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#3b0a57",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -6.174999952465296,
+              "y": 4.268750000000001,
+              "z": 0
+            },
+            {
+              "x": -2.3499999406188725,
+              "y": 4.268750000000001,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_1_to_9_005",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_9",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_11",
+        "rendering": {
+          "labelText": "contains stops for",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_9_to_11_006",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_15",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_10",
+        "rendering": {
+          "labelText": "performs",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_15_to_10_007",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_10",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "labelText": "sorts",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.44,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_10_to_3_008",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_18",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_1",
+        "rendering": {
+          "labelText": "is used by",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ef6c00",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#4a2500",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.55,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 7.250000023618341,
+              "y": 6.46875,
+              "z": 0
+            },
+            {
+              "x": -6.174999952465296,
+              "y": 6.46875,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_18_to_1_009",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_19",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_18",
+        "rendering": {
+          "labelText": "assigns",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.52,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_19_to_18_010",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_19",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_9",
+        "rendering": {
+          "labelText": "assigns",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.48,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 8.750000071451067,
+              "y": 0.40000002384185873,
+              "z": 0
+            },
+            {
+              "x": -2.3499999406188725,
+              "y": 0.40000002384185873,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_19_to_9_011",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_20",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "labelText": "contains",
+          "orthogonalStyle": "auto",
+          "lineColor": "#6a1b9a",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#3b0a57",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.45,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 7.250000023618341,
+              "y": 3.131249952316285,
+              "z": 0
+            },
+            {
+              "x": -0.17499995246529565,
+              "y": 3.131249952316285,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_20_to_3_012",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_22",
+        "rendering": {
+          "labelText": "generates",
+          "orthogonalStyle": "auto",
+          "lineColor": "#000000",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#000000",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_3_to_22_013",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_11",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_23",
+        "rendering": {
+          "labelText": "produces",
+          "orthogonalStyle": "auto",
+          "lineColor": "#2e7d32",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0b3d02",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.55,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": []
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_11_to_23_014",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_12",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_24",
+        "rendering": {
+          "labelText": "triggers",
+          "orthogonalStyle": "auto",
+          "lineColor": "#ef6c00",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#4a2500",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.52,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 0.3500000356882804,
+              "y": -6.6250000357627865,
+              "z": 0
+            },
+            {
+              "x": -2.1649999585002657,
+              "y": -6.6250000357627865,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_12_to_24_015",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_24",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_2",
+        "rendering": {
+          "labelText": "notifies",
+          "orthogonalStyle": "auto",
+          "lineColor": "#1a237e",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#0d1321",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": 1.8300000445172193,
+              "y": -9.575,
+              "z": 0
+            },
+            {
+              "x": 1.8300000445172193,
+              "y": 10.337499976158142,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_24_to_2_016",
+        "allowSelfLink": true
+      },
+      {
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_16",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_2",
+        "rendering": {
+          "labelText": "is used by",
+          "orthogonalStyle": "auto",
+          "lineColor": "#6a1b9a",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0.35,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelFontSize": 14,
+          "labelColor": "#3b0a57",
+          "labelBackgroundColor": "rgba(255,255,255,0.95)",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "routePoints": [
+            {
+              "x": -2.4624999644234773,
+              "y": 0.7249999284744266,
+              "z": 0
+            },
+            {
+              "x": -2.4624999644234773,
+              "y": 10.337499976158142,
+              "z": 0
+            }
+          ]
+        },
+        "id": "complex_hyperclass_mail_carrier_with_links_link_16_to_2_017",
+        "allowSelfLink": true
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_1_2",
+        "name": "held by",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_2",
+        "rendering": {
+          "labelText": "held by"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_supervisor",
+        "name": "supervised by",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_2",
+        "rendering": {
+          "labelText": "supervised by"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_6_3",
+        "name": "applies to",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_6",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "labelText": "applies to"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_7_3",
+        "name": "applies to",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_7",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "labelText": "applies to"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_fleet_operations_summary_17",
+        "name": "covers",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_fleet_operations_summary",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "rendering": {
+          "labelText": "covers"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_postal_operations_summary_8",
+        "name": "covers",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_postal_operations_summary",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "rendering": {
+          "labelText": "covers"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_facility_network_13",
+        "name": "covers",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_facility_network",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "rendering": {
+          "labelText": "covers"
+        }
+      },
+      {
+        "id": "complex_hyperclass_mail_carrier_with_links_link_tracking_summary_21",
+        "name": "covers",
+        "sourceClassId": "complex_hyperclass_mail_carrier_with_links_tracking_summary",
+        "targetClassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "rendering": {
+          "labelText": "covers"
+        }
+      }
+    ],
+    "membership": [
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_10",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "id": "membership:380a94adb39582512b048eeb"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_11",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "id": "membership:95e01821fd8272ce58bf6590"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_12",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "id": "membership:973cbdd55686489fe97d24ae"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_14",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "id": "membership:1f44bb5a81e95b462997cf6c"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_15",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "id": "membership:8c637d59471876ab615caca7"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_16",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_13",
+        "id": "membership:b57ceaddbdce2d0d6083ccba"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_18",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "id": "membership:8a862e641591fd6cf8c7bcf0"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_19",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "id": "membership:4e9b6ee2ba51a5acb5d1ff35"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_20",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_17",
+        "id": "membership:15b75d6a17b8976af9bdab60"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_22",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "id": "membership:9610e4a97efb2dd7c1d84737"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_23",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "id": "membership:c1e0ffb84bd5dd8ed44ac29d"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_24",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_21",
+        "id": "membership:2f6ed341867983488e27797a"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_4",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "id": "membership:57561ab09e0fa6e8b500db08"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_5",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_3",
+        "id": "membership:5b20294f1f6f859ea77f8e5f"
+      },
+      {
+        "classId": "complex_hyperclass_mail_carrier_with_links_9",
+        "hyperclassId": "complex_hyperclass_mail_carrier_with_links_8",
+        "id": "membership:3475a6a559ec47c771c5570f"
+      }
+    ],
+    "inheritance": []
+  }
+}

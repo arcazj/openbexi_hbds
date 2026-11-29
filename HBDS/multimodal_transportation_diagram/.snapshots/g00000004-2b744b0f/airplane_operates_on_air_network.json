@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_air_transport_air_network:multimodal_transportation_diagram_airplane:multimodal_transportation_diagram_air_network",
+  "classLinkId": "multimodal_transportation_diagram_link_air_transport_air_network",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

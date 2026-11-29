@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "modelSha256": "df069e17a5c4361be278c284226a244446601f07b26cfcd1103927a58f0b0c18",
+  "checks": [
+    "HBDS v2 JSON Schema",
+    "native server validation",
+    "IDs and typed endpoints",
+    "effective attribute ownership",
+    "example cardinalities",
+    "semantic memberships",
+    "hyperattribute inheritance",
+    "hyperlink roles",
+    "native semantic validation without warnings",
+    "source coverage and input hashes",
+    "shared model and scoped source identity",
+    "GEO filter references",
+    "private identity pseudonyms",
+    "no invented events or grants"
+  ],
+  "inputSchemas": [
+    "GEO_Workspace.json",
+    "service.yml",
+    "yaml/volcano_geoscience.yml",
+    "yaml/earthquake_geoscience.yml",
+    "plugins/earthquake/plugin.json",
+    "plugins/volcano/plugin.json"
+  ],
+  "counts": {
+    "class": 49,
+    "link": 51,
+    "membership": 43,
+    "inheritance": 0,
+    "object": 101,
+    "objectLink": 139
+  },
+  "attributes": 241,
+  "coverage": {
+    "fileClassifications": {
+      "outside-scope": 84,
+      "supporting": 27,
+      "active-or-shared": 26,
+      "comparison": 6
+    },
+    "mappedFieldPaths": 317,
+    "unmappedRelevantFiles": 0
+  },
+  "sourceFindings": [
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/1/backgroundColor",
+      "issue": "Stored color starts with @; preserved, not repaired."
+    },
+    {
+      "file": "HBDS/filters/_all/definitions.GEO_Workspace.json",
+      "pointer": "/filters/2/backgroundColor",
+      "issue": "Stored color starts with @; preserved, not repaired."
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/0/filters/1/backgroundColor",
+      "issue": "Stored color starts with @; preserved, not repaired."
+    },
+    {
+      "file": "HBDS/filters/workspaces/GEO_Workspace/local_user_1_ob_timeline_2_filter_setting.json",
+      "pointer": "/openbexi_timeline/0/filters/2/backgroundColor",
+      "issue": "Stored color starts with @; preserved, not repaired."
+    }
+  ],
+  "limits": [
+    "Live ingestion and /data event completeness were not tested.",
+    "Native browser render checks are recorded separately in render-validation.json."
+  ]
+}

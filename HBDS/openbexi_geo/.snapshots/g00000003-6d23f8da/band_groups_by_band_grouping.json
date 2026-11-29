@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_grouping:obgeo_band:obgeo_grouping",
+  "classLinkId": "obgeo_link_grouping",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_grouping",
+      "id": "obgeo_ol_grouping_band_0_band_0_group_0",
+      "sourceObjectId": "obgeo_obj_band_0",
+      "targetObjectId": "obgeo_obj_band_0_group_0"
+    }
+  ]
+}

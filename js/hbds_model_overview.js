@@ -5,6 +5,18 @@ let overviewInitialized = false;
 let latestData = null;
 let latestContext = null;
 let overviewDragState = null;
+let activeClass = '', selectedClasses = new Set(), matches = new Set();
+export const isOverviewMarked = id => id != null && (selectedClasses.has(String(id)) || matches.has(String(id)));
+export const isOverviewFocused = id => selectedClasses.has(String(id));
+
+export function markOverview(active, records) {
+  if (active !== undefined) {
+    selectedClasses = new Set(active);
+    activeClass = active[0] || '';
+  }
+  if (records !== undefined) matches = new Set(records.flatMap(r => [r.id, r.ownerId, r.sourceId, r.targetId]).filter(Boolean));
+  if (latestData && latestContext) updateModelOverview(latestContext, latestData);
+}
 
 export function initModelOverview(context, data) {
   const canvas = overviewCanvas();
@@ -64,7 +76,8 @@ export function drawOverviewLinks(drawingContext, data, transform) {
     if (!source || !target) continue;
     const a = transform.point(source.x, source.y);
     const b = transform.point(target.x, target.y);
-    drawingContext.strokeStyle = link?.rendering?.lineColor || '#64748b';
+    drawingContext.strokeStyle = matches.has(String(link.id)) ? '#986100' : link?.rendering?.lineColor || '#64748b';
+    drawingContext.lineWidth = matches.has(String(link.id)) ? 3 : 1.4;
     drawingContext.beginPath();
     drawingContext.moveTo(a.x, a.y);
     drawingContext.lineTo(b.x, b.y);
@@ -86,8 +99,17 @@ export function updateOverviewViewport(bounds, transform, context) {
   const fov = ((context.camera.fov || 50) * Math.PI) / 180;
   const visibleHeight = 2 * Math.tan(fov / 2) * distance;
   const visibleWidth = visibleHeight * Math.max(context.camera.aspect || 1, 0.1);
-  const topLeft = transform.point((target.x || 0) - visibleWidth / 2, (target.y || 0) + visibleHeight / 2);
-  const bottomRight = transform.point((target.x || 0) + visibleWidth / 2, (target.y || 0) - visibleHeight / 2);
+  const eye = context.camera.position;
+  const footprint = [[-1,-1],[-1,1],[1,-1],[1,1]].map(([x,y]) => {
+    const ray = eye.clone().set(x,y,.5).unproject(context.camera).sub(eye);
+    const t = ((target.z || 0) - eye.z) / ray.z;
+    return t > 0 && Number.isFinite(t) ? transform.point(eye.x + t * ray.x, eye.y + t * ray.y) : null;
+  });
+  const valid = footprint.every(Boolean);
+  const topLeft = valid ? {x:Math.min(...footprint.map(p=>p.x)),y:Math.min(...footprint.map(p=>p.y))} :
+    transform.point((target.x || 0) - visibleWidth / 2, (target.y || 0) + visibleHeight / 2);
+  const bottomRight = valid ? {x:Math.max(...footprint.map(p=>p.x)),y:Math.max(...footprint.map(p=>p.y))} :
+    transform.point((target.x || 0) + visibleWidth / 2, (target.y || 0) - visibleHeight / 2);
   const left = Math.min(topLeft.x, bottomRight.x);
   const top = Math.min(topLeft.y, bottomRight.y);
   const width = Math.max(8, Math.abs(bottomRight.x - topLeft.x));
@@ -202,8 +224,9 @@ function drawOverviewNodes(drawingContext, data, transform, hyperclasses) {
     const y = center.y - size.height / 2;
     drawingContext.globalAlpha = hyperclasses ? 0.36 : 0.9;
     drawingContext.fillStyle = node.fill;
-    drawingContext.strokeStyle = node.stroke;
-    drawingContext.lineWidth = hyperclasses ? 1.5 : 1.2;
+    const matched=matches.has(node.id) || selectedClasses.has(node.id);
+    drawingContext.strokeStyle = node.id === activeClass ? '#005ac5' : matched ? '#986100' : node.stroke;
+    drawingContext.lineWidth = node.id === activeClass ? 3.5 : matched ? 2.5 : hyperclasses ? 1.5 : 1.2;
     roundedRectPath(drawingContext, x, y, size.width, size.height, hyperclasses ? 5 : 3);
     drawingContext.fill();
     drawingContext.globalAlpha = 0.95;
@@ -229,6 +252,26 @@ function roundedRectPath(drawingContext, x, y, width, height, radius) {
 
 function bindOverviewPointerEvents(canvas) {
   const host = overviewHost() || canvas;
+  host.tabIndex = 0;
+  host.setAttribute('aria-label','Model overview. Click or drag to navigate. Use arrow keys to pan and plus or minus to zoom.');
+  host.addEventListener('keydown', event => {
+    if (['+','=','-','_'].includes(event.key) && canPanOverview(latestContext)) {
+      event.preventDefault();
+      const {camera,orbitControls:controls}=latestContext;
+      const offset=camera.position.clone().sub(controls.target);
+      const factor=event.key==='+' || event.key==='=' ? .8 : 1.25;
+      offset.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,offset.length()*factor)));
+      camera.position.copy(controls.target).add(offset);
+      controls.update(); latestContext.renderOnce?.();
+      updateModelOverview(latestContext,latestData);
+      return;
+    }
+    const delta = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,1], ArrowDown: [0,-1] }[event.key];
+    if (!delta || !canPanOverview(latestContext)) return;
+    event.preventDefault();
+    const bounds = modelBounds(normalizedOverviewNodes(latestData)), target = latestContext.orbitControls.target;
+    panTo(target.x + delta[0]*bounds.width/10, target.y + delta[1]*bounds.height/10, latestContext);
+  });
   host.addEventListener('pointerdown', handleOverviewPointerDown);
   host.addEventListener('pointermove', handleOverviewPointerMove);
   host.addEventListener('pointerup', handleOverviewPointerEnd);
@@ -241,6 +284,11 @@ function handleOverviewPointerDown(event) {
   const context = latestContext;
   if (!canPanOverview(context)) return;
   overviewDragState = { pointerId: event.pointerId };
+  if (event.target.id === 'model-overview-viewport') {
+    const world = overviewPoint(event);
+    overviewDragState.grip = { x: context.orbitControls.target.x-world.x, y: context.orbitControls.target.y-world.y };
+    overviewDragState.start = {x:event.clientX,y:event.clientY};
+  }
   overviewHost()?.classList?.add('is-dragging');
   try {
     event.currentTarget?.setPointerCapture?.(event.pointerId);
@@ -261,6 +309,12 @@ function handleOverviewPointerMove(event) {
 
 function handleOverviewPointerEnd(event) {
   if (!overviewDragState || event.pointerId !== overviewDragState.pointerId) return;
+  const start=overviewDragState.start;
+  if (event.type==='pointerup') {
+    if (start && Math.hypot(event.clientX-start.x,event.clientY-start.y)<3) overviewDragState.grip=null;
+    // A quick release can arrive before the frame containing the last pointermove.
+    panOverviewToEvent(event,latestContext);
+  }
   try {
     event.currentTarget?.releasePointerCapture?.(event.pointerId);
   } catch {
@@ -274,25 +328,28 @@ function canPanOverview(context) {
   return Boolean(context?.camera && context?.orbitControls);
 }
 
-function panOverviewToEvent(event, context) {
+function overviewPoint(event) {
   const canvas = overviewCanvas();
-  if (!canvas || !context?.camera || !context?.orbitControls) return;
-  const data = latestData;
-  const nodes = normalizedOverviewNodes(data);
-  if (!nodes.length) return;
+  const nodes = normalizedOverviewNodes(latestData);
   const bounds = modelBounds(nodes);
   const transform = overviewTransform(bounds, canvas);
   const rect = canvas.getBoundingClientRect();
-  const world = transform.world(event.clientX - rect.left, event.clientY - rect.top);
-  const dx = world.x - context.orbitControls.target.x;
-  const dy = world.y - context.orbitControls.target.y;
+  return transform.world(event.clientX - rect.left, event.clientY - rect.top);
+}
+function panOverviewToEvent(event, context) {
+  const world=overviewPoint(event), grip=overviewDragState?.grip;
+  panTo(world.x+(grip?.x||0),world.y+(grip?.y||0),context);
+}
+function panTo(x,y,context) {
+  const dx = x - context.orbitControls.target.x;
+  const dy = y - context.orbitControls.target.y;
   context.camera.position.x += dx;
   context.camera.position.y += dy;
-  context.orbitControls.target.x = world.x;
-  context.orbitControls.target.y = world.y;
+  context.orbitControls.target.x = x;
+  context.orbitControls.target.y = y;
   context.orbitControls.update?.();
   context.renderOnce?.();
-  updateModelOverview(context, data);
+  updateModelOverview(context, latestData);
 }
 
 function finiteNumber(value, fallback) {

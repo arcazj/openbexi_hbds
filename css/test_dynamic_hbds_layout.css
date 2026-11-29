@@ -1,6 +1,6 @@
 :root {
-  --panel-width: 400px;
-  --tree-width: 300px;
+  --panel-width: var(--hbds-editor-panel-width);
+  --tree-width: clamp(194px, 16vw, 240px);
   --tree-collapsed-width: 48px;
   --panel-height: 44vh;
   --shell-menu-height: 76px;
@@ -305,47 +305,6 @@ body.model-tree-collapsed #container {
   gap: 8px;
 }
 
-#model-overview {
-  position: fixed;
-  top: calc(var(--hbds-diagram-top, 68px) + 12px);
-  left: calc(var(--tree-width) + 16px);
-  z-index: 20;
-  width: 224px;
-  height: 150px;
-  overflow: hidden;
-  border: 1px solid rgba(100, 116, 139, 0.42);
-  border-radius: 8px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9)),
-    #f8fafc;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(8px);
-  touch-action: none;
-}
-
-#model-overview-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-}
-
-#model-overview-viewport {
-  position: absolute;
-  border: 2px solid rgba(14, 165, 233, 0.95);
-  border-radius: 5px;
-  background: rgba(14, 165, 233, 0.11);
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.85),
-    0 0 0 4px rgba(14, 165, 233, 0.08);
-  pointer-events: auto;
-  cursor: grab;
-}
-
-#model-overview.is-dragging #model-overview-canvas,
-#model-overview.is-dragging #model-overview-viewport {
-  cursor: grabbing;
-}
 
 #model-tree-sidebar {
   position: fixed;
@@ -538,9 +497,6 @@ body.embedded-shell-menu:not(.model-tree-collapsed) #model-tree-sidebar { paddin
   padding: 16px;
 }
 
-body.model-tree-collapsed #model-overview {
-  left: 116px;
-}
 
 #collaboration-split {
   position: fixed;
@@ -1298,6 +1254,9 @@ body.embedded-shell-menu #collaboration-split {
   font-size: 12px;
 }
 
+body.hbds-tests-workspace { --panel-width: var(--hbds-test-panel-width); }
+body.hbds-tests-workspace #dynamic-test-panel [hidden] { display: none !important; }
+
 body.embedded-shell-menu #dynamic-test-panel {
   top: var(--shell-menu-height);
   height: calc(100% - var(--shell-menu-height));
@@ -1309,19 +1268,6 @@ body.embedded-shell-menu #dynamic-test-panel {
   :root {
     --shell-menu-height: 74px;
   }
-}
-
-.panel-header {
-  display: grid;
-  gap: 4px;
-  margin-bottom: 10px;
-}
-
-.panel-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .eyebrow {
@@ -2468,6 +2414,12 @@ details.control-group > summary .section-title {
   #model-tree-sidebar {
     display: none;
   }
+  body.embedded-shell-menu:not(.model-tree-collapsed):not(.hbds-query-diagram):not(.hbds-playing-suite) #model-tree-sidebar {
+    display: grid;
+    top: var(--shell-menu-height);
+    bottom: var(--panel-height);
+    padding-top: 12px;
+  }
 
   #container,
   body.model-tree-collapsed #container {
@@ -2493,7 +2445,10 @@ details.control-group > summary .section-title {
     top: 12px;
   }
 
-  #dynamic-test-panel {
+  body.embedded-shell-menu:not(.hbds-query-diagram):not(.hbds-playing-suite) #container {
+    top: var(--shell-menu-height);
+  }
+  #dynamic-test-panel, body.embedded-shell-menu #dynamic-test-panel {
     top: auto;
     bottom: 0;
     width: 100%;
@@ -2503,12 +2458,6 @@ details.control-group > summary .section-title {
     box-shadow: 0 -18px 48px rgba(40, 54, 72, 0.12);
   }
 
-  #model-overview,
-  body.model-tree-collapsed #model-overview {
-    left: 16px;
-    width: 168px;
-    height: 112px;
-  }
 
   #canvas-model-title {
     font-size: 24px;

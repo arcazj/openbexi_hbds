@@ -1,0 +1,819 @@
+{
+  "metadata": {
+    "sceneSettings": {
+      "background": "#eef2f6",
+      "ambient": 0,
+      "front": 0,
+      "sources": [
+        {
+          "intensity": 1,
+          "direction": {
+            "x": -5.734,
+            "y": 7,
+            "z": 14.937
+          }
+        },
+        {
+          "intensity": 0.6,
+          "direction": {
+            "x": 0,
+            "y": 11.314,
+            "z": 11.314
+          }
+        }
+      ]
+    },
+    "layout": {
+      "algorithm": "grid",
+      "separateLinks": true,
+      "fit": {
+        "padding": 1.08,
+        "fitHeightDistance": 17.0005,
+        "fitWidthDistance": 14.794,
+        "distance": 19.118,
+        "diagramWidth": 20.61,
+        "diagramHeight": 15.355,
+        "diagramDepth": 0.098,
+        "radius": 12.8507,
+        "center": {
+          "x": -2.5141,
+          "y": 0.0081,
+          "z": 0.0536
+        },
+        "cameraAspect": 1.5424,
+        "cameraFov": 52,
+        "mode": "userView",
+        "savedView": true,
+        "subjectCount": 8
+      }
+    },
+    "font": {
+      "size": 17,
+      "family": "Arial, sans-serif",
+      "bold": false,
+      "titleBold": true,
+      "italic": false,
+      "underline": false,
+      "classSize": 37,
+      "hyperclassSize": 47,
+      "attributeSize": 23,
+      "linkSize": 24
+    },
+    "name": "Hyperclass Mail Carrier With Links",
+    "purpose": "Trace dispatch and receipt, carrier assignments and their offices. Explore the correspondence parties, grouped declarations and reusable dispatch and addressing structures.",
+    "regressionTags": [
+      "model",
+      "hyperclass",
+      "mail",
+      "carrier",
+      "links",
+      "rendering",
+      "color"
+    ],
+    "preserveLayout": true,
+    "semanticVersion": 1
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "hyperclass_mail_carrier_with_links_1",
+        "name": "Carrier Assignment",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Employee ID",
+            "id": "hyperclass_mail_carrier_with_links_1_attr_003",
+            "type": "string",
+            "description": "Employee identifier assigned to a mail carrier."
+          },
+          {
+            "name": "Delivery route",
+            "id": "hyperclass_mail_carrier_with_links_1_attr_004",
+            "type": "string",
+            "description": "Code of the route assigned to the carrier."
+          }
+        ],
+        "position": {
+          "x": -0.3,
+          "y": -5.35,
+          "z": 0
+        },
+        "size": {
+          "width": 3.8,
+          "height": 2.55
+        },
+        "rendering": {
+          "class": {
+            "color": "#bfdbfe",
+            "metallicColor": "#60a5fa",
+            "material": "metallic",
+            "borderColor": "#1d4ed8",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.9,
+            "metalness": 0.38,
+            "roughness": 0.3
+          },
+          "attributes": {
+            "checkboxColor": "#1d4ed8",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#1d4ed8",
+            "lineWidth": 0.01
+          },
+          "textColor": "#0f172a"
+        },
+        "description": "An employment assignment identified by Employee ID in this sample."
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_2",
+        "name": "Person",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Last name",
+            "id": "hyperclass_mail_carrier_with_links_2_attr_001",
+            "type": "string",
+            "description": "Family name recorded for this person."
+          },
+          {
+            "name": "First name",
+            "id": "hyperclass_mail_carrier_with_links_2_attr_002",
+            "type": "string",
+            "description": "Given name recorded for this person."
+          },
+          {
+            "name": "Address",
+            "id": "hyperclass_mail_carrier_with_links_2_attr_003",
+            "type": "string",
+            "description": "Postal address in the recipient directory."
+          },
+          {
+            "name": "Phone number",
+            "id": "hyperclass_mail_carrier_with_links_2_attr_004",
+            "type": "string",
+            "description": "Contact telephone number, including its country code in this sample."
+          },
+          {
+            "name": "Email",
+            "id": "hyperclass_mail_carrier_with_links_2_attr_005",
+            "type": "string",
+            "description": "Contact email address in the recipient directory."
+          }
+        ],
+        "position": {
+          "x": 5.4,
+          "y": 2.85,
+          "z": 0
+        },
+        "size": {
+          "width": 3.2,
+          "height": 2.55
+        },
+        "rendering": {
+          "class": {
+            "color": "#dcfce7",
+            "metallicColor": "#86efac",
+            "material": "metallic",
+            "borderColor": "#15803d",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.9,
+            "metalness": 0.34,
+            "roughness": 0.32
+          },
+          "attributes": {
+            "checkboxColor": "#15803d",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#15803d",
+            "lineWidth": 0.01
+          },
+          "textColor": "#052e16"
+        },
+        "description": "A person who can hold a carrier assignment, send correspondence or receive mail.",
+        "parentClassId": "hyperclass_mail_carrier_with_links_6"
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_3",
+        "name": "Mail",
+        "type": "hyperclass",
+        "attributes": [
+          {
+            "name": "Mail ID",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_001",
+            "type": "string",
+            "description": "Identifier assigned to the mail item, including while it is a draft."
+          },
+          {
+            "name": "Sent date",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_002",
+            "type": "string|null",
+            "description": "Dispatch date of the item in YYYY-MM-DD format. A draft has an explicit null."
+          },
+          {
+            "name": "Received date",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_003",
+            "type": "string|null",
+            "description": "Receipt date recorded for the item in YYYY-MM-DD format. Draft and in-transit items have an explicit null."
+          },
+          {
+            "name": "Status",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_004",
+            "type": "string",
+            "description": "Recorded state of the mail item. The sample uses draft, in_transit and delivered."
+          },
+          {
+            "name": "Weight",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_005",
+            "type": "number",
+            "description": "Mass of the mail item in kilograms (kg).",
+            "unit": "kg"
+          },
+          {
+            "name": "Priority",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_006",
+            "type": "string",
+            "description": "Service priority of the item. The sample uses normal and urgent."
+          },
+          {
+            "name": "Tracking code",
+            "id": "hyperclass_mail_carrier_with_links_3_attr_007",
+            "type": "string|null",
+            "description": "Tracking identifier assigned to dispatched mail. A draft has an explicit null."
+          },
+          {
+            "id": "hyperclass_mail_carrier_with_links_3_attr_008",
+            "name": "Transit dates",
+            "kind": "group",
+            "description": "The ordered pair of item-level Sent date and Received date declarations. Read each component for its value."
+          }
+        ],
+        "children": [
+          "hyperclass_mail_carrier_with_links_4",
+          "hyperclass_mail_carrier_with_links_5"
+        ],
+        "position": {
+          "x": -6.3,
+          "y": 1.3,
+          "z": 0
+        },
+        "size": {
+          "width": 7.3,
+          "height": 7.1
+        },
+        "rendering": {
+          "class": {
+            "color": "#fef3c7",
+            "metallicColor": "#fde68a",
+            "material": "metallic",
+            "borderColor": "#d97706",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.24,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#d97706",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#d97706",
+            "lineWidth": 0.01
+          },
+          "textColor": "#451a03"
+        },
+        "description": "Shared declarations for individual letters and packages. Each item belongs to its concrete class."
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_4",
+        "name": "Letter",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Format",
+            "id": "hyperclass_mail_carrier_with_links_4_attr_001",
+            "type": "string",
+            "description": "Envelope format, such as DL or C5."
+          },
+          {
+            "name": "Stamp",
+            "id": "hyperclass_mail_carrier_with_links_4_attr_002",
+            "type": "string",
+            "description": "Postage marking on the letter, including an explicit none on an unstamped draft."
+          },
+          {
+            "name": "Sender address",
+            "id": "hyperclass_mail_carrier_with_links_4_attr_003",
+            "type": "string",
+            "description": "Sender address written on this letter."
+          },
+          {
+            "name": "Recipient address",
+            "id": "hyperclass_mail_carrier_with_links_4_attr_004",
+            "type": "string",
+            "description": "Destination address written on this letter."
+          }
+        ],
+        "parentClassId": "hyperclass_mail_carrier_with_links_3",
+        "position": {
+          "x": -7.55,
+          "y": 2.65,
+          "z": 0
+        },
+        "size": {
+          "width": 2.55,
+          "height": 2.65
+        },
+        "rendering": {
+          "class": {
+            "color": "#fff7ed",
+            "metallicColor": "#fed7aa",
+            "material": "metallic",
+            "borderColor": "#ea580c",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.92,
+            "metalness": 0.28,
+            "roughness": 0.38,
+            "bodyType": "shape",
+            "shapeType": "document"
+          },
+          "attributes": {
+            "checkboxColor": "#ea580c",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#ea580c",
+            "lineWidth": 0.01
+          },
+          "textColor": "#431407"
+        },
+        "description": "An individual addressed letter, identified by its inherited Mail ID."
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_5",
+        "name": "Package",
+        "type": "ellipse",
+        "attributes": [
+          {
+            "name": "Dimensions",
+            "id": "hyperclass_mail_carrier_with_links_5_attr_001",
+            "type": "array",
+            "description": "Three measurements of the package in centimetres (cm), in their recorded order.",
+            "unit": "cm"
+          },
+          {
+            "name": "Contents",
+            "id": "hyperclass_mail_carrier_with_links_5_attr_002",
+            "type": "string",
+            "description": "Description of the contents of this package."
+          },
+          {
+            "name": "Fragile",
+            "id": "hyperclass_mail_carrier_with_links_5_attr_003",
+            "type": "boolean",
+            "description": "Whether the package is marked fragile."
+          },
+          {
+            "name": "Insurance",
+            "id": "hyperclass_mail_carrier_with_links_5_attr_004",
+            "type": "number",
+            "description": "Insurance amount recorded for this package. The sample specifies no currency and uses zero for no coverage."
+          }
+        ],
+        "parentClassId": "hyperclass_mail_carrier_with_links_3",
+        "position": {
+          "x": -7.55,
+          "y": -0.45,
+          "z": 0
+        },
+        "size": {
+          "width": 2.55,
+          "height": 2.65
+        },
+        "rendering": {
+          "class": {
+            "color": "#e0f2fe",
+            "metallicColor": "#7dd3fc",
+            "material": "metallic",
+            "borderColor": "#0369a1",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.92,
+            "metalness": 0.32,
+            "roughness": 0.34,
+            "bodyType": "shape",
+            "shapeType": "trapezoid"
+          },
+          "attributes": {
+            "checkboxColor": "#0369a1",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#0369a1",
+            "lineWidth": 0.01
+          },
+          "textColor": "#082f49"
+        },
+        "description": "An individual package, identified by its inherited Mail ID."
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_6",
+        "name": "Postal Party",
+        "description": "A natural person or an organizational unit that can originate or be addressed on mail.",
+        "type": "hyperclass",
+        "rendering": {
+          "class": {
+            "color": "#dcfce7",
+            "metallicColor": "#a7f3d0",
+            "material": "metallic",
+            "borderColor": "#047857",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.16,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#d97706",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#d97706",
+            "lineWidth": 0.01
+          },
+          "textColor": "#064e3b"
+        },
+        "attributes": [],
+        "children": [
+          "hyperclass_mail_carrier_with_links_2",
+          "hyperclass_mail_carrier_with_links_7"
+        ],
+        "position": {
+          "x": 6.1,
+          "y": 1.3,
+          "z": 0
+        },
+        "size": {
+          "width": 7.9,
+          "height": 7.1
+        }
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_7",
+        "name": "Organization",
+        "description": "An organization or unit acting in the postal correspondence network.",
+        "type": "hyperclass",
+        "rendering": {
+          "class": {
+            "color": "#dcfce7",
+            "metallicColor": "#a7f3d0",
+            "material": "metallic",
+            "borderColor": "#047857",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.3,
+            "opacity": 0.16,
+            "metalness": 0.42,
+            "roughness": 0.28,
+            "emissiveIntensity": 0.035
+          },
+          "attributes": {
+            "checkboxColor": "#d97706",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#d97706",
+            "lineWidth": 0.01
+          },
+          "textColor": "#064e3b"
+        },
+        "attributes": [],
+        "parentClassId": "hyperclass_mail_carrier_with_links_6",
+        "children": [
+          "hyperclass_mail_carrier_with_links_8"
+        ],
+        "position": {
+          "x": 6.1,
+          "y": -0.45,
+          "z": 0
+        },
+        "size": {
+          "width": 6.1,
+          "height": 3.45
+        }
+      },
+      {
+        "id": "hyperclass_mail_carrier_with_links_8",
+        "name": "Post Office",
+        "description": "A local postal office. Each office in the sample has a distinct directory name.",
+        "type": "ellipse",
+        "rendering": {
+          "class": {
+            "color": "#dcfce7",
+            "metallicColor": "#86efac",
+            "material": "metallic",
+            "borderColor": "#15803d",
+            "borderWidth": 0.02,
+            "cornerRadius": 0.1,
+            "opacity": 0.9,
+            "metalness": 0.34,
+            "roughness": 0.32
+          },
+          "attributes": {
+            "checkboxColor": "#15803d",
+            "checkboxMaterial": "metallic",
+            "shape": "circle",
+            "size": {
+              "width": 0.14,
+              "height": 0.14
+            }
+          },
+          "connections": {
+            "lineColor": "#15803d",
+            "lineWidth": 0.01
+          },
+          "textColor": "#052e16"
+        },
+        "attributes": [
+          {
+            "id": "hyperclass_mail_carrier_with_links_8_attr_001",
+            "name": "Name",
+            "type": "string",
+            "description": "The office name in the source directory."
+          }
+        ],
+        "parentClassId": "hyperclass_mail_carrier_with_links_7",
+        "position": {
+          "x": 5.95,
+          "y": -0.65,
+          "z": 0
+        },
+        "size": {
+          "width": 2.8,
+          "height": 2.45
+        }
+      }
+    ],
+    "link": [
+      {
+        "sourceClassId": "hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "hyperclass_mail_carrier_with_links_3",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "sends",
+          "lineColor": "#1d4ed8",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": -0.65,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#1e3a8a",
+          "labelBackgroundColor": "rgba(219,234,254,0.95)",
+          "labelPositionAlongPath": 0.42,
+          "labelOffsetFromPath": 0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "hyperclass_mail_carrier_with_links_link_1_to_3_001",
+        "name": "sends",
+        "description": "A carrier assignment dispatches an item. The inverse gives its dispatching assignments."
+      },
+      {
+        "sourceClassId": "hyperclass_mail_carrier_with_links_3",
+        "targetClassId": "hyperclass_mail_carrier_with_links_2",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "is received by",
+          "lineColor": "#15803d",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.65,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#14532d",
+          "labelBackgroundColor": "rgba(220,252,231,0.95)",
+          "labelPositionAlongPath": 0.74,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true,
+        "id": "hyperclass_mail_carrier_with_links_link_3_to_2_002",
+        "name": "receives",
+        "description": "The mail item is received by a Person. Follow the link in reverse from a person to find the mail they received."
+      },
+      {
+        "id": "link:held-by",
+        "name": "held by",
+        "sourceClassId": "hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "hyperclass_mail_carrier_with_links_2",
+        "description": "The person holding the assignment. Read backwards to find that person's assignments.",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "held by",
+          "lineColor": "#475569",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": -0.55,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#1e293b",
+          "labelBackgroundColor": "#f8fafc",
+          "labelPositionAlongPath": 0.37,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "link:based-at",
+        "name": "based at",
+        "sourceClassId": "hyperclass_mail_carrier_with_links_1",
+        "targetClassId": "hyperclass_mail_carrier_with_links_8",
+        "description": "The assigned office. Read backwards to list assignments at the office.",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "based at",
+          "lineColor": "#475569",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 0.55,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#1e293b",
+          "labelBackgroundColor": "#f8fafc",
+          "labelPositionAlongPath": 0.68,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "link:addressing",
+        "name": "addressing",
+        "sourceClassId": "hyperclass_mail_carrier_with_links_3",
+        "targetClassId": "hyperclass_mail_carrier_with_links_6",
+        "description": "The ordered addressing roles of an item, originator and addressee.",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "addressing",
+          "lineColor": "#475569",
+          "lineWidth": 2,
+          "lineStyle": "dashed",
+          "curveOffset": 0,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#1e293b",
+          "labelBackgroundColor": "#f8fafc",
+          "labelPositionAlongPath": 0.5,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "kind": "multilink",
+        "allowSelfLink": true
+      },
+      {
+        "id": "link:originator",
+        "name": "originator",
+        "sourceClassId": "hyperclass_mail_carrier_with_links_3",
+        "targetClassId": "hyperclass_mail_carrier_with_links_6",
+        "description": "The author or originating party. Read backwards to find items originating with the party.",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "originator",
+          "lineColor": "#475569",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": 1.1,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#1e293b",
+          "labelBackgroundColor": "#f8fafc",
+          "labelPositionAlongPath": 0.27,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true
+      },
+      {
+        "id": "link:addressee",
+        "name": "addressee",
+        "sourceClassId": "hyperclass_mail_carrier_with_links_3",
+        "targetClassId": "hyperclass_mail_carrier_with_links_6",
+        "description": "The intended recipient. Actual receipt is recorded independently.",
+        "rendering": {
+          "orthogonalStyle": "auto",
+          "labelText": "addressee",
+          "lineColor": "#475569",
+          "lineWidth": 2,
+          "lineStyle": "solid",
+          "curveOffset": -1.1,
+          "arrowheadVisibility": true,
+          "arrowheadType": "triangle",
+          "arrowheadSize": 0.22,
+          "labelColor": "#1e293b",
+          "labelBackgroundColor": "#f8fafc",
+          "labelPositionAlongPath": 0.72,
+          "labelOffsetFromPath": -0.2,
+          "labelRotationBehavior": "follow",
+          "zIndex": 8,
+          "arrowType": "triangle",
+          "arrowDirection": "source-to-target"
+        },
+        "allowSelfLink": true
+      }
+    ],
+    "membership": [
+      {
+        "classId": "hyperclass_mail_carrier_with_links_4",
+        "hyperclassId": "hyperclass_mail_carrier_with_links_3",
+        "id": "membership:5e15ad11cbb23264db036758"
+      },
+      {
+        "classId": "hyperclass_mail_carrier_with_links_5",
+        "hyperclassId": "hyperclass_mail_carrier_with_links_3",
+        "id": "membership:de9bb951172dad98a2f07946"
+      },
+      {
+        "id": "membership:hyperclass_mail_carrier_with_links_6:hyperclass_mail_carrier_with_links_2",
+        "classId": "hyperclass_mail_carrier_with_links_2",
+        "hyperclassId": "hyperclass_mail_carrier_with_links_6"
+      },
+      {
+        "id": "membership:hyperclass_mail_carrier_with_links_6:hyperclass_mail_carrier_with_links_7",
+        "classId": "hyperclass_mail_carrier_with_links_7",
+        "hyperclassId": "hyperclass_mail_carrier_with_links_6"
+      },
+      {
+        "id": "membership:hyperclass_mail_carrier_with_links_7:hyperclass_mail_carrier_with_links_8",
+        "classId": "hyperclass_mail_carrier_with_links_8",
+        "hyperclassId": "hyperclass_mail_carrier_with_links_7"
+      }
+    ],
+    "inheritance": []
+  }
+}

@@ -4,6 +4,14 @@ This guide describes end-to-end testing for the HBDS Graphic Simulator, from fir
 
 The examples use Windows PowerShell because the current development environment is Windows. Equivalent commands can be run from other shells with the same Python and Node.js tools.
 
+The repeatable release qualification entry point is now
+`py -B tests_and_integration/scripts/run.py --profile full`.
+Read [the qualification guide](tests_and_integration/README.md) for prerequisites,
+quick/full/release profiles, isolated runs, reports and native package gates.
+[The executable coverage matrix](tests_and_integration/qualification_matrix.md)
+maps requirements to tests, including all functors and deep three-user collaboration.
+The manual scenarios below remain useful for exploratory acceptance.
+
 ## 1. Test Scope
 
 Use this guide to validate:
@@ -11,7 +19,7 @@ Use this guide to validate:
 * static browser mode
 * connected Python server mode
 * Models, Edit, Tests, and Help views
-* `models/` and `test_models/` manifests
+* `HBDS/structures_manifest.json` and the unchanged `test_models/` manifest
 * model and test model metadata consistency and unique IDs
 * model load, edit, save, backup, and reload
 * 2-D and 3-D rendering
@@ -134,7 +142,7 @@ http://127.0.0.1:8010/index.html
 For regression runs, enable UI debug logging before exercising Models, Edit, or Tests. Either use the in-app Debug Logging toggle, or open dynamic views with `debug=1`, for example:
 
 ```text
-http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=models/&debug=1
+http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=HBDS/&debug=1
 http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=test_models/&debug=1
 ```
 
@@ -146,11 +154,11 @@ Expected debug output:
 
 Validate:
 
-* The shell menu shows app version `v2.7`.
+* The shell menu shows `v` followed by the current contents of `VERSION`.
 * The connection indicator turns green/connected.
 * Stopping the server turns the indicator red/not connected after polling catches up.
 * Restarting the server reconnects the UI.
-* `models/models_manifest.json` and `test_models/test_models_manifest.json` are refreshed at server startup.
+* `HBDS/structures_manifest.json` registers production structures. Startup does not regenerate or modify `test_models/test_models_manifest.json`.
 * Loading a large model such as `satellite_world_complete_structure2.json` shows a centered non-blocking canvas progress bar instead of a blank or frozen canvas.
 
 ## 6. Port In Use Check
@@ -202,7 +210,7 @@ Select `Edit` from the shell.
 
 Validate:
 
-* The model selector reads from `models/models_manifest.json`.
+* The model selector reads from `HBDS/structures_manifest.json`.
 * A blank workspace is available after reset.
 * Class, hyperclass, and attribute name labels are visible immediately after loading a model, before moving, zooming, pressing Fit, or selecting any element.
 * Label DOM nodes have non-empty renderer transforms and non-zero bounds immediately after load.
@@ -212,8 +220,8 @@ Validate:
 * Reloading a saved model restores the saved user view instead of recalculating it.
 * Models with one or two classes use a smart fit margin so the classes do not appear oversized after load or `Fit Model`.
 * The overview/minimap is visible, tracks zoom/pan/fit, and dragging the blue viewport square pans the main canvas.
-* Save writes to `./models/` in connected mode.
-* Existing model overwrite creates a backup under `models/.backups/`.
+* Save commits a new database revision under `HBDS/<structure>/` in connected mode.
+* Existing production saves retain the previous complete generation under the structure's `.snapshots/` directory.
 * The JSON panel reflects the current model.
 * `AI Support` appears below `Model`, is collapsed by default, and does not trigger AI network calls on page load.
 
@@ -275,7 +283,7 @@ AI Support manual workflow:
 29. Confirm removed or renamed existing elements require the destructive-change checkbox before preview, `Apply and Save`, or `Apply as New Model` can run.
 30. Click `Preview on Canvas` and confirm the selected changes display with their proposed positions, the saved AI JSON keeps its layout metadata such as `layout.algorithm = "none"`, and no model file is saved by preview alone.
 31. Click `Rollback AI Apply` after preview and confirm the previous model returns.
-32. Click `Apply as New Model` from the diff window and confirm the AI model displays on the canvas, appears in the model selector, and is saved under `./models/` in Edit mode or `./test_models/` in Tests mode.
+32. Click `Apply as New Model` from the diff window and confirm the AI model displays on the canvas, appears in the model selector, and is saved as a registered `HBDS/` structure in Edit mode or `./test_models/` in Tests mode.
 33. Select `Validate current model` or `Improve current model`, apply the result to the same selected file, and confirm rollback restores the previous saved model content.
 34. Apply an AI result as a new model, then click `Rollback AI Apply` and confirm the newly-created AI model is deleted and the previous selection is restored.
 35. Confirm `Delete Model` appears in `Session` between `Save` and `Reset`, requires confirmation, keeps a backup under `.backups`, refreshes the selector/manifest, and refuses protected default models unless an explicit API override is used.
@@ -851,7 +859,7 @@ Immediate label load regression:
 2. Open:
 
 ```text
-http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=models/&manifestPath=models/models_manifest.json&debug=1&runImmediateLabelRegression=1
+http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=HBDS/&manifestPath=HBDS/structures_manifest.json&debug=1&runImmediateLabelRegression=1
 ```
 
 3. Wait for the status message.
@@ -864,7 +872,7 @@ Satellite font zoom regression:
 2. Open:
 
 ```text
-http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=models/&manifestPath=models/models_manifest.json&debug=1&runSatelliteFontRegression=1
+http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=HBDS/&manifestPath=HBDS/structures_manifest.json&debug=1&runSatelliteFontRegression=1
 ```
 
 3. Wait for the status message.
@@ -925,7 +933,7 @@ to the layout command. The filename must identify one of that suite's fixtures.
 
 These checks cover full visual footprints, nested group containment, repeated
 optimization, automatic layout selection, zoom, resizing, and save/reload for
-all 15 shipped models and two stress/containment fixtures. They also check
+all 10 registered production structures and two stress/containment fixtures. They also check
 default bold names, the protected title area, snapshot geometry, manual layout
 preservation, and links crossing labels or unrelated nodes.
 At overview zoom, label sizes must respect the available row spacing; a fixed
@@ -1078,7 +1086,7 @@ grouped Models/Tests choices, synchronized read-only previews, restoration of th
 unsaved source, stale-load rejection, load-error recovery, shared panel control
 styles and soft section-header colors, three result columns and
 name tooltips, fluorescent yellow text and link highlights, unchanged camera/zoom,
-filtered Locate all across result pages, highlight clearing and editor-panel
+automatic highlighting across filtered result pages, highlight clearing and editor-panel
 restoration, dynamic typed selectors, keyboard search versus committed inputs,
 canonical names and source pages, COUPLE targets in initial and added steps,
 CONT/CONTN/HCONT and inverse results, compatible chains, empty results, all three source
@@ -1086,6 +1094,16 @@ views, full-result counts and pagination, Help above Query, vertically stacked
 mobile diagram/Query layout and return
 to the editor, legacy examples, and active-model queries on a static-only server. The
 `all` and `ui` browser suites include these Query checks.
+
+The full `functors` suite checks each of the 141 catalog signatures against its
+documented operands. It exercises exact result identities, link orientation and
+scalar values through the registered workspace and both browser builders. It
+also checks typed empty inputs, all-target unions, inherited choices after a
+class change, and moving a composed query from Meta to Instance. The Human And
+Car Links fixture verifies 19 adult drivers, 81 residents without a driving link,
+and the household membership of all 100 people, including 24 children. The Ford
+Focus browser case checks both Chen drivers and the owner. The Mail browser case
+traces the dispatch and receipt of TR-L170 to EMP-007 and Elena Morales.
 
 Execution order:
 
@@ -1186,8 +1204,8 @@ This opens real headless Edge/Chrome clients. Rendering checks run with debug di
 
 Automated collaboration coverage:
 
-* the Models viewer defaults to the new simple satellite model; both satellite models render, and temporary copies preserve edits through save and reload
-* shell menu displays app version `v2.7`
+* the Models viewer defaults to the new simple satellite model; the retained simple satellite structure renders, and temporary copies preserve edits through save and reload
+* shell menu displays `v` followed by the current contents of `VERSION`
 * the temporary same-origin server remains available during concurrent asset loading, event streaming, and draft polling without fallback connection errors
 * Help includes the comprehensive user guide with AI, model delete, rollback, collaboration, and Edit/Tests save-location guidance
 * AI Support panel collapsed by default, pink section styling, provider-dependent credential UI, provider-specific model combo, custom model fallback, reasoning effort payload, and ChatGPT / Manual no-key workflow
@@ -1209,7 +1227,14 @@ Automated collaboration coverage:
 * absence of wait popups and canvas collaboration progress indicators during normal updates
 * visible non-blocking canvas progress indicator for intentionally long collaboration work
 
-Manual collaboration coverage is still required for final release if behavior outside the automated list changed, especially disconnect/reconnect timing, two different model tabs, external clients beyond operation-only drafts, and visual inspection of large-model collaboration under sustained human edits.
+The dedicated qualification framework also runs three-client server concurrency
+and three-browser tests for all-recipient draft awareness, simultaneous independent
+and conflicting edits, unsaved local preservation, all three resolution actions,
+reconnect/server restart recovery, duplicate/reordered updates, scope isolation,
+presence cleanup and final graph/revision convergence. See the
+[coverage matrix](tests_and_integration/qualification_matrix.md) for exact bounded
+workloads and evidence. Manual review remains useful for sustained human editing,
+additional browsers/hardware and behaviors outside those explicit cases.
 
 After automated browser regression, inspect the logs:
 
@@ -1235,8 +1260,8 @@ Get-ChildItem js -Filter *.js | ForEach-Object {
 Run browser label-load regressions in a connected browser:
 
 ```text
-http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=models/&manifestPath=models/models_manifest.json&debug=1&runImmediateLabelRegression=1
-http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=models/&manifestPath=models/models_manifest.json&debug=1&runSatelliteFontRegression=1
+http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=HBDS/&manifestPath=HBDS/structures_manifest.json&debug=1&runImmediateLabelRegression=1
+http://127.0.0.1:8010/test_dynamic_hbds_layout.html?modelsPath=HBDS/&manifestPath=HBDS/structures_manifest.json&debug=1&runSatelliteFontRegression=1
 ```
 
 Run the Tests-view scenario suite in a connected browser:
@@ -1264,7 +1289,7 @@ Models view:
 
 Edit view:
 
-* load from `models/`
+* load through `HBDS/structures_manifest.json`
 * search and select elements through the Model Tree
 * create class
 * create hyperclass
@@ -1417,7 +1442,7 @@ Before release:
 * start `py server.py --port 8010`
 * verify Models, Edit, Tests, and Help manually
 * verify API docs and OpenAPI
-* verify save to `models/`
+* verify a database revision is committed under `HBDS/`
 * verify save to `test_models/`
 * verify model tree search and selection
 * verify productivity tools for duplicate, paste, bulk attributes, link routes, and selected export
@@ -1432,21 +1457,26 @@ Before release:
 * review `git status --short`
 * update README or this guide if behavior changed
 
-## Windows v2.7 Package Validation
+## Windows Release Package Validation
 
 Run `py -B scripts/check_project.py --browser-suite ui` in the source checkout for
 the model validators, helper tests, server/API smoke tests and browser UI suite.
 Build unsigned packages with `py -B scripts/build_windows.py --arch all`.
 
 On a clean Windows user without an existing HBDS installation, run
-`py -B scripts/windows_package_test.py --arch x64` on x64, or use `--arch arm64` on
+`py -B scripts/windows_package_test.py --arch x64 --allow-install --require-upgrade --previous-installer <older-setup.exe>` on x64, or use `--arch arm64` on
 ARM64. The test uses temporary installation and data folders. It checks native
 runtime architecture, offline editor/Query rendering, API save/reload to the separate
-workspace, occupied-port fallback, repeated launch, upgrade while running, preservation
+workspace, occupied-port fallback, repeated launch, portable launch, same-version reinstall,
+actual previous-version upgrade while running, preservation
 of edited/deleted examples and backups, and uninstallation without data loss.
 Do not use `--skip-browser` for release acceptance.
 
-The GitHub Windows release workflow runs this check for both architectures. Windows 10
+The GitHub Windows workflow requires full source qualification before packaging,
+runs native checks for both architectures, and combines matching source/native
+reports. It retains logs on failure and does not publish releases. See
+[release qualification](tests_and_integration/README.md#native-release-qualification)
+for artifact acquisition and the combined evidence gate. Windows 10
 remains a compatibility target requiring separate desktop acceptance; Windows 11 and
 Windows Server hosted checks alone do not establish Windows 10 certification.
 Before publishing, confirm `BUILD-INFO.json` names the tagged source commit, compare
@@ -1459,13 +1489,13 @@ open-source license grant; keep the Commercial and Exempt Use License intact.
 After tests, confirm no temporary smoke files remain:
 
 ```powershell
-Get-ChildItem -Path models,test_models -File -Include *_smoke_*.json,zz_deleted_manifest_stale.json
+Get-ChildItem -Path HBDS,test_models -Recurse -File -Include *_smoke_*.json,zz_deleted_manifest_stale.json
 ```
 
 Confirm generated backup files are expected before committing:
 
 ```powershell
-Get-ChildItem -Path models\.backups,test_models\.backups -ErrorAction SilentlyContinue
+Get-ChildItem -Path HBDS,test_models\.backups -Directory -ErrorAction SilentlyContinue
 ```
 
 Backup files are useful during manual testing but usually should not be committed unless intentionally preserving fixtures.

@@ -1,5 +1,13 @@
 # Release notes
 
+## 2.7.1 - 2026-11-28
+
+* Query saved metadata and instances with all 141 canonical functors. The builders show the operands each step needs, accept the eight earlier Chapter 10.4 spellings, and let users open a saved revision and return to their editing session.
+* Correct inheritance through nested and overlapping memberships. Selecting an inherited attribute or link highlights its concrete owner or endpoints and its original declaration. In the Mail example, querying `Mail.Sent date` returns separate Letter and Package attributes.
+* Browse objects inside their classes. Click a class to run `OBJ` or a hyperclass to run `CONT`. The diagram centers the selected class, restores the prior view on Escape, and reveals crowded members as users zoom into the Satellite World Complex example.
+* Open Tests on Hyperclass Mail Carrier With Links and run 155 functor examples with playback, pagination and searchable tags. The Mail and Human And Car examples use named people, postal roles, household memberships, and stored driving and ownership links.
+* Store production structures in registered HBDS databases. The Windows upgrade archives legacy workspaces and preserves edited structures and user data. Installers and portable packages include the registered snapshots for all eleven factory structures.
+
 ## 2.7 - 2026-11-08
 
 * Add unsigned Windows x64 and ARM64 installers and portable packages targeting Windows 10 and Windows 11, with a bundled Python runtime, Start menu launch/stop shortcuts, native-architecture checks, and an uninstaller that preserves user data.

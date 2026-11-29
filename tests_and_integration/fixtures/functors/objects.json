@@ -1,0 +1,17 @@
+{
+  "metadata":{"semanticVersion":1,"name":"Synthetic traversal topology"},
+  "hypergraph":{
+    "class":[{"id":"city"},{"id":"river"},{"id":"dam"},{"id":"place","type":"hyperclass"},{"id":"water","type":"hyperclass"},{"id":"infrastructure","type":"hyperclass"}],
+    "link":[{"id":"crosses","sourceClassId":"city","targetClassId":"river"},{"id":"feeds","sourceClassId":"dam","targetClassId":"river"},{"id":"sister","sourceClassId":"city","targetClassId":"city"}],
+    "object":[{"id":"city-a","classId":"city"},{"id":"city-b","classId":"city"},{"id":"city-c","classId":"city"},{"id":"dam-a","classId":"dam"},{"id":"dam-b","classId":"dam"},{"id":"river-a","classId":"river"}],
+    "objectLink":[
+      {"id":"cross-a","classLinkId":"crosses","sourceObjectId":"city-a","targetObjectId":"river-a"},
+      {"id":"cross-b","classLinkId":"crosses","sourceObjectId":"city-b","targetObjectId":"river-a"},
+      {"id":"feed-a","classLinkId":"feeds","sourceObjectId":"dam-a","targetObjectId":"river-a"},
+      {"id":"feed-b","classLinkId":"feeds","sourceObjectId":"dam-b","targetObjectId":"river-a"},
+      {"id":"sister-a","classLinkId":"sister","sourceObjectId":"city-a","targetObjectId":"city-b"},
+      {"id":"sister-b","classLinkId":"sister","sourceObjectId":"city-b","targetObjectId":"city-c"}
+    ],
+    "membership":[{"id":"m-city","classId":"city","hyperclassId":"place"},{"id":"m-river","classId":"river","hyperclassId":"water"},{"id":"m-dam","classId":"dam","hyperclassId":"infrastructure"}]
+  }
+}

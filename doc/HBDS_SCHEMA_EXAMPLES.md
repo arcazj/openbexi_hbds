@@ -101,6 +101,22 @@ A v2-aware validation path must check that:
 - every inheritance `subClassId` and `superClassId` resolves to a regular class;
 - all IDs follow the chosen document/repository uniqueness policy.
 
+Hyperattributes use the same attribute representation as class attributes, but are
+declared on a node with `type: "hyperclass"`. If `delivery_domain` declares an
+attribute with ID `delivery_region`, both `parcel_class` and its subclass
+`priority_parcel_class` have that effective attribute through the membership and
+inheritance records above. A parcel object may store
+`{"attributeId": "delivery_region", "value": "North"}` without copying the
+definition into either regular class. Nested and multiple hyperclass memberships
+also contribute effective attributes. `parentClassId` and `children` alone never
+provide this behavior.
+
+Different IDs with the same inherited name remain separate. Primitive type
+incompatibilities are validation errors; other inherited homonyms are warnings
+requiring semantic review. Effective views retain the declaring hyperclass and
+definition ID. These views do not change the renderer's direct attribute labels
+or enable the unimplemented structural `IATT`/`ILINK` functors.
+
 ## Optional Semantic Profiles
 
 Profiles are separately enabled and never activate merely because a value resembles a profile annotation:

@@ -1,11 +1,10 @@
 # Satellite Models
 
-The Models and Edit workspaces include two satellite models:
+Models, Edit and Query offer two registered satellite structures. **Satellite World Simple Structure** gives the compact overview. Its source review used the local files in `data/space/json/` and was repeated on 27 September 2026. [Registered simple structure](../HBDS/satellite_world_simple_structure/manifest.json)
 
-- `models/satellite_world_simple_structure.json`: the default, derived from the local files in `data/space/json/`, rechecked on 27 September 2026.
-- `models/satellite_world_complete_structure2.json`: the existing complete domain model, preserved without changes.
+**Satellite World Complex Structure** traces source observations, publications, refresh reports, manifest declarations, orbital subrecords and spacecraft specifications in the same local data. Its eight explicit hyperclasses expose direct membership, inherited fields and directed roles in Query. It also exercises progressive member visibility when a fitted group has overlapping titles. The audit documents identity, conditional associations, the empty instance population and expected queries. The source mapping below describes the simple structure. [Complex structure and audit](../HBDS/satellite_world_complex_structure/README.md)
 
-The other existing models remain available. Only `satellite_world_complete_structure.json` and `satellite_world_simple_structure_v2.json` were removed.
+The complete satellite diagram remains available as a historical regression fixture. The browser suite still opens, edits and reloads it in an isolated workspace. [Complete diagram](../tests_and_integration/fixtures/legacy_models/satellite_world_complete_structure2.json)
 
 The simple model describes data structures with 11 classes, 3 visual hyperclasses, and 14 links. A deeper audit of all 32 source files added explicit **Decay Record** and **Refresh Status** classes. The [audit findings and complete file coverage](SPACE_DATA_AUDIT.md) explain the redesign, conflicts, join rules, metadata semantics and deliberate omissions. Individual catalog records stay in the source datasets. The diagram loads without those datasets; it does not import them or propagate satellite orbits.
 
@@ -52,11 +51,11 @@ The inspected snapshots contain 70,661 tracked records (35,091 current and 35,57
 - `CURRENT`/`HISTORICAL` partition scope is independent of catalog membership: every supplied tracked record is `PRESENT`. Historical chunks are not a time-series event history.
 - Only `physical_size_estimate` and `rcs_size` are omitted from visible source mappings; both are null throughout the tracked records. Detailed OMM, beam, contour, retrieval and reconciliation fields are grouped in object attributes.
 - `rcs_m2` is radar cross-section, not physical size. Empty or missing source values remain unknown.
-- Hyperclasses provide visual grouping under structural profile v1. They do not assert executable inheritance or semantic membership.
+- In the September structural drawing, enclosures supplied the visual grouping. The registered simple model also stores eleven direct semantic memberships. For example, `CONT(Space Object Catalog)` returns Decay Record, Launch Record, Space Object and Tracking State. The registered complex model stores 61 direct memberships and declares shared attributes on its hyperclasses.
 
 ## Validation
 
-Run `py -3.9 -B scripts/check_project.py` for model, helper, server, and browser checks. The browser suite checks that Decay Record is visible, loads both satellite models, and tests editing, saving, and reloading temporary copies, including preservation of source mappings, record filters and relationship evidence. It also exercises the existing test fixtures, which remain in `test_models/`.
+Run `py -3.9 -B scripts/check_project.py` for model, helper, server, and browser checks. The satellite compatibility suite opens the simple and archived complete diagrams, then edits and reloads temporary copies. The full qualification suite also opens the new registered complex model, verifies gradual member reveal and checks the directed query results at different scales. [Navigation regression](../tests_and_integration/scripts/browser/diagram_navigation_test.py)
 
 Run `py -3.9 -B tools/audit_space_data.py --output doc/SPACE_DATA_AUDIT.json` to repeat the source audit. It reads every file, verifies chunk hashes/sizes/counts and tracked aggregate counts, checks attribute and relationship field references, and reports joins, conflicts and unmapped fields. The [JSON report](SPACE_DATA_AUDIT.json) records the inspected local snapshot and should be regenerated after source data changes.
 

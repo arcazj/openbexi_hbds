@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_tabs:obgeo_workspace:obgeo_tab",
+  "classLinkId": "obgeo_link_tabs",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": [
+    {
+      "classLinkId": "obgeo_link_tabs",
+      "id": "obgeo_ol_tabs_workspace_tab_earthquake",
+      "sourceObjectId": "obgeo_obj_workspace",
+      "targetObjectId": "obgeo_obj_tab_earthquake"
+    },
+    {
+      "classLinkId": "obgeo_link_tabs",
+      "id": "obgeo_ol_tabs_workspace_tab_volcano",
+      "sourceObjectId": "obgeo_obj_workspace",
+      "targetObjectId": "obgeo_obj_tab_volcano"
+    }
+  ]
+}

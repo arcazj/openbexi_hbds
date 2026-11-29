@@ -1,0 +1,639 @@
+{
+  "reviewDate": "2026-11-14",
+  "scope": "Class and hyperclass concept labels in maintained models and test_models; this is a naming audit, not certification of full HBDS semantic inheritance.",
+  "rules": [
+    "Use one coherent concept per class or hyperclass name; a multiword name is valid.",
+    "Review conjunctions, comma lists and slash-separated concepts in context, rather than mechanically forbidding words or punctuation.",
+    "Preserve identifiers, relationships, attributes, memberships, geometry, fixture intent and qualified synonyms."
+  ],
+  "counts": {
+    "models": {
+      "maintainedModels": 16,
+      "archivalBackupSnapshots": 147
+    },
+    "test_models": {
+      "maintainedModels": 35,
+      "archivalBackupSnapshots": 43
+    },
+    "correctedHyperclassLabelsOutsideGeo": 17,
+    "correctedFilesOutsideGeo": 4,
+    "testModelChanges": 0
+  },
+  "corrections": [
+    {
+      "file": "models/multimodal_transportation_diagram.json",
+      "id": "multimodal_transportation_diagram_active_personal_mobility",
+      "type": "hyperclass",
+      "before": "Active / Personal Mobility",
+      "after": "Active Mobility",
+      "reason": "Bicycle and skateboard share active mobility."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_identity_governance",
+      "type": "hyperclass",
+      "before": "Identity / Governance",
+      "after": "Spaceflight Governance",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_launch_deployment",
+      "type": "hyperclass",
+      "before": "Launch / Deployment",
+      "after": "Orbital Deployment",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_orbit_tracking",
+      "type": "hyperclass",
+      "before": "Orbit / Tracking",
+      "after": "Orbit Determination",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_mission_payload",
+      "type": "hyperclass",
+      "before": "Mission / Payload",
+      "after": "Mission Capability",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_bus_subsystems",
+      "type": "hyperclass",
+      "before": "Spacecraft Bus / Subsystems",
+      "after": "Spacecraft Subsystem",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_environment_safety",
+      "type": "hyperclass",
+      "before": "Space Environment / Safety",
+      "after": "Orbital Safety",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_data_services",
+      "type": "hyperclass",
+      "before": "Data Products / Services",
+      "after": "Mission Data Delivery",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_ground_network",
+      "type": "hyperclass",
+      "before": "Ground Segment / Network",
+      "after": "Ground Infrastructure",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_supply_chain",
+      "type": "hyperclass",
+      "before": "Procurement / Supply Chain",
+      "after": "Mission Supply Chain",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_compliance_risk",
+      "type": "hyperclass",
+      "before": "Compliance / Risk",
+      "after": "Mission Assurance",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_operations_lifecycle",
+      "type": "hyperclass",
+      "before": "Operations / Lifecycle",
+      "after": "Mission Operations",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_hc_analytics_digital_twin",
+      "type": "hyperclass",
+      "before": "Analytics / Digital Twin",
+      "after": "Mission Analysis",
+      "reason": "Replace a list of domain aspects with the concept encompassing the existing members."
+    },
+    {
+      "file": "models/satellite_world_simple_structure.json",
+      "id": "satellite_world_simple_structure_hc_catalog",
+      "type": "hyperclass",
+      "before": "Catalog / Lifecycle",
+      "after": "Space Object Catalog",
+      "reason": "Name the shared catalog, dataset or spacecraft-description concept instead of listing presentation aspects."
+    },
+    {
+      "file": "models/satellite_world_simple_structure.json",
+      "id": "satellite_world_simple_structure_hc_orbits",
+      "type": "hyperclass",
+      "before": "Orbit / Provenance",
+      "after": "Orbital Dataset",
+      "reason": "Name the shared catalog, dataset or spacecraft-description concept instead of listing presentation aspects."
+    },
+    {
+      "file": "models/satellite_world_simple_structure.json",
+      "id": "satellite_world_simple_structure_hc_spacecraft",
+      "type": "hyperclass",
+      "before": "Spacecraft / Display",
+      "after": "Spacecraft Description",
+      "reason": "Name the shared catalog, dataset or spacecraft-description concept instead of listing presentation aspects."
+    },
+    {
+      "file": "models/transportation_links.json",
+      "id": "transportation_links_101",
+      "type": "hyperclass",
+      "before": "Active / Personal Mobility",
+      "after": "Active Mobility",
+      "reason": "Bicycle and skateboard share active mobility."
+    }
+  ],
+  "preservedLabels": [
+    {
+      "file": "models/AI_Models_World.json",
+      "id": "C_AI_CHATGPT_MANUAL_MODE",
+      "name": "ChatGPT Pro / Manual Mode",
+      "reason": "Qualified provider/product identity or synonymous authorization terminology, not a list of distinct domain concepts."
+    },
+    {
+      "file": "models/AI_Models_World.json",
+      "id": "C_AI_CLAUDE_OPTION",
+      "name": "Claude / Anthropic Option",
+      "reason": "Qualified provider/product identity or synonymous authorization terminology, not a list of distinct domain concepts."
+    },
+    {
+      "file": "models/AI_Models_World.json",
+      "id": "C_AI_OLLAMA_OPTION",
+      "name": "Local / Ollama Option",
+      "reason": "Qualified provider/product identity or synonymous authorization terminology, not a list of distinct domain concepts."
+    },
+    {
+      "file": "models/human_and_car_links.json",
+      "field": "metadata.name",
+      "name": "Human And Car Links",
+      "reason": "Describes the overall diagram or regression scenario, not a class/hyperclass concept."
+    },
+    {
+      "file": "models/hyperclasse_link_human_and_car.json",
+      "field": "metadata.name",
+      "name": "Hyperclasse Link Human And Car",
+      "reason": "Describes the overall diagram or regression scenario, not a class/hyperclass concept."
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "id": "satellite_world_complete_structure2_license_authorization",
+      "name": "License / Authorization",
+      "reason": "Qualified provider/product identity or synonymous authorization terminology, not a list of distinct domain concepts."
+    },
+    {
+      "file": "test_models/text_010_short_and_long_attributes.json",
+      "field": "metadata.name",
+      "name": "Text 010 Short And Long Attributes",
+      "reason": "Describes the overall diagram or regression scenario, not a class/hyperclass concept."
+    }
+  ],
+  "files": [
+    {
+      "file": "models/AI_Models_World.json",
+      "classes": 70,
+      "hyperclasses": 8,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/bridge_road_links.json",
+      "classes": 4,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/cloud_computing_architecture.json",
+      "classes": 14,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/complex_hyperclass_mail_Carrier_with_links.json",
+      "classes": 19,
+      "hyperclasses": 5,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/hbds_semantic_object_layer_example.json",
+      "classes": 4,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/human.json",
+      "classes": 1,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/human_and_car_links.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/hyperclass_mail_Carrier_with_links.json",
+      "classes": 4,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/hyperclasse_link_human_and_car.json",
+      "classes": 3,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/multimodal_transportation_diagram.json",
+      "classes": 13,
+      "hyperclasses": 6,
+      "changedLabelCount": 1,
+      "status": "corrected"
+    },
+    {
+      "file": "models/openbexi_geo.json",
+      "status": "revised and validated",
+      "report": "doc/geo/README.md",
+      "classes": 39,
+      "hyperclasses": 10,
+      "changedLabelCount": 6
+    },
+    {
+      "file": "models/openbexi_timeline.json",
+      "classes": 17,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/openshift_cloud_network.json",
+      "classes": 9,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "models/satellite_world_complete_structure2.json",
+      "classes": 60,
+      "hyperclasses": 12,
+      "changedLabelCount": 12,
+      "status": "corrected"
+    },
+    {
+      "file": "models/satellite_world_simple_structure.json",
+      "classes": 11,
+      "hyperclasses": 3,
+      "changedLabelCount": 3,
+      "status": "corrected"
+    },
+    {
+      "file": "models/transportation_links.json",
+      "classes": 13,
+      "hyperclasses": 6,
+      "changedLabelCount": 1,
+      "status": "corrected"
+    },
+    {
+      "file": "test_models/edge_020_defaults_empty_attributes.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/fit_026_saved_view_metadata.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_001_single_class_few_attributes.json",
+      "classes": 1,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_002_single_class_many_attributes.json",
+      "classes": 1,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_003_two_classes_attributes.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_004_many_classes_11.json",
+      "classes": 11,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_005_hyperclass_two_children.json",
+      "classes": 2,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_006_hyperclass_many_children.json",
+      "classes": 6,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/layout_007_nested_hyperclasses.json",
+      "classes": 4,
+      "hyperclasses": 3,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_011_short_labels.json",
+      "classes": 3,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_012_long_labels.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_013_class_to_class.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_014_class_to_hyperclass.json",
+      "classes": 3,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_015_hyperclass_to_hyperclass.json",
+      "classes": 2,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_016_hub_fan_multiple_links.json",
+      "classes": 5,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_017_bidirectional_same_elements.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_018_orthogonal_routing_avoidance.json",
+      "classes": 5,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_023_relationship_edge_ports_reference.json",
+      "classes": 5,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_024_dense_relationship_edge_ports.json",
+      "classes": 9,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_025_hyperclass_relationship_edge_ports_dense.json",
+      "classes": 4,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_027_full_rendering_properties.json",
+      "classes": 5,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/links_034_extended_arrow_types.json",
+      "classes": 26,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_019_metallic_palette.json",
+      "classes": 4,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_028_full_dense_rendering_properties.json",
+      "classes": 24,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_029_image_shape_class_bodies.json",
+      "classes": 10,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_030_extended_shape_class_bodies.json",
+      "classes": 14,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_031_class_image_gallery.json",
+      "classes": 8,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_032_flowchart_shape_class_bodies.json",
+      "classes": 21,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/render_033_font_properties.json",
+      "classes": 2,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/semantics_035_object_layer_functors_profiles.json",
+      "classes": 4,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/stress_021_dense_mixed_diagram.json",
+      "classes": 9,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/stress_022_large_performance.json",
+      "classes": 24,
+      "hyperclasses": 2,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/text_008_short_names.json",
+      "classes": 2,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/text_009_long_names.json",
+      "classes": 2,
+      "hyperclasses": 1,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    },
+    {
+      "file": "test_models/text_010_short_and_long_attributes.json",
+      "classes": 1,
+      "hyperclasses": 0,
+      "changedLabelCount": 0,
+      "status": "reviewed; no naming changes needed"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "models/.backups/",
+      "count": 147,
+      "reason": "Historical backup snapshots were inventoried and remain unchanged."
+    },
+    {
+      "path": "models/models_manifest.json",
+      "reason": "Navigation manifest, not an HBDS model."
+    },
+    {
+      "path": "test_models/.backups/",
+      "count": 43,
+      "reason": "Historical backup snapshots were inventoried and remain unchanged."
+    },
+    {
+      "path": "test_models/test_models_manifest.json",
+      "reason": "Navigation manifest, not an HBDS model."
+    }
+  ],
+  "validation": [
+    {
+      "command": "python -B tools/validate_models.py",
+      "result": "passed"
+    },
+    {
+      "command": "python -B tools/validate_test_models.py",
+      "result": "passed"
+    },
+    {
+      "command": "python -B tools/lint_model_naming.py",
+      "result": "passed"
+    },
+    {
+      "check": "Restore each changed class name in memory and compare every model with its tracked baseline",
+      "result": "passed: only class/hyperclass name fields differ outside GEO"
+    },
+    {
+      "command": "scripts/check_project.py --skip-browser",
+      "result": "passed: isolated project regressions, validators and HTTP save/reload including inherited hyperattribute values"
+    },
+    {
+      "command": "tools/validate_geo_model.py",
+      "result": "passed"
+    },
+    {
+      "command": "node tools/render_geo_model.mjs",
+      "result": "passed: full view and 10 detail views; zero clipped labels, zero ellipsized attributes in detail views"
+    },
+    {
+      "check": "Native semantic validation of every maintained model/test model",
+      "files": 51,
+      "semanticModels": 3,
+      "result": "passed without errors or warnings; legacy files retain structural semantics"
+    }
+  ],
+  "limitations": [
+    "Legacy structural examples were not converted into semantic-profile models by this naming pass. Shared attributes, memberships and inherited relationships require separate conceptual review.",
+    "The revised GEO model and its semantic/render validation are recorded under doc/geo/.",
+    "Historical icon-generation metadata may retain labels from the time each icon was generated; icon filenames and references were not changed."
+  ],
+  "geoRevision": {
+    "file": "models/openbexi_geo.json",
+    "outerHyperclassNames": [
+      "Configuration",
+      "Acquisition",
+      "GEO representation",
+      "Presentation",
+      "Filter metadata",
+      "User metadata"
+    ],
+    "sharedHyperattributes": 18,
+    "hyperclassToHyperclassLinks": 1,
+    "sourceFieldPaths": 317
+  }
+}

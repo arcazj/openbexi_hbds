@@ -237,4 +237,98 @@ const unsupportedVersion = structuredClone(model);
 unsupportedVersion.metadata.semanticVersion = 2;
 assert.equal(semantics.validateSemanticModel(unsupportedVersion).valid, false);
 
+const hyperattributes = structuredClone(model);
+const hypergraph = hyperattributes.hypergraph;
+hypergraph.class.find(node => node.id === 'hc_operational').attributes = [
+  { id: 'attr_operation', name: 'operation', type: 'string' }
+];
+hypergraph.class.find(node => node.id === 'hc_space').attributes = [
+  { id: 'attr_epoch', name: 'epoch', type: 'number' }
+];
+hypergraph.class.push(
+  { id: 'hc_tracked', type: 'hyperclass', attributes: [{ id: 'attr_tracking', name: 'tracking', type: 'string' }] },
+  { id: 'hc_location', type: 'hyperclass', attributes: [] }
+);
+hypergraph.membership.push(
+  { id: 'membership_second_base_operational', classId: 'base_b', hyperclassId: 'hc_operational' },
+  { id: 'membership_satellite_tracked', classId: 'satellite', hyperclassId: 'hc_tracked' },
+  { id: 'membership_site_location', classId: 'ground_site', hyperclassId: 'hc_location' }
+);
+hypergraph.link.push({
+  id: 'hyperlink_space_location', sourceClassId: 'hc_space', targetClassId: 'hc_location'
+});
+hypergraph.object[0].attributeValues.push(
+  { attributeId: 'attr_operation', value: 'telemetry' },
+  { attributeId: 'attr_epoch', value: 123 },
+  { attributeId: 'attr_tracking', value: 'tracked' }
+);
+hypergraph.objectLink.push({
+  id: 'object_hyperlink', classLinkId: 'hyperlink_space_location',
+  sourceObjectId: 'satellite_1', targetObjectId: 'site_1'
+});
+const originalHyperattributes = structuredClone(hyperattributes);
+const effectiveAttributes = semantics.getEffectiveClassAttributes(hyperattributes, 'satellite');
+assert.deepEqual(effectiveAttributes.map(attribute => attribute.id), [
+  'attr_operation', 'attr_epoch', 'attr_tracking', 'attr_a', 'attr_b', 'attr_satellite'
+]);
+for (const [attributeId, ownerId] of [['attr_operation', 'hc_operational'], ['attr_epoch', 'hc_space'], ['attr_tracking', 'hc_tracked']]) {
+  const attribute = effectiveAttributes.find(item => item.id === attributeId);
+  assert.equal(attribute.inherited, true);
+  assert.equal(attribute.membershipBased, true);
+  assert.equal(attribute.declaredOnClassId, ownerId);
+  assert.equal(attribute.declaredOnHyperclassId, ownerId);
+}
+assert.equal(effectiveAttributes.find(attribute => attribute.id === 'attr_a').membershipBased, false);
+assert.equal(effectiveAttributes.filter(attribute => attribute.id === 'attr_epoch').length, 1,
+  'a shared hyperattribute reached through several membership paths has one identity');
+assert.equal(effectiveAttributes.some(attribute => attribute.id === 'attr_visual_only'), false);
+assert.deepEqual(semantics.getEffectiveClassAttributes(hyperattributes, 'missing'), []);
+const nestedHyperattributes = semantics.getEffectiveClassAttributes(hyperattributes, 'hc_operational');
+assert.equal(nestedHyperattributes.find(attribute => attribute.id === 'attr_epoch').inherited, true);
+assert.equal(nestedHyperattributes.find(attribute => attribute.id === 'attr_operation').inherited, false);
+assert.equal(semantics.validateSemanticModel(hyperattributes).valid, true,
+  'object values and object links may reference hyperclass definitions through explicit membership');
+for (const [classId, expectedRole] of [['satellite', 'source'], ['ground_site', 'target']]) {
+  const link = semantics.getEffectiveClassLinks(hyperattributes, classId).find(item => item.id === 'hyperlink_space_location');
+  assert.equal(link.membershipBased, true);
+  assert.equal(link.effectiveRoles[0].role, expectedRole);
+  assert.equal(link.effectiveRoles[0].via, 'membership');
+}
+assert.deepEqual(hyperattributes, originalHyperattributes,
+  'effective views must not materialize inherited declarations or object relationships');
+
+const transitiveOnly = structuredClone(hyperattributes);
+transitiveOnly.hypergraph.membership = transitiveOnly.hypergraph.membership.filter(item => item.id !== 'membership_satellite_space');
+assert.ok(semantics.getEffectiveClassAttributes(transitiveOnly, 'satellite').some(attribute => attribute.id === 'attr_epoch'),
+  'membership inherited from a regular superclass must traverse nested hyperclasses');
+assert.equal(semantics.validateSemanticModel(transitiveOnly).valid, true);
+
+const noSemanticMembers = structuredClone(hyperattributes);
+noSemanticMembers.hypergraph.membership = [];
+assert.equal(semantics.getEffectiveClassAttributes(noSemanticMembers, 'satellite').some(attribute => attribute.id === 'attr_epoch'), false);
+assert.ok(semantics.validateSemanticModel(noSemanticMembers).errors.some(error => error.includes('attr_epoch is not effective')));
+const cyclicMembership = structuredClone(hyperattributes);
+cyclicMembership.hypergraph.membership.push({ id: 'membership_cycle', classId: 'hc_space', hyperclassId: 'hc_operational' });
+assert.ok(semantics.validateSemanticModel(cyclicMembership).errors.some(error => error.includes('membership cycle detected')));
+
+const homonymous = structuredClone(hyperattributes);
+homonymous.hypergraph.class.find(node => node.id === 'hc_tracked').attributes[0].name = 'epoch';
+let homonymResult = semantics.validateSemanticModel(homonymous);
+assert.equal(homonymResult.valid, false);
+assert.ok(homonymResult.errors.some(error => error.includes('incompatible inherited attribute types for "epoch"')));
+assert.equal(semantics.getEffectiveClassAttributes(homonymous, 'satellite').filter(attribute => attribute.name === 'epoch').length, 2,
+  'even incompatible homonyms must retain their distinct definition IDs');
+homonymous.hypergraph.class.find(node => node.id === 'hc_tracked').attributes[0].type = 'integer';
+homonymResult = semantics.validateSemanticModel(homonymous);
+assert.equal(homonymResult.valid, true, 'integer and number declarations overlap');
+assert.ok(homonymResult.warnings.some(warning => warning.includes('distinct inherited attributes named "epoch"')));
+homonymous.hypergraph.class.find(node => node.id === 'hc_tracked').attributes[0].type = 'string | null';
+assert.equal(semantics.validateSemanticModel(homonymous).valid, false);
+homonymous.hypergraph.class.find(node => node.id === 'hc_tracked').attributes[0].type = 'string | number';
+assert.equal(semantics.validateSemanticModel(homonymous).valid, true, 'union types are compared by overlap');
+homonymous.hypergraph.class.find(node => node.id === 'hc_tracked').attributes[0].type = 'custom-domain';
+homonymResult = semantics.validateSemanticModel(homonymous);
+assert.equal(homonymResult.valid, true, 'custom descriptive types remain uninterpreted');
+assert.ok(homonymResult.warnings.length > 0);
+
 console.log('HBDS semantics tests passed.');

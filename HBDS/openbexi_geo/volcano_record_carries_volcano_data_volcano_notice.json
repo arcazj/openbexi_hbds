@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "openbexi_geo",
+  "collectionId": "obgeo_link_volcano_data:obgeo_volcano_record:obgeo_volcano",
+  "classLinkId": "obgeo_link_volcano_data",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "structureId": "multimodal_transportation_diagram",
+  "collectionId": "multimodal_transportation_diagram_link_water_space_waterways:multimodal_transportation_diagram_waterway_network:multimodal_transportation_diagram_space_mission",
+  "classLinkId": "multimodal_transportation_diagram_link_water_space_waterways",
+  "kind": "objectLinkCollection",
+  "storageMode": "inline",
+  "objectLinks": []
+}

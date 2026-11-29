@@ -1,0 +1,16 @@
+{
+  "objects": [
+    {
+      "id": "8c7d9e8e-5ac8-4a62-9cc0-dc89a2c44271",
+      "attributes": {
+        "Name": "Pinehaven Branch Post Office"
+      }
+    },
+    {
+      "id": "c800557f-0954-4ef6-982c-7c12f279aac4",
+      "attributes": {
+        "Name": "Alderbrook Main Post Office"
+      }
+    }
+  ]
+}
