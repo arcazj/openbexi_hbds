@@ -181,18 +181,24 @@ def installed_check(args):
             if not args.skip_browser and initial_version==version: browser_check(base,version)
             legacy = (data/'models/human_and_car_links.json').is_file()
             modified=data/('models/human_and_car_links.json' if legacy else 'HBDS/human_and_car_links/human_and_car_links.json')
+            removed_name = 'bridge_road_links.json'
+            removed_endpoint = '/api/models/' + removed_name
             model=read_json(modified);model.setdefault('metadata',{})['packageTest']='Keep user changes'
             if legacy:
                 # Old releases need not understand the new database API.
                 modified.write_text(json.dumps(model),encoding='utf-8')
-                (data/'models/transportation_links.json').unlink()
+                (data/'models'/removed_name).unlink()
                 (data/'models/custom_user.json').write_text(json.dumps(model),encoding='utf-8')
                 backup=data/'models/.backups/user-work.json'
             else:
                 loaded=request_json(base,'/api/models/'+modified.name)
                 request_json(base,'/api/models/'+modified.name,method='POST',payload=model,headers={'If-Match':loaded['metadata']['revision']})
-                removed=request_json(base,'/api/models/transportation_links.json')
-                request_json(base,'/api/models/transportation_links.json',method='DELETE',headers={'If-Match':removed['metadata']['revision']})
+                protected_endpoint = '/api/models/transportation_links.json'
+                protected = request_json(base, protected_endpoint)
+                refusal = request_json(base, protected_endpoint, method='DELETE', headers={'If-Match':protected['metadata']['revision']}, expected=(409,))
+                assert refusal['error']['code'] == 'protected_model'
+                removed=request_json(base,removed_endpoint)
+                request_json(base,removed_endpoint,method='DELETE',headers={'If-Match':removed['metadata']['revision']})
                 request_json(base,'/api/models/custom_user.json',method='POST',payload=model)
                 backup=modified.parent/'.backups/user-work.json'
             backup.parent.mkdir(parents=True,exist_ok=True);backup.write_text('user backup')
@@ -226,7 +232,7 @@ def installed_check(args):
             if not args.skip_browser: browser_check(base,version)
             modified=data/'HBDS/human_and_car_links/human_and_car_links.json'
             assert read_json(modified)['metadata']['packageTest']=='Keep user changes'
-            request_json(base,'/api/models/transportation_links.json',expected=(404,410))
+            request_json(base,removed_endpoint,expected=(404,410))
             custom=request_json(base,'/api/models/custom_user.json')['model']
             assert custom['metadata']['packageTest']=='Keep user changes'
             assert not (data/'models').exists(),'Upgrade recreated the physical legacy directory'
