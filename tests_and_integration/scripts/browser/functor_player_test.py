@@ -377,12 +377,16 @@ def main():
                 assert not unexpected, unexpected
         except BaseException:
             if page:
-                if page.evaluate("typeof window.mapHit==='function'"):
-                    print("Overview target", page.evaluate("mapHit()"), flush=True)
-                if page.evaluate("typeof window.letterFocus==='function'"):
-                    print("Letter focus", page.evaluate("letterFocus()"), flush=True)
-                print("Player state", page.evaluate("window.p && ({mode:p.dataset.mode, checked:p.dataset.checked,text:p.innerText.slice(0,1600)})"), flush=True)
-                print("Browser errors", page.significant_errors(), flush=True)
+                try:
+                    state = page.evaluate("""({
+                        overview: typeof window.mapHit === 'function' ? window.mapHit() : null,
+                        focus: typeof window.letterFocus === 'function' ? window.letterFocus() : null,
+                        player: window.p && {mode:p.dataset.mode, checked:p.dataset.checked, text:p.innerText.slice(0,1600)}
+                    })""", timeout=2)
+                    print("Player diagnostics", state, flush=True)
+                    print("Browser errors", page.significant_errors(), flush=True)
+                except (OSError, browser.BrowserRegressionError) as error:
+                    print("Player diagnostics unavailable", error, flush=True)
             raise
         finally:
             if page:

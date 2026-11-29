@@ -494,10 +494,19 @@ class BrowserPage:
         except Exception:
             pass
 
+    def start_navigation(self, url: str) -> dict:
+        # Chromium acknowledges navigation after the first document response.
+        # A cold Windows runner can spend more than ten seconds reaching it.
+        result = self.cdp.send("Page.navigate", {"url": url}, timeout=60)["result"]
+        if result.get("errorText"):
+            raise BrowserRegressionError(f"Could not navigate to {url}: {result['errorText']}")
+        return result
+
     def navigate(self, url: str) -> None:
         start_index = len(self.cdp.events)
-        self.cdp.send("Page.navigate", {"url": url}, timeout=10)
-        self.wait_for_load(start_index=start_index)
+        result = self.start_navigation(url)
+        if result.get("loaderId"):  # Same-document navigation does not reload the page.
+            self.wait_for_load(start_index=start_index)
 
     def wait_for_load(self, *, start_index: int | None = None, timeout: float = 25.0) -> None:
         event_start = len(self.cdp.events) if start_index is None else start_index
@@ -2325,7 +2334,7 @@ def run_save_safety_regression(base_url: str, debug_port: int) -> None:
 def run_shell_menu_version_regression(base_url: str, debug_port: int) -> None:
     page = BrowserPage(create_target(debug_port))
     try:
-        page.cdp.send("Page.navigate", {"url": f"{base_url}/index.html"}, timeout=10)
+        page.start_navigation(f"{base_url}/index.html")
         version_state = wait_for(
             page,
             """
