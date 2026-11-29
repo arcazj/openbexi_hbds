@@ -1,4 +1,5 @@
 import { queryServerDatabase } from './hbds_server_api.js?v=server-api-20260718a';
+import { objectSession, prepareModelObjects } from './hbds_object_session.js';
 import { formatInstanceValue as valueText, instanceSelectionFrame } from './hbds_instance_queries.js';
 import { createPagination } from './hbds_pagination.js';
 import { explainError, explainStep, resultName, resultProvenance } from './hbds_functor_explanation.js';
@@ -93,6 +94,9 @@ export function createSavedBuilder(section, results, hooks) {
     <button id="${id('copy')}" type="button" disabled>Copy JSON</button></div><div id="${id('trace')}"></div>
     <div id="${id('output')}" aria-live="polite"></div>`;
   const $ = part => section.ownerDocument.getElementById(id(part));
+  const standaloneNote=el('p','Browsing the saved object snapshot in this tab.','mq-muted');
+  standaloneNote.hidden=true;
+  if (!metadata) $('body').before(standaloneNote);
   let sourceName='', sourceKey='', epoch=0, generation=0, info=null, opening=null, activeQuery=null;
   let entries=[], type='class', selected=[], all=false, selectionKind=null, steps=[], stage=null, offset=0, size=25, search='';
   let firstFunctor='OBJ', incoming=false, connected=false, suspended=false, lastResult=null, recoveryUsed=false;
@@ -136,7 +140,7 @@ export function createSavedBuilder(section, results, hooks) {
     if (metadata) return;
     const objectResults=lastResult?.type==='object';
     if (!info || !hooks.isActive() || (!objectResults && !selection?.object)) { hooks.diagram({open:false}); return; }
-    hooks.diagram({open:true,name:sourceName,revision:info.revision,classes:info.classes,structureLinks:info.structureLinks,
+    hooks.diagram({open:true,name:sourceName,standalone:!connected,revision:info.revision,classes:info.classes,structureLinks:info.structureLinks,
       query:objectResults?activeQuery:null,stage,search,classCounts:objectResults?resultClasses():{},selection:selection?.object ? {
         record:refOf(selection.record),object:selection.object,links:selection.connections?.items || [],peer:selection.peer
       }:null});
@@ -168,7 +172,9 @@ export function createSavedBuilder(section, results, hooks) {
   }
   async function fetchPage(payload, pin) {
     const serial=epoch, revision=info?.revision;
-    const response=await queryServerDatabase(sourceName,{...payload,...(pin && revision ? {expectedRevision:revision} : {})},{timeoutMs:30000});
+    const request={...payload,...(pin && revision ? {expectedRevision:revision} : {})};
+    const response=metadata ? await queryServerDatabase(sourceName,request,{timeoutMs:30000}) :
+      await objectSession().query(sourceName,request,connected);
     if (serial!==epoch || pin && revision!==info?.revision) throw new Error('Model selection changed.');
     if (!response.ok) {
       if (response.error?.code==='revision_conflict') {
@@ -519,6 +525,7 @@ export function createSavedBuilder(section, results, hooks) {
     $('add').disabled=input==='scalar'||steps.some(s=>!s.functor)||steps.length>=32 || firstFunctor && !all && !selected.length;
   }
   function renderEditor() {
+    standaloneNote.hidden=connected || !info;
     const body=$('body');body.replaceChildren();
     if (metadata && !info) return;
     if (firstFunctor || !info) {
@@ -612,7 +619,7 @@ export function createSavedBuilder(section, results, hooks) {
     renderEditor();if(!metadata)activate();run();
   }
   function open() {
-    if (!sourceName || !connected || suspended) return Promise.resolve(false);
+    if (!sourceName || metadata && !connected || suspended) return Promise.resolve(false);
     if (info) return Promise.resolve(true);
     if (opening) return opening;
     const serial=epoch;
@@ -624,6 +631,7 @@ export function createSavedBuilder(section, results, hooks) {
         info=loaded;section.dataset.model=sourceName;section.dataset.revision=info.revision;
         entries=[...hooks.catalog(),...info.extensions].filter(e=>info.functors.includes(e.name) && (!metadata||metadataFunctor(e)));
         if (firstFunctor && type==='class' && selected.length) selected=info.classes.filter(c=>selected.some(s=>s.id===c.id));
+        if (!metadata && connected) prepareModelObjects(sourceName,true,info.revision);
         renderEditor();status('');hooks.capabilitiesChanged();return true;
       } catch(error) {
         if (serial===epoch) status(error.message,true);
@@ -646,7 +654,7 @@ export function createSavedBuilder(section, results, hooks) {
     suspend();suspended=false;sourceName=name;sourceKey=id;connected=online;recoveryUsed=false;
     if (changed) {type='class';selected=[];all=false;selectionKind=null;firstFunctor='OBJ';incoming=false;steps=[newStep('OBJ')];stage=null;}
     renderEditor();
-    if (!name || !online) {status(name?'Connect to the HBDS server to query saved objects.':'Choose a saved model to query instances.');return;}
+    if (!name || metadata && !online) {status(name?'Connect to the HBDS server for saved metadata queries.':'Choose a saved model to query instances.');return;}
     if (metadata && !hooks.isActive()) return;
     const serial=epoch;
     open().then(ready=>{if(ready && epoch===serial && (selected.length || all))run();});
@@ -669,7 +677,7 @@ export function createSavedBuilder(section, results, hooks) {
     hooks.focus([operand]);
     if (!sourceName || suspended) return;
     if (info && !cls) return;
-    const retry=!info && connected && !opening,serial=epoch;
+    const retry=!info && !opening,serial=epoch;
     loadPlan({input:{type:'class',items:[operand]},steps:[{functor:'OBJ'}]});
     if (retry && await open() && serial===epoch && hooks.isActive()) run();
   }

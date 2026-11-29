@@ -4,6 +4,9 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
 from diagram_navigation_test import ROOT, Server, Cases, browser, seed
 from _collaboration_support import request
@@ -163,9 +166,73 @@ def check_workspace(page, base, workspace, report_dir):
          "both links restored together")
 
 
+def check_standalone(page, base, workspace="models", stop=None):
+    identity, _, expected, edges = reference()
+    initial = "models" if workspace == "preview" else workspace
+    page.navigate(base + "/index.html?standalone=" + workspace + "#" + initial)
+    page.evaluate("""window.d=()=>document.getElementById('view-frame').contentDocument;
+        window.q=()=>document.getElementById('query-frame').contentDocument;""")
+    def wait(expression, label):
+        browser.wait_for(page, "return Boolean(" + expression + ");", workspace + ": " + label, timeout=25)
+    wait("d()?.defaultView?.HBDSQuerySource && d().querySelector('option[value*=\"hyperclass_mail_Carrier_with_links.json\"]')",
+         "Mail in the " + workspace + " selector")
+    if workspace == "preview":
+        page.click('[data-view="query"]')
+        browser.wait_for(page, """const model=q().getElementById('mq-model');
+            if (!model || model.disabled) return false;
+            model.click();
+            const option=q().querySelector('#mq-model-list [data-value="HBDS/hyperclass_mail_Carrier_with_links/hyperclass_mail_Carrier_with_links.json"]');
+            if (!option) return false;
+            option.click();return true;""", "select the saved Mail model in Query")
+        page.evaluate("""window.d=()=>document.getElementById('query-preview-frame').contentDocument;""")
+    elif workspace != "tests":
+        page.evaluate("""(name=>{const select=d().querySelector('#test-model-select,#model-select');
+            select.value=[...select.options].find(o=>o.value.endsWith('/'+name+'.json') || o.value==='server:'+name+'.json').value;
+            select.dispatchEvent(new Event('change',{bubbles:true}));})(%s)""" % json.dumps(MAIL))
+    wait("d()?.querySelector('.class-label[data-class=Letter]')","Mail diagram")
+    if stop:
+        stop()
+    # Edit and Tests keep their existing diagram when the user opens Query.
+    if workspace in ("edit", "tests"):
+        page.click('[data-view="query"]')
+    point=browser.wait_for(page,"""
+      const title=d().querySelector('.class-label[data-class=Letter][role=button]');
+      if (!title) return false;
+      const box=title.getBoundingClientRect(), frame=d().defaultView.frameElement.getBoundingClientRect();
+      const y=box.top+box.height/2;
+      for (const ratio of [.5,.25,.75]) {
+        const x=box.left+box.width*ratio;
+        if (title.contains(d().elementFromPoint(x,y))) return {x:frame.left+x,y:frame.top+y};
+      }
+      return false;""","clickable Letter class title")
+    for event in ("mousePressed","mouseReleased"):
+        page.cdp.send("Input.dispatchMouseEvent", dict(type=event,button="left",clickCount=1,**point))
+    wait("q().getElementById('sq-count')?.textContent==='180' && d().querySelector('.hi-object')", "180 Letter objects in standalone OBJ")
+    wait("document.getElementById('connection-value').textContent==='Not connected'","standalone connection state")
+    page.evaluate("""window.letter=()=>[...d().querySelectorAll('.hi-class')].find(c=>c.getAttribute('aria-label')==='Letter objects');
+        window.letterIds=()=>[...letter().querySelectorAll('.hi-object')].map(b=>b.dataset.objectId);""")
+    first=page.evaluate("letterIds()")
+    assert identity in first
+    page.evaluate("letter().querySelector('.hi-object[data-object-id='+CSS.escape("+json.dumps(identity)+")+']').click()")
+    wait("q().querySelectorAll('.sq-connection').length===2 && d().querySelectorAll('.hi-value').length===12","offline Mail attributes and links")
+    assert page.evaluate("Object.fromEntries([...d().querySelectorAll('.hi-value')].map(x=>[x.dataset.declaration,x.textContent]))")=={k:v[2] for k,v in expected.items()}
+    wait("d().querySelectorAll('.hi-instance-edge').length===2", "both visible offline Mail links")
+    assert sorted(page.evaluate("[...d().querySelectorAll('.hi-instance-edge')].map(g=>g.dataset.id)"))==sorted(edges)
+    page.evaluate("letter().querySelector('.hbds-pagination button[data-control=next]').click()")
+    wait("letter().querySelector('.hi-counter').dataset.page.startsWith('2/')","second Letter page without the API")
+    assert set(first)!=set(page.evaluate("letterIds()"))
+    page.evaluate("""d().querySelector('.class-label[data-class=Package]').dispatchEvent(
+        new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))""")
+    wait("q().getElementById('sq-count').textContent==='120' && d().querySelector('.hi-class[aria-label=\"Package objects\"] .hi-object')",
+         "select another class on the same disconnected diagram")
+
+
 def main():
     modes = ("tests", "edit", "models")
-    cases = Cases("browser", ["mail.display.api", *["mail.display." + mode for mode in modes]])
+    disconnects = {"models":"mail.display.server_stopped", "tests":"mail.display.tests_server_stopped",
+                   "edit":"mail.display.edit_server_stopped", "preview":"mail.display.preview_server_stopped"}
+    cases = Cases("browser", ["mail.display.api", *["mail.display." + mode for mode in modes],
+                              *disconnects.values(), "mail.display.static"])
     output = os.getenv("HBDS_ARTIFACT_DIR")
     report_dir = Path(output) if output else None
     if report_dir:
@@ -186,6 +253,30 @@ def main():
                 with cases.case("mail.display." + mode):
                     check_workspace(page, server.base, mode, report_dir)
             assert not page.significant_errors(), page.significant_errors()
+            page.cdp.send("Network.enable")
+            page.cdp.send("Network.setBlockedURLs", {"urls":["*://localhost:8010/*","*://127.0.0.1:8010/*"]})
+            def stop():
+                server.process.terminate()
+                server.process.wait(timeout=8)
+            for workspace, case in disconnects.items():
+                with cases.case(case):
+                    check_standalone(page, server.base, workspace, stop)
+                    server.restart()
+                    browser.wait_for(page, """return window.HBDS_SERVER_STATE==='connected'
+                        && [...q().getElementById('sq-functor').options].some(o=>o.value==='OATTN')
+                        && q().getElementById('sq-count').textContent==='120';""",
+                        "reconnect to the live database with Package still selected")
+            with cases.case("mail.display.static"):
+                class Files(SimpleHTTPRequestHandler):
+                    def log_message(self, *args):
+                        pass
+                with ThreadingHTTPServer(("127.0.0.1", 0), partial(Files,directory=ROOT)) as static:
+                    thread=Thread(target=static.serve_forever,daemon=True);thread.start()
+                    try:
+                        check_standalone(page, "http://127.0.0.1:"+str(static.server_port))
+                    finally:
+                        static.shutdown()
+                        thread.join()
         finally:
             if page:
                 page.close()

@@ -580,6 +580,15 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
         count(223)
         page.evaluate("queryDoc.querySelector('#mq-catalog-search').value='OATT';queryDoc.querySelector('#mq-catalog-search').dispatchEvent(new Event('input'))")
         check("queryDoc.querySelector('#mq-catalog-list').textContent.includes('Unavailable')",'Unavailable capabilities were not explained')
+        choose('mq-model', 'HBDS/hyperclass_mail_Carrier_with_links/hyperclass_mail_Carrier_with_links.json')
+        wait_for(page, """return queryDoc.getElementById('sq-builder').dataset.model==='hyperclass_mail_Carrier_with_links.json'
+          && Boolean(document.getElementById('query-preview-frame').contentDocument.querySelector('.class-label[data-class=Letter]'));""",
+          'Mail objects ready on the built-in static server')
+        page.evaluate("""document.getElementById('query-preview-frame').contentDocument.querySelector('.class-label[data-class=Letter]')
+          .dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));""")
+        wait_for(page, """return queryDoc.getElementById('sq-count').textContent==='180'
+          && Boolean(document.getElementById('query-preview-frame').contentDocument.querySelector('.hi-class[aria-label="Letter objects"] .hi-object'));""",
+          '180 Letter objects on the built-in static server')
         # The shell's connection probe correctly receives 404 from static-only hosting.
         errors = [error for error in page.significant_errors() if not ('404 (Not Found)' in error and error.endswith(static_base+'/api/health'))]
         assert not errors, '\n'.join(errors[:8])

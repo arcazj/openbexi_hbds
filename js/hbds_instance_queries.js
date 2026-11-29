@@ -1,4 +1,4 @@
-// Presentation adapter for the saved database; execution stays on the HBDS server.
+// Shared type signatures and presentation for saved instance queries.
 import { virtualQueryId as virtual } from './hbds_metamodel_queries.js';
 
 export function instanceSelectionFrame(object, links = [], peer) {

@@ -1045,6 +1045,9 @@ class DatabaseStore:
                 return safe_path(base,manifest['metamodel']['path'])
             if local=='manifest.json': return base/'manifest.json'
             if local=='schema-map.json' and 'schemaMap' in manifest: return safe_path(base,manifest['schemaMap']['path'])
+            for key in ('metamodel','schemaMap'):
+                ref=manifest.get(key)
+                if ref and local==ref['path']: return safe_path(base,local)
             for spec in manifest['collections']:
                 if local==spec['entryPath']:
                     pinned=spec.get('entryData',spec['data'])
@@ -1052,6 +1055,8 @@ class DatabaseStore:
                     return safe_path(base,pinned['path'])
                 if local==spec['data']['path']: return safe_path(base,local)
                 if local==spec.get('entryData',{}).get('path'): return safe_path(base,local)
+            for spec in manifest['collections']:
+                if spec.get('storageMode')=='inline': continue
                 descriptor=self._file(base,spec['data'])
                 for part in descriptor.get('parts',[]):
                     if local==part['path']: return safe_path(base,local)

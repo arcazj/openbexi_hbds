@@ -47,6 +47,8 @@
     /* ---------- Imports ---------- */
     import * as THREE from 'three';
     import { installQuerySource } from './js/hbds_query_bridge.js?v=panels-v1';
+    import { prepareModelObjects } from './js/hbds_object_session.js';
+    import { productionModelPath } from './js/hbds_structure_registry.js?v=release-2.7.1';
     import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
     import {CSS2DRenderer} from 'three/addons/renderers/CSS2DRenderer.js';
     import {updateLabelFontSizes} from './js/hbds_class.js?v=release-2.7.1';
@@ -460,19 +462,24 @@
             const label = document.getElementById('model-select')?.selectedOptions?.[0]?.textContent?.trim() || modelPath;
             setLoadStatus(`Load status: loading ${label}`, 'warn');
             try {
-                const loadedFromServer = isServerModelValue(modelPath);
+                let loadedFromServer = isServerModelValue(modelPath);
                 const loadedModel = await withCanvasLoadProgress(`Loading ${label}`, async progress => {
-                    let model;
+                    let model, result;
                     progress.update(18, `Fetching ${label}`);
                     if (loadedFromServer) {
-                        const result = await loadServerModel(modelNameFromValue(modelPath), { timeoutMs: 6000 });
-                        if (!result.ok) throw new Error(result.error?.message || 'Server load failed');
+                        result = await loadServerModel(modelNameFromValue(modelPath), { timeoutMs: 6000 });
+                        if (!result.ok && result.error?.code !== 'network_error') throw new Error(result.error?.message || 'Server load failed');
+                        loadedFromServer = result.ok;
+                    }
+                    if (loadedFromServer) {
+                        await prepareModelObjects(modelNameFromValue(modelPath), true, result.data.metadata?.revision);
                         progress.update(48, `Rendering ${label}`);
                         await yieldToBrowser();
                         model = setData(result.data.model, { context: getModelContext(), refresh: true, optimizeLayout: true });
                         updateCanvasModelTitle(result.data.metadata?.label || label);
                     } else {
-                        model = await loadAndRenderScene(modelPath, getModelContext(), { allowedBasePath: 'HBDS/', optimizeLayout: true });
+                        await prepareModelObjects(modelNameFromValue(modelPath), false);
+                        model = await loadAndRenderScene(productionModelPath(modelPath), getModelContext(), { allowedBasePath: 'HBDS/', optimizeLayout: true });
                         updateCanvasModelTitle();
                     }
                     progress.update(78, `Fitting ${label}`);

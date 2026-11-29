@@ -2,6 +2,7 @@
 import { modelSourceConfig, productionModelPath, PRODUCTION_ROOT } from './hbds_structure_registry.js?v=release-2.7.1';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { installQuerySource, announceQuerySource } from './hbds_query_bridge.js?v=query-panel-v2';
+import { prepareModelObjects } from './hbds_object_session.js';
 import { updateDiagramDetail } from './hbds_diagram_detail.js';
 import { installFunctorSuite } from './hbds_functor_suite_view.js';
 import { mailModel, mailTitle } from './hbds_mail_functor_suite.js';
@@ -10202,6 +10203,7 @@ async function handleLoadModel(options = {}) {
     let model;
     progress.update(18, `Fetching ${selectedLabel}`);
     const reference = testsWorkspace && value === mailReferencePath;
+    const registered = reference || MODEL_SOURCE_CONFIG.scope === 'models';
     if (isServerModelValue(value) || (COLLABORATION_DRAFT_SCOPE && serverConnected)) {
       const result = await loadScopedModel(modelNameFromValue(value), {
         modelScope: reference ? 'models' : COLLABORATION_DRAFT_SCOPE,
@@ -10209,10 +10211,13 @@ async function handleLoadModel(options = {}) {
       });
       if (!isCurrentModelLoad(requestId, value)) return null;
       if (!result.ok) throw new Error(result.error?.message || 'Server load failed');
+      if (registered) await prepareModelObjects(modelNameFromValue(value), true, result.data.metadata?.revision);
+      if (!isCurrentModelLoad(requestId, value)) return null;
       progress.update(48, `Rendering ${selectedLabel}`);
       await yieldToBrowser({ timeoutMs: 16 });
       model = setData(result.data.model, { context: ctx(), refresh: true, optimizeLayout: $('auto-optimize-toggle').checked });
     } else {
+      if (registered) await prepareModelObjects(modelNameFromValue(value), false);
       model = await loadAndRenderScene(value, ctx(), {
         allowedBasePath: reference ? PRODUCTION_ROOT : TEST_MODEL_ROOT,
         defaultBasePath: reference ? PRODUCTION_ROOT : TEST_MODEL_ROOT,

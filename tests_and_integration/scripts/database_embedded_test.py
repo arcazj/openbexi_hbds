@@ -71,6 +71,11 @@ def roundtrip(mode):
         expected_query=graph_query(store);assert len(expected_query)==1
         base=store.root/'Demo'
         atomic_bytes(base/'.snapshots/abandoned/partial.json',b'{"unused":true}\n')
+        for key in ('metamodel','schemaMap'):
+            path=before['manifest'][key]['path']
+            assert store.public_asset('Demo/'+path)==base/path
+        assert store.public_asset('Demo/'+before['manifest']['typedGraph']['path']) is None
+        assert store.public_asset('Demo/.snapshots/abandoned/partial.json') is None
         atomic_bytes(base/'notes.json',b'{"keep":true}\n')
         atomic_bytes(root/'test_models/example.json',b'{"keep":"Tests unchanged"}\n')
         tests=migration.test_hashes(root);archive=root/'migration_archives/embed'

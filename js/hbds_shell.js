@@ -1,4 +1,7 @@
 import { listQueryModels, loadQueryModel } from './hbds_query_models.js?v=panels-v1';
+import { createObjectSession, prepareModelObjects } from './hbds_object_session.js';
+
+window.HBDSObjectSession = createObjectSession();
 
 const frame = document.getElementById('view-frame');
 const queryFrame = document.getElementById('query-frame');
@@ -55,6 +58,7 @@ function setServerConnectionState(state) {
   const connected = serverConnectionState === 'connected';
   if (activeView === 'query' && queryReady && wasConnected !== connected) {
     sendQueryMessage({type:'hbds-query-connection', connected});
+    refreshQueryModels();
   }
   broadcastServerConnectionState();
 }
@@ -189,7 +193,7 @@ async function refreshQueryModels() {
   sendModelChoices();
   const models = await listQueryModels(serverConnectionState === 'connected');
   if (request !== queryModelsRequest || activeView !== 'query') return;
-  queryModels = models;
+  if (models.length || serverConnectionState === 'connected') queryModels = models;
   sendModelChoices();
 }
 function ensurePreview() {
@@ -230,9 +234,13 @@ async function selectQueryModel(value) {
   }
   try {
     let savedRevision;
-    const model = await loadQueryModel(entry, revision=>{savedRevision=revision;});
+    const useServer = Boolean(entry.server && serverConnectionState === 'connected');
+    const model = await loadQueryModel({...entry,server:useServer}, revision=>{savedRevision=revision;});
     if (request !== queryModelRequest || activeView !== 'query') return;
-    const preview = await ensurePreview();
+    const [preview] = await Promise.all([
+      ensurePreview(),
+      entry.scope === 'models' ? prepareModelObjects(entry.name,useServer,savedRevision) : undefined
+    ]);
     if (request !== queryModelRequest || activeView !== 'query') return;
     showQueryPreview(true);
     try {
@@ -359,6 +367,9 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Load the controls and catalog while the app origin is still reachable, even
+// when the user's first query starts with a class click after stopping the server.
+queryFrame.src = 'functor_queries.html?embeddedShell=1';
 const initialView = window.location.hash.slice(1);
 selectView(initialView === 'help' || initialView === 'query' || views[initialView] ? initialView : 'models', { skipHash: !initialView });
 refreshServerConnectionState({ showConnecting: true });

@@ -1,4 +1,4 @@
-import { queryServerDatabase } from './hbds_server_api.js?v=server-api-20260718a';
+import { objectSession } from './hbds_object_session.js';
 import { formatInstanceValue } from './hbds_instance_queries.js';
 import { createPagination, objectPagerSpace } from './hbds_pagination.js';
 import { canShowObjectRows, setInstanceDetail } from './hbds_diagram_detail.js';
@@ -320,9 +320,9 @@ export function createInstanceDiagram(viewport, diagram) {
     const gen=++c.generation,token=sceneToken;
     c.pagination.element.setAttribute('aria-busy','true');
     try {
-      const reply=await queryServerDatabase(options.name,{workspace:'execute',...options.query,expectedRevision:options.revision,
+      const reply=await objectSession().query(options.name,{workspace:'execute',...options.query,expectedRevision:options.revision,
         ...(options.stage==null?{}:{stage:options.stage}),classId:c.cls.id,offset:c.offset,size:pageSize,
-        search:c.search.value,withinSearch:options.search||''},{timeoutMs:30000});
+        search:c.search.value,withinSearch:options.search||''},!options.standalone);
       if(token!==sceneToken || gen!==c.generation)return;
       if(!reply.ok) {
         if(reply.error?.code==='revision_conflict') post('hbds-instance-revision');
@@ -380,7 +380,7 @@ export function createInstanceDiagram(viewport, diagram) {
   }
   function update(config) {
     if(!config?.open){close();return;}
-    const key=JSON.stringify([config.name,config.revision,config.query,config.stage,config.search]);
+    const key=JSON.stringify([config.name,config.revision,config.standalone,config.query,config.stage,config.search]);
     if(!root || queryKey!==key) {close();options=config;queryKey=key;mount();}
     else options=config;
     updateSelection();
