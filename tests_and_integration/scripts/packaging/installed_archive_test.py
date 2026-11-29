@@ -105,7 +105,7 @@ def main():
     cases=Cases("installed-archive-regression")
     for name,action in (("preserve-custom-backups-repeat",preserve_and_repeat),("refuse-unrecognized-install",refuse_unknown),("refuse-reparse-path",reparse_guard),("rollback-publication-failure",publication_failure),("resume-interrupted-archive",restart_recovery),("retain-tampered-recovery",tampered_recovery)):
         with tempfile.TemporaryDirectory(prefix="hbds-installed-archive-") as temporary:
-            cases.run("package.installed-archive."+name,lambda:action(Path(temporary)))
+            cases.run("package.installed-archive."+name,lambda:action(Path(temporary).resolve()))
     return cases.finish()
 
 

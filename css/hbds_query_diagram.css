@@ -80,6 +80,8 @@ body.hbds-query-diagram #toast { max-width: calc(100% - 32px); bottom: 12px; }
 .class-label[role="button"]:focus-visible { outline:2px solid #146ada; outline-offset:2px; }
 .hi-overlay .hi-object { position:absolute; display:flex; align-items:center; padding:0; gap:4px; border:0; border-radius:3px; transform-origin:0 0; background:transparent; text-align:left; color:#07376a; font-weight:600; text-shadow:0 0 2px #fff,0 0 3px #fff; }
 .hi-overlay .hi-object:hover,.hi-overlay .hi-object:focus-visible,.hi-overlay .hi-object[aria-pressed="true"] { background:#eef9ffde; }
+/* The camera positions each row and its SVG endpoint in the same frame. */
+.hi-overlay .hi-object { transition-property:background-color, color; }
 .hi-dot { display:block; flex:none; width:.67em; height:.67em; max-width:9px; max-height:9px; border-radius:100%; background:#146ada; box-shadow:0 0 0 1px #fff; }
 .hi-object[aria-pressed="true"] .hi-dot { background:#004cba; outline:2px solid #0066d8; outline-offset:1px; }
 .hi-pinned .hi-dot { border:1px solid #004197; background:#99daff; }

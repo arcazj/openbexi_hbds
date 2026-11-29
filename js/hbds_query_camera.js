@@ -41,9 +41,12 @@ export function createQueryCamera(viewport, diagram) {
       }
       motion = { finish };
       if (instant || reduced.matches) { finish(true); return; }
-      const start = performance.now();
+      let previous = performance.now(), elapsed = 0;
       function step(now) {
-        const t = Math.min(1, Math.max(0, (now - start) / 450));
+        // A busy renderer can miss several frames. Keep the move gradual when it resumes.
+        elapsed += Math.min(100, Math.max(0, now - previous));
+        previous = now;
+        const t = Math.min(1, elapsed / 450);
         if (t === 1) { finish(true); return; }
         draw(t * t * (3 - 2 * t));
         frame = requestAnimationFrame(step);

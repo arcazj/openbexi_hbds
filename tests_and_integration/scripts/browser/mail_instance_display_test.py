@@ -120,15 +120,23 @@ def check_workspace(page, base, workspace, report_dir):
       }
       const svg=d.querySelector('.hi-routes'),pane=rect(svg);
       const rows=[...d.querySelectorAll('.hi-object')].filter(visible);
-      function endpoint(p) {
-        return rows.find(row=>{const b=rect(row.querySelector('.hi-dot'));
-          return Math.hypot(b.x+b.width/2-pane.x-p.x,b.y+b.height/2-pane.y-p.y)<1.5 &&
-            b.left>=pane.left && b.right<=pane.right && b.top>=pane.top && b.bottom<=pane.bottom;})?.dataset.objectId;
+      for(const row of rows){
+        const transitions=d.defaultView.getComputedStyle(row).transitionProperty.split(',').map(v=>v.trim());
+        if(transitions.includes('transform') || transitions.includes('all'))layout.push([row.dataset.objectId,'animated row transform']);
+      }
+      function endpoint(path,distance) {
+        const p=path.getPointAtLength(distance).matrixTransform(path.getScreenCTM());
+        const dots=rows.map(row=>{const b=rect(row.querySelector('.hi-dot'));
+          return {id:row.dataset.objectId,delta:Math.hypot(b.x+b.width/2-p.x,b.y+b.height/2-p.y),
+            inside:b.left>=pane.left && b.right<=pane.right && b.top>=pane.top && b.bottom<=pane.bottom};});
+        const match=dots.find(dot=>dot.delta<1.5 && dot.inside);
+        if(!match)layout.push(['missing endpoint',p.x,p.y,dots.sort((a,b)=>a.delta-b.delta)[0]]);
+        return match?.id;
       }
       const routes={},tracks=[];
       for(const g of svg.querySelectorAll('.hi-instance-edge')){
         const path=g.querySelector('path');
-        routes[g.dataset.id]=[endpoint(path.getPointAtLength(0)),endpoint(path.getPointAtLength(path.getTotalLength())),
+        routes[g.dataset.id]=[endpoint(path,0),endpoint(path,path.getTotalLength()),
           g.querySelector('text').textContent];
         if(!path.getAttribute('marker-end'))layout.push([g.dataset.id,'missing arrowhead']);
         tracks.push(rect(g.querySelector('text')).bottom);

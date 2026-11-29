@@ -312,11 +312,14 @@ def main():
                 assert not page.evaluate("letterVisible(letter)"), "manual pan must put Letter outside the reading area"
                 page.evaluate("letter.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))")
                 wait("q.getElementById('sq-count')?.textContent==='180' && q.querySelector('.hbds-functor-banner strong')?.textContent==='OBJ' && !m.document.querySelector('.hbds-functor-banner')", "OBJ after diagram selection")
-                wait("""(()=>{const card=m.document.querySelector('.hi-class[aria-label="Letter objects"]'),
+                page.evaluate("""window.letterFocus=()=>{const card=m.document.querySelector('.hi-class[aria-label="Letter objects"]'),
                   names=[...card?.querySelectorAll('.hi-object-name')||[]],pager=card?.querySelector('.hi-controls nav');
-                  return camera()!==before && sampleFrames.size>=4 && letterVisible(letter) && names.length===5 &&
-                    names.every(n=>letterVisible(n) && n.getBoundingClientRect().height>=10) && pager && letterVisible(pager) &&
-                    pager.querySelector('button').getBoundingClientRect().height>=15;})()""", "ordinary selection brings Letter, five readable object names and the pager into view")
+                  return {moved:camera()!==before,frames:sampleFrames.size,titleVisible:letterVisible(letter),
+                    nameHeights:names.map(n=>letterVisible(n)?n.getBoundingClientRect().height:0),
+                    pagerHeight:pager && letterVisible(pager)?pager.querySelector('button').getBoundingClientRect().height:0};};""")
+                wait("""(()=>{const s=letterFocus();return s.moved && s.frames>=4 && s.titleVisible &&
+                    s.nameHeights.length===5 && s.nameHeights.every(h=>h>=10) && s.pagerHeight>=15;})()""",
+                     "ordinary selection brings Letter, five readable object names and the pager into view")
                 page.evaluate("""new Promise(r=>setTimeout(r,500))""")
                 assert page.evaluate("""(()=>{const p=m.document.getElementById('diagram-viewport').getBoundingClientRect(),
                   b=m.__hbdsModelsTest.getProjectedClassBounds()[letter.dataset.classId];
@@ -362,6 +365,8 @@ def main():
                 assert not unexpected, unexpected
         except BaseException:
             if page:
+                if page.evaluate("typeof window.letterFocus==='function'"):
+                    print("Letter focus", page.evaluate("letterFocus()"), flush=True)
                 print("Player state", page.evaluate("window.p && ({mode:p.dataset.mode, checked:p.dataset.checked,text:p.innerText.slice(0,1600)})"), flush=True)
                 print("Browser errors", page.significant_errors(), flush=True)
             raise

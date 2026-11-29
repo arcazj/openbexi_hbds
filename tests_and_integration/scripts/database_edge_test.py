@@ -240,7 +240,7 @@ def main():
             ("reversed-realization-views", reversed_realization_views),
             ("intermediate-result-limit", intermediate_result_limit),
         ):
-            cases.run("database.edge." + name, lambda action=action, name=name: action(Path(temporary) / name))
+            cases.run("database.edge." + name, lambda action=action, name=name: action(Path(temporary).resolve() / name))
     return cases.finish()
 
 

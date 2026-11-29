@@ -9,9 +9,16 @@ let now = 0, sequence = 0;
 Object.defineProperty(globalThis, 'performance', {value:{now:()=>now}, configurable:true});
 globalThis.requestAnimationFrame = cb => { frames.set(++sequence, cb); return sequence; };
 globalThis.cancelAnimationFrame = id => frames.delete(id);
-function advance(ms) {
+function frame(ms) {
   now += ms;
   for (const [id, callback] of [...frames]) { frames.delete(id); callback(now); }
+}
+function advance(ms) {
+  while (ms > 0) {
+    const interval = Math.min(16, ms);
+    frame(interval);
+    ms -= interval;
+  }
 }
 for (const position of [[0,0,32], [5,12,32]]) {
   const viewport = Object.assign(new EventTarget(), {getBoundingClientRect:()=>({left:0,top:0,width:900,height:640})});
@@ -48,6 +55,9 @@ for (const position of [[0,0,32], [5,12,32]]) {
   assert.ok(early>0 && early<mid/4 && mid<80);
   const partial=pose(), redirected=nav.focus(['B']);await forward;
   assert.deepEqual(pose(),partial,'Retarget from the visible frame');
+  frame(600);
+  assert.notDeepEqual(pose(),partial,'Focus must advance after a late frame');
+  assert.ok(frames.size,'A late frame must leave intermediate poses before settling');
   advance(450);await redirected;
   const box = bounds(group.children[1]);
   centered(group.children[1]);

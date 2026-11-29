@@ -65,7 +65,7 @@ def artifact_policies():
     assert "HBDS/openbexi_geo/openbexi_geo.json" in production
     assert not any(path.startswith("models/") for path in production)
     with tempfile.TemporaryDirectory(prefix="hbds-package-policy-") as temporary:
-        folder = Path(temporary)
+        folder = Path(temporary).resolve()
         expected = lambda: {p.relative_to(folder / "Expected").as_posix(): p for p in (folder / "Expected").rglob("*") if p.is_file()}
         with patch("package_artifacts_test.expected_payload_files", side_effect=expected):
             version, installer = fixture(folder)
