@@ -1,3 +1,5 @@
+import { objectPagerSpace } from './hbds_pagination.js';
+
 // Fit actual class meshes in the current camera orientation. Nested declarations
 // have local coordinates, so calculate all corners in world space first.
 export function createQueryCamera(viewport, diagram) {
@@ -183,7 +185,7 @@ export function createQueryCamera(viewport, diagram) {
 function readingSize(viewport, mesh, count) {
   if (!mesh || count === 0) return {width:78,height:48};
   const paged = count == null || count > 5;
-  const size = paged ? {width:164,height:132} : {width:112,height:106};
+  const size = paged ? {width:176,height:132} : {width:112,height:106};
   if (!viewport.querySelector) return size;
   const card = viewport.querySelector('.hi-class[data-class-id="'+CSS.escape(String(mesh.userData.hbdsId))+'"]');
   if (!card || card.hidden) return size;
@@ -193,6 +195,11 @@ function readingSize(viewport, mesh, count) {
     const rect = card.getBoundingClientRect();
     size.width = Math.min(size.width, rect.width);
     size.height = Math.min(size.height, rect.height);
+  } else if (paged && pager?.offsetHeight) {
+    // Fit the actual controls across fonts and display scales when zooming is necessary.
+    const controls = pager.closest('.hi-controls'), scale = 16 / pager.offsetHeight;
+    size.width = Math.max(size.width, Math.ceil(controls.offsetWidth * scale / objectPagerSpace.width));
+    size.height = Math.max(size.height, Math.ceil(controls.offsetHeight * scale / objectPagerSpace.height));
   }
   return size;
 }

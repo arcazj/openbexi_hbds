@@ -1,3 +1,6 @@
+// Maximum fraction of the projected class reserved for its object pager.
+export const objectPagerSpace = {width: .91, height: .16};
+
 // Keep both ends accessible and a three-page window around the current page.
 function pageNumbers(page, count) {
   const start = Math.max(1, Math.min(page - 1, count - 2));

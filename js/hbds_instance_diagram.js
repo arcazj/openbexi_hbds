@@ -1,6 +1,6 @@
 import { queryServerDatabase } from './hbds_server_api.js?v=server-api-20260718a';
 import { formatInstanceValue } from './hbds_instance_queries.js';
-import { createPagination } from './hbds_pagination.js';
+import { createPagination, objectPagerSpace } from './hbds_pagination.js';
 import { canShowObjectRows, setInstanceDetail } from './hbds_diagram_detail.js';
 
 function node(tag, text, className) {
@@ -115,7 +115,8 @@ export function createInstanceDiagram(viewport, diagram) {
       c.card.style.width=px(width); c.card.style.height=px(height);
       const rows=Array.from(c.rows.children), slots=Math.max(rows.length,pageSize);
       const clearance=Math.min(height*.24,Math.max(11,height*.07));
-      const scale=Math.min(1,width*.91/(c.controls.offsetWidth||1),height*.16/(c.controls.offsetHeight||1));
+      const scale=Math.min(1,width*objectPagerSpace.width/(c.controls.offsetWidth||1),
+        height*objectPagerSpace.height/(c.controls.offsetHeight||1));
       const pagerHeight=c.controls.hidden?0:c.controls.offsetHeight*scale;
       const foot=project(.5,0),middle=project(.5,.5);
       const inset=Math.min(.48,clearance/Math.max(1,Math.hypot(middle.x-foot.x,middle.y-foot.y)));

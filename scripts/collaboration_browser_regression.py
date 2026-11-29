@@ -36,6 +36,8 @@ LEGACY_FIXTURE_DIR = ROOT_DIR / "tests_and_integration/fixtures/legacy_models"
 TEST_MODELS_DIR = ROOT_DIR / "test_models"
 TEMP_MODEL_NAME = f"_collab_browser_{os.getpid()}.json"
 TEMP_PROFILE_DIR = ROOT_DIR / f".tmp-collab-browser-profile-{os.getpid()}"
+# A complete durable model can include hundreds of separately stored records.
+MODEL_SNAPSHOT_TIMEOUT = 90.0
 HUMAN_AND_CAR_LINKS_MODEL_NAME = "human_and_car_links.json"
 HUMAN_AND_CAR_LINKS_SELECTION_MAX_MS = 250.0
 SOURCE_MODEL_CANDIDATES = [
@@ -89,8 +91,12 @@ def request_json(
     payload: object = None,
     headers: dict[str, str] | None = None,
     expected: tuple[int, ...] = (200,),
-    timeout: float = 5.0,
+    timeout: float | None = None,
 ) -> dict:
+    if timeout is None:
+        route = urllib.parse.urlsplit(path).path
+        full_model = route.startswith(("/api/models/", "/api/model-files/")) and route.endswith((".json", ".json/database"))
+        timeout = MODEL_SNAPSHOT_TIMEOUT if full_model else 5.0
     body = None if payload is None else json.dumps(payload).encode("utf-8")
     request_headers = {"Accept": "application/json", **(headers or {})}
     if body is not None:
@@ -1048,8 +1054,6 @@ def run_readability_ui_regression(base_url: str, debug_port: int) -> None:
 def run_link_separation_regression(base_url: str, debug_port: int) -> None:
     page = BrowserPage(create_target(debug_port))
     temporary_names = []
-    # The GEO snapshot publishes over 100 collection partitions on a cold save.
-    snapshot_save_timeout = 30.0
     try:
         for model_name in ("openbexi_geo.json", "satellite_world_simple_structure.json"):
             temporary_name = f"_link_separation_{os.getpid()}_{Path(model_name).stem}.json"
@@ -1161,7 +1165,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
                 raise BrowserRegressionError(f"Link separation {model_name}: {result['errors']}")
             snapshot = result["model"]
             snapshot["metadata"]["preserveLayout"] = True
-            request_json(base_url, endpoint, method="POST", payload=snapshot, timeout=snapshot_save_timeout)
+            request_json(base_url, endpoint, method="POST", payload=snapshot)
             page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
             wait_for_model_loaded(page, temporary_name, "separated model reload")
             if not page.evaluate("document.getElementById('separate-links-toggle').checked"):
@@ -1170,7 +1174,7 @@ def run_link_separation_regression(base_url: str, debug_port: int) -> None:
             if reloaded["hypergraph"] != snapshot["hypergraph"]:
                 raise BrowserRegressionError("Separated geometry changed on reload")
             reloaded["metadata"]["layout"]["separateLinks"] = False
-            request_json(base_url, endpoint, method="POST", payload=reloaded, timeout=snapshot_save_timeout)
+            request_json(base_url, endpoint, method="POST", payload=reloaded)
             page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
             wait_for_model_loaded(page, temporary_name, "unchecked model reload")
             if page.evaluate("document.getElementById('separate-links-toggle').checked || window.__hbdsDynamicTest.getState().layout.separateLinks"):
@@ -1356,7 +1360,7 @@ def run_layout_optimization_regression(base_url: str, debug_port: int, model_fil
                 revision = reloaded["metadata"].get("revision")
                 page.click("#save-model-button")
                 wait_for(page, "const hook=window.__hbdsDynamicTest; return hook.getState().saved && "
-                         f"hook.getData().metadata.revision !== {json.dumps(revision)};", "optimized UI save", timeout=25)
+                         f"hook.getData().metadata.revision !== {json.dumps(revision)};", "optimized UI save", timeout=MODEL_SNAPSHOT_TIMEOUT)
                 saved_graph = request_json(base_url, endpoint)["model"]["hypergraph"]
                 for collection in ("object", "objectLink"):
                     if expected_schema.pop(collection, []):
@@ -2119,8 +2123,6 @@ return preview.includes('Return JSON only') && preview.includes('metadata.layout
 def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
     """Load satellite models and edit/save/reload disposable copies through the UI."""
     model_names = ("satellite_world_simple_structure.json", "satellite_world_complete_structure2.json")
-    # Importing the legacy snapshot durably writes hundreds of individual files.
-    snapshot_timeout = 90.0
     viewer = BrowserPage(create_target(debug_port))
     try:
         viewer.navigate(f"{base_url}/index_models.html")
@@ -2145,7 +2147,7 @@ def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
         try:
             # Retired geometry remains an isolated regression input, never a factory model.
             if legacy_fixture:
-                request_json(base_url, endpoint, method="POST", payload=source, timeout=snapshot_timeout)
+                request_json(base_url, endpoint, method="POST", payload=source)
             initial_name = temporary_name if legacy_fixture else model_name
             page.navigate(dynamic_layout_url(base_url, initial_name, debug=False))
             wait_for_page_ready(page, f"{model_name} load")
@@ -2172,7 +2174,7 @@ def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
                 (destination / f"{Path(model_name).stem}.png").write_bytes(base64.b64decode(shot["result"]["data"]))
 
             if not legacy_fixture:
-                request_json(base_url, endpoint, method="POST", payload=source, timeout=snapshot_timeout)
+                request_json(base_url, endpoint, method="POST", payload=source)
             page.navigate(dynamic_layout_url(base_url, temporary_name, debug=False))
             wait_for_page_ready(page, f"{model_name} editable copy")
             wait_for_model_loaded(page, temporary_name, "satellite copy load")
@@ -2186,9 +2188,9 @@ def run_satellite_model_regression(base_url: str, debug_port: int) -> None:
                 "const hook = window.__hbdsDynamicTest; return hook.getState().saved && "
                 f"hook.getData().metadata.revision !== {json.dumps(revision)};",
                 f"{model_name} save to finish",
-                timeout=snapshot_timeout,
+                timeout=MODEL_SNAPSHOT_TIMEOUT,
             )
-            saved = request_json(base_url, endpoint, timeout=snapshot_timeout)["model"]
+            saved = request_json(base_url, endpoint)["model"]
             node = next(item for item in saved["hypergraph"]["class"] if item["id"] == node_id)
             if node["name"] != renamed or len(saved["hypergraph"]["link"]) != len(source["hypergraph"]["link"]):
                 raise BrowserRegressionError(f"Satellite edit or links not persisted: {model_name}")
