@@ -121,27 +121,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - name: Select the latest report per job for this workflow run
-        id: reports
-        shell: pwsh
+      - name: Collect the latest report per job for this workflow run
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $pages = gh api --paginate --slurp "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID/artifacts?per_page=100" | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0) { throw "Could not list the reports for this run" }
-          $names = 'qualification-source-3.9', 'qualification-source-3.14', 'qualification-native-x64', 'qualification-native-arm64'
-          $ids = foreach ($name in $names) {
-            $report = $pages.artifacts | Where-Object { $_.name -eq $name -and !$_.expired } |
-              Sort-Object created_at, id -Descending | Select-Object -First 1
-            if ($report) { $report.id }
-          }
-          "ids=$($ids -join ',')" >> $env:GITHUB_OUTPUT
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        if: steps.reports.outputs.ids != ''
-        with:
-          artifact-ids: ${{ steps.reports.outputs.ids }}
-          github-token: ${{ github.token }}
-          path: tests_and_integration/reports/collected
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B tests_and_integration/scripts/collect_workflow_reports.py --output tests_and_integration/reports/collected
       - name: Require matching source and both native architecture reports
         run: python -B tests_and_integration/scripts/release_gate.py --reports-dir tests_and_integration/reports/collected --commit "${{ github.sha }}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
