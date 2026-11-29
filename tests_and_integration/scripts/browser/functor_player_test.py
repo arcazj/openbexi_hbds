@@ -282,14 +282,24 @@ def main():
                 wait("document.querySelector('#query-frame').contentDocument?.getElementById('sq-class')?.options.length>2", "saved Query workspace")
                 page.evaluate("""window.q=document.querySelector('#query-frame').contentDocument;
                   window.map=m.document.getElementById('model-overview');window.camera=()=>JSON.stringify(m.__hbdsModelsTest.getState().camera);
-                  window.mapPoint=(drag)=>{const r=map.getBoundingClientRect(),f=document.getElementById('view-frame').getBoundingClientRect();
+                  window.mapPoint=(drag)=>{const r=map.getBoundingClientRect(),frame=document.getElementById('view-frame'),f=frame.getBoundingClientRect();
                     const v=m.document.querySelector('#model-overview-viewport').getBoundingClientRect();
-                    return drag ? {x:f.left+(Math.max(r.left,v.left)+Math.min(r.right,v.right))/2,
-                      y:f.top+(Math.max(r.top,v.top)+Math.min(r.bottom,v.bottom))/2} : {x:f.left+r.left+.25*r.width,y:f.top+r.top+.4*r.height};};
-                  window.beforeMap=camera();""")
+                    const clickFraction=(v.left+v.right)/2 > r.left+r.width/2 ? .25 : .75;
+                    const x=drag?(Math.max(r.left,v.left)+Math.min(r.right,v.right))/2:
+                      r.left+r.width*clickFraction;
+                    const y=drag?(Math.max(r.top,v.top)+Math.min(r.bottom,v.bottom))/2:r.top+.4*r.height;
+                    return {x:f.left+frame.clientLeft+x,y:f.top+frame.clientTop+y};};
+                  window.mapHit=()=>{const frame=document.getElementById('view-frame'),f=frame.getBoundingClientRect(),p=mapPoint(false);
+                    const inner=m.document.elementFromPoint(p.x-f.left-frame.clientLeft,p.y-f.top-frame.clientTop);
+                    return {outer:document.elementFromPoint(p.x,p.y)?.id,inner:inner?.id,ready:map.contains(inner) &&
+                      document.elementFromPoint(p.x,p.y)===frame && map.hasAttribute('aria-label')};};""")
+                wait("mapHit().ready", "Query overview accepts pointer input on the visible diagram")
                 point=page.evaluate("mapPoint(false)")
-                for event in ("mousePressed","mouseReleased"):
-                    page.cdp.send("Input.dispatchMouseEvent",dict(type=event,button="left",clickCount=1,**point))
+                page.evaluate("window.beforeMap=camera()")
+                page.cdp.send("Input.dispatchMouseEvent",dict(type="mouseMoved",**point))
+                page.cdp.send("Input.dispatchMouseEvent",dict(type="mousePressed",button="left",buttons=1,clickCount=1,**point))
+                wait("map.classList.contains('is-dragging')", "overview captures the primary pointer")
+                page.cdp.send("Input.dispatchMouseEvent",dict(type="mouseReleased",button="left",buttons=0,clickCount=1,**point))
                 wait("camera()!==beforeMap", "click on the overview pans the camera")
                 for dx, move in [(18,True),(-18,False),(12,True)]:
                     point=page.evaluate("mapPoint(true)")
@@ -367,6 +377,8 @@ def main():
                 assert not unexpected, unexpected
         except BaseException:
             if page:
+                if page.evaluate("typeof window.mapHit==='function'"):
+                    print("Overview target", page.evaluate("mapHit()"), flush=True)
                 if page.evaluate("typeof window.letterFocus==='function'"):
                     print("Letter focus", page.evaluate("letterFocus()"), flush=True)
                 print("Player state", page.evaluate("window.p && ({mode:p.dataset.mode, checked:p.dataset.checked,text:p.innerText.slice(0,1600)})"), flush=True)
