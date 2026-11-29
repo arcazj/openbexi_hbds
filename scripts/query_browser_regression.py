@@ -563,6 +563,11 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
             except OSError:
                 if attempt==49: raise
                 time.sleep(.1)
+        page.close()
+        page=BrowserPage(create_target(debug_port))
+        page.navigate(static_base+'/functor_queries.html')
+        wait_for(page,"return document.querySelector('#mq-notice')?.textContent.includes('Open Query from');",'standalone source guidance')
+        check("document.querySelector('#mq-functor').disabled && !document.querySelector('#mq-source')",'Standalone Query must not choose a different model')
         page.navigate(static_base+'/index.html#models')
         wait_for(page,"return Boolean(document.querySelector('#view-frame').contentWindow?.HBDSQuerySource);",'static diagram',timeout=50)
         page.click('[data-view="query"]')
@@ -578,9 +583,6 @@ window.fetch=(url,options)=>String(url).includes('layout_007_nested_hyperclasses
         # The shell's connection probe correctly receives 404 from static-only hosting.
         errors = [error for error in page.significant_errors() if not ('404 (Not Found)' in error and error.endswith(static_base+'/api/health'))]
         assert not errors, '\n'.join(errors[:8])
-        page.navigate(static_base+'/functor_queries.html')
-        wait_for(page,"return document.querySelector('#mq-notice')?.textContent.includes('Open Query from');",'standalone source guidance')
-        check("document.querySelector('#mq-functor').disabled && !document.querySelector('#mq-source')",'Standalone Query must not choose a different model')
         print('PASS static hosting: queries use the selected diagram; standalone entry explains how to select the source')
     except Exception:
         screenshot('query-failure.png')

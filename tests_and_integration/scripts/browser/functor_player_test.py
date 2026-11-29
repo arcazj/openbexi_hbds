@@ -266,6 +266,7 @@ def main():
                   if(q.getElementById('sq-functor'))field('sq-functor','OBJ');""")
                 wait("q.getElementById('sq-class')?.options.length>2","restore the instance class picker")
             with cases.case(names[4]):
+                page.cdp.send("Emulation.setEmulatedMedia", {"features":[{"name":"prefers-reduced-motion","value":"no-preference"}]})
                 page.evaluate("document.querySelector('[data-view=models]').click()")
                 wait("""(()=>{const frame=document.getElementById('view-frame');
                     return frame.contentDocument?.URL===frame.src && frame.contentWindow.__hbdsModelsTest &&
@@ -275,6 +276,7 @@ def main():
                   const s=m.document.getElementById('model-select');const o=[...s.options].find(o=>o.value.includes('hyperclass_mail'));
                   s.value=o.value;s.dispatchEvent(new Event('change'));""")
                 wait("m.document.querySelector('.class-label[data-class=Letter]')", "Letter class")
+                assert page.evaluate("!m.matchMedia('(prefers-reduced-motion: reduce)').matches"), "Animated focus needs normal motion"
                 page.evaluate("document.querySelector('[data-view=query]').click()")
                 wait("m.document.body.classList.contains('hbds-query-diagram') && m.document.getElementById('model-overview').offsetWidth", "Query overview")
                 wait("document.querySelector('#query-frame').contentDocument?.getElementById('sq-class')?.options.length>2", "saved Query workspace")

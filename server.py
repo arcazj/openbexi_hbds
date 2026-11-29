@@ -3663,6 +3663,23 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
 
+    def parse_request(self) -> bool:
+        self.protocol_version = "HTTP/1.0"
+        self.connection.settimeout(self.timeout)
+        if not super().parse_request():
+            return False
+        # Reuse the socket for a browser's HTML, modules and images. API streams
+        # and requests carrying a body retain their existing connection lifecycle.
+        close_requested = any(token.strip().lower() == "close" for token in self.headers.get("Connection", "").split(","))
+        if (self.request_version == "HTTP/1.1" and self.command in ("GET", "HEAD")
+                and not urlparse(self.path).path.startswith("/api/")
+                and self.headers.get("Content-Length", "0") == "0" and "Transfer-Encoding" not in self.headers
+                and not close_requested):
+            self.protocol_version = "HTTP/1.1"
+            self.close_connection = False
+            self.connection.settimeout(30)
+        return True
+
     def translate_path(self, path: str) -> str:
         public_path = public_static_request_path(path)
         if public_path:

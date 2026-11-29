@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import os
@@ -526,7 +527,27 @@ def assert_security_headers(headers: dict[str, str], path: str) -> None:
     assert_ok("https://cdn.jsdelivr.net" in csp, f"CSP blocks API documentation assets for {path}")
 
 
+def assert_static_connection_reuse(base_url: str) -> None:
+    endpoint = urllib.parse.urlsplit(base_url)
+    connection = http.client.HTTPConnection(endpoint.hostname, endpoint.port, timeout=10)
+    try:
+        connection.connect()
+        original = connection.sock
+        for method, path in (("GET", "/functor_queries.html"), ("HEAD", "/css/style.css"), ("GET", "/js/hbds_query_combo.js")):
+            connection.request(method, path)
+            response = connection.getresponse()
+            body = response.read()
+            assert_ok(response.status == 200 and bool(body) == (method == "GET"), path)
+            assert_ok(connection.sock is original and not response.will_close, "Static requests opened another socket")
+        connection.request("GET", "/index.html", headers={"Connection":"close"})
+        response = connection.getresponse()
+        assert_ok(response.status == 200 and response.read() and response.will_close, "Explicit connection close was ignored")
+    finally:
+        connection.close()
+
+
 def assert_hardened_static_surface(base_url: str) -> None:
+    assert_static_connection_reuse(base_url)
     allowed_paths = (
         "/",
         "/functor_queries.html",
@@ -642,6 +663,7 @@ def assert_static_only_mode() -> None:
     process = start_server(port, static_only=True, quiet=False)
     try:
         wait_for_static_server(base_url, process)
+        assert_static_connection_reuse(base_url)
         root_status, _, root_body = request_http(base_url, "/")
         assert_ok(root_status == 200 and bool(root_body), "Static-only mode did not serve the UI")
         for method in ("GET", "POST", "DELETE", "OPTIONS"):
