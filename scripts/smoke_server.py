@@ -527,7 +527,7 @@ def assert_security_headers(headers: dict[str, str], path: str) -> None:
     assert_ok("https://cdn.jsdelivr.net" in csp, f"CSP blocks API documentation assets for {path}")
 
 
-def assert_static_connection_reuse(base_url: str) -> None:
+def assert_connection_reuse(base_url: str, *, api: bool) -> None:
     endpoint = urllib.parse.urlsplit(base_url)
     connection = http.client.HTTPConnection(endpoint.hostname, endpoint.port, timeout=10)
     try:
@@ -539,6 +539,19 @@ def assert_static_connection_reuse(base_url: str) -> None:
             body = response.read()
             assert_ok(response.status == 200 and bool(body) == (method == "GET"), path)
             assert_ok(connection.sock is original and not response.will_close, "Static requests opened another socket")
+        if api:
+            model_path = "/api/models/class_human.json"
+            connection.request("GET", model_path)
+            response = connection.getresponse()
+            model = json.loads(response.read())
+            class_id = model["model"]["hypergraph"]["class"][0]["id"]
+            body = json.dumps({"input":{"type":"class","ids":[class_id]},"steps":[{"functor":"OBJ","params":{}}]})
+            for _ in range(2):
+                connection.request("POST", model_path+"/query", body, {"Content-Type":"application/json"})
+                response = connection.getresponse()
+                result = json.loads(response.read())
+                assert_ok(response.status == 200 and result["ok"] and result["type"] == "object", "OBJ request failed")
+                assert_ok(connection.sock is original and not response.will_close, "Consecutive queries opened another socket")
         connection.request("GET", "/index.html", headers={"Connection":"close"})
         response = connection.getresponse()
         assert_ok(response.status == 200 and response.read() and response.will_close, "Explicit connection close was ignored")
@@ -547,7 +560,7 @@ def assert_static_connection_reuse(base_url: str) -> None:
 
 
 def assert_hardened_static_surface(base_url: str) -> None:
-    assert_static_connection_reuse(base_url)
+    assert_connection_reuse(base_url, api=True)
     allowed_paths = (
         "/",
         "/functor_queries.html",
@@ -663,7 +676,7 @@ def assert_static_only_mode() -> None:
     process = start_server(port, static_only=True, quiet=False)
     try:
         wait_for_static_server(base_url, process)
-        assert_static_connection_reuse(base_url)
+        assert_connection_reuse(base_url, api=False)
         root_status, _, root_body = request_http(base_url, "/")
         assert_ok(root_status == 200 and bool(root_body), "Static-only mode did not serve the UI")
         for method in ("GET", "POST", "DELETE", "OPTIONS"):

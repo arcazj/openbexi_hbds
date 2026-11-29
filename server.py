@@ -3659,6 +3659,8 @@ class HBDSLocalServer(ThreadingHTTPServer):
 
 class HBDSRequestHandler(SimpleHTTPRequestHandler):
     server_version = "HBDSLocalServer/" + APP_VERSION
+    reuse_allowed = False
+    body_consumed = False
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
@@ -3668,17 +3670,21 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
         self.connection.settimeout(self.timeout)
         if not super().parse_request():
             return False
-        # Reuse the socket for a browser's HTML, modules and images. API streams
-        # and requests carrying a body retain their existing connection lifecycle.
         close_requested = any(token.strip().lower() == "close" for token in self.headers.get("Connection", "").split(","))
-        if (self.request_version == "HTTP/1.1" and self.command in ("GET", "HEAD")
-                and not urlparse(self.path).path.startswith("/api/")
-                and self.headers.get("Content-Length", "0") == "0" and "Transfer-Encoding" not in self.headers
-                and not close_requested):
+        self.reuse_allowed = (self.request_version == "HTTP/1.1" and not close_requested
+                              and "Transfer-Encoding" not in self.headers and len(self.headers.get_all("Content-Length", [])) <= 1)
+        self.body_consumed = self.headers.get("Content-Length", "0") == "0"
+        if self.command in ("GET", "HEAD") and not urlparse(self.path).path.startswith("/api/"):
+            self.reuse_framed_connection()
+        return True
+
+    def reuse_framed_connection(self) -> None:
+        # Static and JSON responses have a known length. Only reuse their socket
+        # once the whole request has been consumed. Event streams use their own lifecycle.
+        if self.reuse_allowed and self.body_consumed:
             self.protocol_version = "HTTP/1.1"
             self.close_connection = False
             self.connection.settimeout(30)
-        return True
 
     def translate_path(self, path: str) -> str:
         public_path = public_static_request_path(path)
@@ -4200,7 +4206,9 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             self.json_error(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "payload_too_large", "Model payload is too large")
             return None
         try:
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            raw = self.rfile.read(length)
+            self.body_consumed = len(raw) == length
+            payload = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError):
             self.json_error(HTTPStatus.BAD_REQUEST, "invalid_json", "Request body must be valid JSON")
             return None
@@ -5137,6 +5145,7 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
     def json_response(self, payload: dict, status: HTTPStatus = HTTPStatus.OK) -> None:
         body = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
         try:
+            self.reuse_framed_connection()
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
