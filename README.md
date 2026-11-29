@@ -3,7 +3,43 @@
 Build and explore **Hypergraph-Based Data Structures (HBDS)** in your browser.
 Model classes, nested hyperclasses, attributes, and relationships in 2-D or 3-D.
 
-**Version 2.7.1** · [Downloads and release notes](https://github.com/arcazj/openbexi_hbds/releases/tag/v2.7.1) · [Live demo](https://arcazj.github.io/openbexi_hbds/index.html)
+**[Live demo · Query Hyperclass Mail Carrier With Links][mail-query-demo]**
+
+François Bouillé invented HBDS (Hypergraph-Based Data Structure) and published the model in 1977. [Original paper](https://link.springer.com/chapter/10.1007/978-3-642-48908-2_3) · [Bouillé’s ENSG course (PDF)](https://cours-fad-public.ensg.eu/pluginfile.php/1270/mod_imscp/content/1/res/10_-_La_structuration__le_modele_HBDS.pdf)
+
+**Version 2.7.1** · [Downloads and release notes](https://github.com/arcazj/openbexi_hbds/releases/tag/v2.7.1)
+
+## Query the Mail model
+
+**[Open the live Mail Query demo][mail-query-demo]** to find out which mail items **Arjun Rao** received. The **Meta Query Builder** explores the classes, attributes and relationships declared in the diagram. The **Instance Query Builder** explores individual people and mail items, their recorded values and the links between them. Each functor is a query operation you can run on its own or use as a step in a longer query.
+
+### 1. Find the kinds of mail
+
+Click the **Mail** hyperclass title. The Meta Query Builder runs `CONT` and highlights its direct member classes. **Meta results** lists **Letter** and **Package**. Press **Escape** to return to the overview if you need to find another class.
+
+![Mail selected in the Meta Query Builder, with Letter and Package highlighted and listed as its two direct member classes](pictures/query/mail-cont.png)
+
+### 2. Find Arjun’s deliveries
+
+Click **Person** to run `OBJ`. The pager inside the class browses all **144 people**. Select **Arjun Rao**. The yellow banner at the top right explains the active functor, and Arjun’s five attribute values appear beside their labels. Follow the blue arrows to Arjun from two letters, **TR-L052** and **TR-L151**, and one package, **TR-P073**.
+
+![Arjun Rao selected inside Person, with five attribute values and three incoming receives links from two letters and a package](pictures/query/arjun-receives.png)
+
+The **Connections** list shows three incoming links and zero outgoing links for Arjun. Choose **Reveal** beside an entry to locate that particular mail item in the diagram.
+
+### 3. Return the three items as a query result
+
+With Arjun selected, choose **Continue query from this object**. Choose **+ Add step** and select `ONSC` to get his incoming links. Add a second step and select `OINI` to get the object at the source of each link. **Instance results** now lists the same three tracking codes. Use **Inspect query step** to switch between the links and the mail items.
+
+![Instance Query Builder following ONSC then OINI from Arjun, with TR-L052, TR-L151 and TR-P073 in Instance results](pictures/query/arjun-incoming-mail.png)
+
+### 4. Read an inherited value
+
+Click **Letter**, then select **TR-L170**. **Letter** declares **Format**, and this letter’s value is **C5**. **Mail** declares **Tracking code**, which Letter inherits. The selected letter supplies the value **TR-L170**. Expand **Attributes (12)** in the inspector to see the declaring class alongside inherited fields.
+
+![Letter TR-L170 showing Format C5 on Letter and the inherited Tracking code TR-L170 on Mail](pictures/query/letter-inherited-values.png)
+
+[mail-query-demo]: https://arcazj.github.io/openbexi_hbds/index.html?model=hyperclass_mail_Carrier_with_links#query
 
 ## Examples
 
@@ -37,7 +73,7 @@ Classes and relationships in a transportation network.
 ## Features
 
 - **Models, Edit, Tests, and Query:** browse examples, edit models, run visual scenarios, and query the entire current model.
-- **Query** opens a Meta Query Builder for diagram and saved metadata, and an Instance Query Builder for saved objects and values. Choose **COUPLE** with a source class and a target class or **All classes**. Choose **OBJ** and a class to browse objects inside that class. Both builders offer compatible next steps. [Functor inputs and worked examples](doc/HBDS_SUPPORT_MATRIX.md#functor-inputs-and-source-review)
+- **Query** opens a Meta Query Builder for diagram and saved metadata, and an Instance Query Builder for saved objects and values. Choose **COUPLE** with a source class and a target class or **All classes**. Choose **OBJ** and a class to browse objects inside that class. Both builders offer compatible next steps. [Mail Query walkthrough](#query-the-mail-model) · [Functor inputs and worked examples](doc/HBDS_SUPPORT_MATRIX.md#functor-inputs-and-source-review)
 - **Automatic layout:** Grid, Radial, and Hierarchy with nested groups, readable names, and routed links.
 - **Link separation:** **Separates links** is on by default; turn it off to use legacy spacing.
 - **Attribute columns:** one connector to the first attribute, larger text, and compact spacing adjustable in the 2D attribute inspector.

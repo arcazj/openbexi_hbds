@@ -1,4 +1,4 @@
-import { listQueryModels, loadQueryModel } from './hbds_query_models.js?v=panels-v1';
+import { listQueryModels, loadQueryModel } from './hbds_query_models.js?v=query-link-v1';
 import { createObjectSession, prepareModelObjects } from './hbds_object_session.js';
 
 window.HBDSObjectSession = createObjectSession();
@@ -23,6 +23,8 @@ let pendingClassQuery = null;
 let queryModels = [], selectedQueryModel = '@current', queryModelRequest = 0, queryModelsRequest = 0;
 let queryModelLoading = false, previewReady = null, resolvePreview = null;
 let requestedQueryModel = '@current';
+const initialView = window.location.hash.slice(1);
+let linkedModelId = initialView === 'query' ? new URLSearchParams(location.search).get('model') : null;
 let serverConnectionState = 'not_connected';
 let serverConnectionPollTimer = null;
 const views = {
@@ -119,6 +121,7 @@ function selectView(name, options = {}) {
     return;
   }
   pendingClassQuery = null;
+  linkedModelId = null;
   queryFrame.hidden = true;
   ++queryModelRequest;
   queryModelLoading = false;
@@ -195,6 +198,10 @@ async function refreshQueryModels() {
   if (request !== queryModelsRequest || activeView !== 'query') return;
   if (models.length || serverConnectionState === 'connected') queryModels = models;
   sendModelChoices();
+  if (linkedModelId) {
+    const entry = queryModels.find(item => item.scope === 'models' && item.id === linkedModelId);
+    if (entry) await selectQueryModel(entry.value);
+  }
 }
 function ensurePreview() {
   if (!previewReady) {
@@ -212,6 +219,7 @@ function ensurePreview() {
 }
 async function selectQueryModel(value) {
   if (activeView !== 'query') return;
+  linkedModelId = null;
   const entry = queryModels.find(item => item.value === value);
   if (value !== '@current' && !entry) {
     sendSnapshot();
@@ -370,7 +378,6 @@ document.addEventListener('keydown', event => {
 // Load the controls and catalog while the app origin is still reachable, even
 // when the user's first query starts with a class click after stopping the server.
 queryFrame.src = 'functor_queries.html?embeddedShell=1';
-const initialView = window.location.hash.slice(1);
 selectView(initialView === 'help' || initialView === 'query' || views[initialView] ? initialView : 'models', { skipHash: !initialView });
 refreshServerConnectionState({ showConnecting: true });
 startServerConnectionPolling();

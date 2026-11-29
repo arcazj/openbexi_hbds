@@ -9,7 +9,7 @@ export async function listQueryModels(serverConnected) {
     if (scope === 'models' && serverConnected) {
       const result = await listServerModels({ timeoutMs: 2500 });
       if (result.ok) return result.models.map(item => ({
-        value: productionModelPath(item.metamodelPath || item.name), name: item.name, label: item.label,
+        id: item.id, value: productionModelPath(item.metamodelPath || item.name), name: item.name, label: item.label,
         scope, server: true, description: item.description
       }));
     }

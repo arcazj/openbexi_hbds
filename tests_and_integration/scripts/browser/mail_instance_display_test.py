@@ -7,6 +7,7 @@ import tempfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from urllib.parse import urlsplit
 
 from diagram_navigation_test import ROOT, Server, Cases, browser, seed
 from _collaboration_support import request
@@ -227,12 +228,43 @@ def check_standalone(page, base, workspace="models", stop=None):
          "select another class on the same disconnected diagram")
 
 
+def check_readme_query_link(page, origin):
+    lines = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+    href, = [line.split("]: ", 1)[1] for line in lines if line.startswith("[mail-query-demo]: ")]
+    target = urlsplit(href)
+    assert (target.scheme, target.netloc, target.path, target.fragment) == (
+        "https", "arcazj.github.io", "/openbexi_hbds/index.html", "query")
+    page.navigate(origin + target.path + "?" + target.query + "#" + target.fragment)
+    for visit in ("first visit", "reload"):
+        if visit == "reload":
+            start = len(page.cdp.events)
+            page.cdp.send("Page.reload", {"ignoreCache": True})
+            page.wait_for_load(start_index=start)
+        browser.wait_for(page, """const diagram=document.getElementById('query-preview-frame');
+            const panels=document.getElementById('query-frame')?.contentDocument;
+            return document.body.dataset.workspace==='query' && diagram && !diagram.hidden
+                && diagram.contentDocument?.getElementById('canvas-model-title')?.textContent==='Hyperclass Mail Carrier With Links'
+                && panels?.getElementById('mq-model')?.value==='Hyperclass Mail Carrier With Links'
+                && panels.getElementById('sq-builder').dataset.model==='hyperclass_mail_Carrier_with_links.json'
+                && Boolean(diagram.contentDocument.querySelector('.class-label[role=button][data-class=Person]'));""",
+            "README opens the Mail diagram and Query selector on " + visit, timeout=35)
+        page.evaluate("""document.getElementById('query-preview-frame').contentDocument
+            .querySelector('.class-label[data-class=Person]').click()""")
+        browser.wait_for(page, """const panels=document.getElementById('query-frame').contentDocument;
+            const diagram=document.getElementById('query-preview-frame').contentDocument;
+            return panels.getElementById('sq-functor')?.value==='OBJ'
+                && panels.getElementById('sq-count')?.textContent==='144'
+                && Boolean(diagram.querySelector('.hi-class[aria-label="Person objects"] .hi-object'))
+                && document.getElementById('connection-value').textContent==='Not connected';""",
+            "144 Person objects on the static README demo on " + visit)
+
+
 def main():
     modes = ("tests", "edit", "models")
     disconnects = {"models":"mail.display.server_stopped", "tests":"mail.display.tests_server_stopped",
                    "edit":"mail.display.edit_server_stopped", "preview":"mail.display.preview_server_stopped"}
     cases = Cases("browser", ["mail.display.api", *["mail.display." + mode for mode in modes],
-                              *disconnects.values(), "mail.display.static"])
+                              *disconnects.values(), "mail.display.static", "mail.display.readme_link"])
     output = os.getenv("HBDS_ARTIFACT_DIR")
     report_dir = Path(output) if output else None
     if report_dir:
@@ -266,17 +298,28 @@ def main():
                         && [...q().getElementById('sq-functor').options].some(o=>o.value==='OATTN')
                         && q().getElementById('sq-count').textContent==='120';""",
                         "reconnect to the live database with Package still selected")
-            with cases.case("mail.display.static"):
-                class Files(SimpleHTTPRequestHandler):
-                    def log_message(self, *args):
-                        pass
-                with ThreadingHTTPServer(("127.0.0.1", 0), partial(Files,directory=ROOT)) as static:
-                    thread=Thread(target=static.serve_forever,daemon=True);thread.start()
-                    try:
-                        check_standalone(page, "http://127.0.0.1:"+str(static.server_port))
-                    finally:
-                        static.shutdown()
-                        thread.join()
+            class Files(SimpleHTTPRequestHandler):
+                def do_GET(self):
+                    if not self.path.startswith("/openbexi_hbds/"):
+                        self.send_error(404)
+                        return
+                    self.path = self.path.removeprefix("/openbexi_hbds")
+                    super().do_GET()
+
+                def log_message(self, *args):
+                    pass
+            with ThreadingHTTPServer(("127.0.0.1", 0), partial(Files, directory=ROOT)) as static:
+                thread = Thread(target=static.serve_forever, daemon=True)
+                thread.start()
+                origin = "http://127.0.0.1:" + str(static.server_port)
+                try:
+                    with cases.case("mail.display.readme_link"):
+                        check_readme_query_link(page, origin)
+                    with cases.case("mail.display.static"):
+                        check_standalone(page, origin + "/openbexi_hbds")
+                finally:
+                    static.shutdown()
+                    thread.join()
         finally:
             if page:
                 page.close()
