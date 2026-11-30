@@ -4,12 +4,7 @@ Download the **x64 installer** for Intel/AMD Windows PCs, or the **ARM64 install
 for Windows on ARM. Both target Windows 10 and Windows 11. A modern Edge or Chrome
 browser with WebGL support is required. Python and the browser libraries are bundled.
 
-Choose the package for your Windows architecture. [Release notes](https://github.com/arcazj/openbexi_hbds/releases/tag/v2.7.1) · [SHA-256 checksums](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/SHA256SUMS.txt)
-
-| Windows architecture | Installer | Portable ZIP |
-| --- | --- | --- |
-| x64 | [openbexi-hbds-2.7.1-windows-x64-setup.exe](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-x64-setup.exe) | [openbexi-hbds-2.7.1-windows-x64-portable.zip](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-x64-portable.zip) |
-| ARM64 | [openbexi-hbds-2.7.1-windows-arm64-setup.exe](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-arm64-setup.exe) | [openbexi-hbds-2.7.1-windows-arm64-portable.zip](https://github.com/arcazj/openbexi_hbds/releases/download/v2.7.1/openbexi-hbds-2.7.1-windows-arm64-portable.zip) |
+Choose your architecture on the [v2.7.1 Downloads page](releases/v2.7.1.md#downloads). Extract the downloaded build archive, then run the file ending in `-setup.exe` to install or extract the inner `-portable.zip` to run from a folder. [Release notes](releases/v2.7.1.md#notes) · [SHA-256 checksums](releases/v2.7.1-SHA256SUMS.txt)
 
 GitHub's **Source code** ZIP and tar.gz downloads are source distributions; they
 require a separately installed Python to run `server.py`.
@@ -24,7 +19,7 @@ require a separately installed Python to run `server.py`.
 Installation is for the current user and normally needs no administrator rights.
 The default application directory is `%LOCALAPPDATA%\Programs\OpenBEXI HBDS`.
 These installers are **unsigned**: no publisher signing certificate was available.
-Check that the download is from the project's GitHub release and compare its SHA-256
+Check that the download is from the project's GitHub repository and compare its SHA-256
 with `SHA256SUMS.txt`. Windows may display an unknown-publisher warning; organizational
 security policies can prevent unsigned software from running.
 

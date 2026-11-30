@@ -1,0 +1,4 @@
+8d80e6569be46c77290098b7676aa643b58d24d18eaa814e3f3ad3eef1994d9c  openbexi-hbds-2.7.1-windows-arm64-portable.zip
+e71284c744417781796108364de3089cae12f9ded25ddc380fe86bff5bb75467  openbexi-hbds-2.7.1-windows-arm64-setup.exe
+40278a4f689513fe1b80b0acc75568467552c3d6fe8727b1c4e925424cd426c6  openbexi-hbds-2.7.1-windows-x64-portable.zip
+ff0c794e8105097a36c3e45c5b5459be15c11ad9b3819f97211d5624b643c9a6  openbexi-hbds-2.7.1-windows-x64-setup.exe

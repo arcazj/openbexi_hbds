@@ -5,7 +5,7 @@ This directory contains project-authored specifications. A locally supplied hist
 ## Project Documentation
 
 - [Windows installation](WINDOWS_INSTALLATION.md): x64/ARM64 downloads, offline startup, upgrades, user data, and package checks.
-- [Version 2.7.1 release notes](../CHANGELOG.md#271---2026-11-28) and [Windows downloads](WINDOWS_INSTALLATION.md).
+- OpenBEXI HBDS v2.7.1 [Notes](releases/v2.7.1.md#notes) and [Downloads](releases/v2.7.1.md#downloads).
 - [Server and AI setup](SERVER_AND_AI.md): local modes, saving, provider configuration, collaboration, and API access.
 - [Layout and optimization](LAYOUT_OPTIMIZATION.md): layout algorithms, link separation, attribute spacing, and font behavior.
 - [OpenBEXI Timeline model](OPENBEXI_TIMELINE_MODEL.md): conceptual classes, relationships, source coverage, and the current diagram.

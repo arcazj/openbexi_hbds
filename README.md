@@ -2,7 +2,7 @@
 
 Build a Hypergraph-Based Data Structure (HBDS) in your browser. Explore classes, objects and their links in 2-D or 3-D.
 
-**[Live demo · Query Hyperclass Mail Carrier With Links][mail-query-demo]** · [Run locally](#quick-start)
+**[Live demo · Query Hyperclass Mail Carrier With Links][mail-query-demo]** · [Run locally](#quick-start) · [v2.7.1 Notes](doc/releases/v2.7.1.md#notes) · [Downloads](doc/releases/v2.7.1.md#downloads)
 
 ## Query the Mail model
 
@@ -41,7 +41,7 @@ Click **Letter**, select **TR-L170**, and expand **Attributes (12)**. **Letter**
 
 ## Quick start
 
-**On Windows 10 or 11**, install the edition for your PC and open **OpenBEXI HBDS** from the Start menu. [Version 2.7.1 downloads for x64 and ARM64](https://github.com/arcazj/openbexi_hbds/releases/tag/v2.7.1) · [Installation guide](doc/WINDOWS_INSTALLATION.md)
+**On Windows**, choose x64 for an Intel or AMD PC, or ARM64 for a Windows on Arm PC. [Windows downloads](doc/releases/v2.7.1.md#downloads) · [Installation guide](doc/WINDOWS_INSTALLATION.md)
 
 **From source**, use Python 3.9 or later. On Windows, replace `python3` with `py`.
 
