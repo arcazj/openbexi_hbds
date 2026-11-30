@@ -31,6 +31,7 @@
           "multilinks",
           "o-structures",
           "prototype-structure",
+          "tad-associations-v1",
           "typed-values"
         ]
       }
@@ -256,7 +257,8 @@
             "prototypeStructure",
             "structureComponent",
             "structureMember",
-            "structureOccurrence"
+            "structureOccurrence",
+            "tadAssociation"
           ]
         },
         "source": {
@@ -2011,6 +2013,153 @@
                   "properties": {
                     "type": {
                       "const": "oStructure"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "classLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "class"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "hyperclass"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectAttribute"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "role": {
+                  "const": "tadAssociation"
+                },
+                "source": {
+                  "properties": {
+                    "type": {
+                      "const": "objectLink"
+                    }
+                  }
+                },
+                "target": {
+                  "properties": {
+                    "type": {
+                      "const": "object"
                     }
                   }
                 }

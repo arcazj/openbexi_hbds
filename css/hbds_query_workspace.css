@@ -18,6 +18,22 @@ body.metamodel-query { margin: 0; display: block; height: auto; min-height: 100v
 #mq-stored-fields select, #sm-results select { max-width:100%; min-width:0; }
 #sm-output .sq-result-row button { text-align:left; overflow-wrap:anywhere; }
 .mq-main { min-width: 0; display: grid; gap: 8px; }
+#mq-shared-results > .mq-catalog { margin-top: 7px; }
+#hbq-editor textarea { display: block; width: 100%; box-sizing: border-box; resize: vertical; min-height: 2.8em; border: 1px solid #adbed3; border-radius: 4px; padding: 7px; color: #213a53; background: #fcfdff; font: 12px/1.45 Consolas, monospace; }
+#hbq-editor textarea:focus-visible { outline: 2px solid #3263ac; outline-offset: 1px; }
+#hbq-editor > label, #hbq-parameters, #hbq-editor > .mq-row:last-child { margin-top: 7px; }
+#hbq-editor > label { display: block; font-weight: 650; }
+#hbq-target, #hbq-status { overflow-wrap: anywhere; }
+#hbq-output article + article { border-top: 1px solid #d8e2ef; margin-top: 8px; }
+#hbq-output h3 { font-size: 12px; margin: 8px 0 4px; }
+#hbq-output small { display: block; color: #54697e; }
+#hbq-output ul, #hbq-output ol { margin: 3px 0; padding-inline-start: 20px; overflow-wrap: anywhere; }
+.hbq-table { max-width: 100%; overflow: auto; }
+.hbq-table table { border-collapse: collapse; font-size: 11px; }
+.hbq-table :is(td,th) { padding: 3px 5px; border-bottom: 1px solid #d8e2ef; text-align: start; vertical-align: top; }
+#metamodel-workspace .hbq-ref { border: 0; background: transparent; color: #175796; text-align: left; overflow-wrap: anywhere; min-height: 22px; padding: 2px; }
+#metamodel-workspace #hbq-run { background: #254e7d; color: white; }
+#metamodel-workspace #hbq-run:disabled { opacity: .55; }
 #sq-builder > .mq-section-heading { background: #e5f2ff; border-color: #b6d6ef; }
 #sq-builder .sq-controls, #sq-results .sq-controls, .sq-picks { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 #metamodel-workspace .sq-controls > label:has(input[type="checkbox"]) { display: inline-flex; gap: 5px; align-items: center; margin: 0; }

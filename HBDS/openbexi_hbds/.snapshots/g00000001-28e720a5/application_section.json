@@ -1,0 +1,39 @@
+{
+  "objects": [
+    {
+      "id": "6f79b350-88d6-4cd0-8d9e-f164d3b28e2e",
+      "attributes": {
+        "Name": "Edit",
+        "Route": "#edit"
+      }
+    },
+    {
+      "id": "7cad8e70-fc9f-40d6-8c8e-35d147f51b9b",
+      "attributes": {
+        "Name": "Query",
+        "Route": "#query"
+      }
+    },
+    {
+      "id": "9f59e8b8-c08c-450f-aa4b-fd69dafccb89",
+      "attributes": {
+        "Name": "Help",
+        "Route": "#help"
+      }
+    },
+    {
+      "id": "e34f48bf-94ff-4176-ac97-af476639bc33",
+      "attributes": {
+        "Name": "Models",
+        "Route": "#models"
+      }
+    },
+    {
+      "id": "ef342ed7-d0ea-44a2-9356-403ff29503e7",
+      "attributes": {
+        "Name": "Tests",
+        "Route": "#tests"
+      }
+    }
+  ]
+}

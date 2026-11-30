@@ -35,6 +35,7 @@ build/
 /js/hbds_class_old.js
 /debug_logs/
 __pycache__/
+/openbexi_hbdservlet.egg-info/
 /.codex_server_*.log
 /.codex_server_*.log.[0-9]*
 /.codex_previews/

@@ -139,9 +139,10 @@ export function createSavedBuilder(section, results, hooks) {
     }
     if (metadata) return;
     const objectResults=lastResult?.type==='object';
-    if (!info || !hooks.isActive() || (!objectResults && !selection?.object)) { hooks.diagram({open:false}); return; }
+    const textSelection = hooks.textActive?.() && selection?.external && selection.object;
+    if (!info || (!hooks.isActive() && !textSelection) || (!objectResults && !selection?.object)) { hooks.diagram({open:false}); return; }
     hooks.diagram({open:true,name:sourceName,standalone:!connected,revision:info.revision,classes:info.classes,structureLinks:info.structureLinks,
-      query:objectResults?activeQuery:null,stage,search,classCounts:objectResults?resultClasses():{},selection:selection?.object ? {
+      query:objectResults && !textSelection?activeQuery:null,stage,search,classCounts:objectResults && !textSelection?resultClasses():{},selection:selection?.object ? {
         record:refOf(selection.record),object:selection.object,links:selection.connections?.items || [],peer:selection.peer
       }:null});
   }
@@ -260,23 +261,27 @@ export function createSavedBuilder(section, results, hooks) {
     if (record.type==='objectLink' && record.peer) selection.peer=record.peer;
     renderSelection();overlay();
   }
-  async function inspectSelection(row,revision) {
+  async function inspectSelection(row,revision,external) {
     if (!info || revision && revision!==info.revision || !row?.id) return;
-    activate();
-    if (comparing && row.type==='object') { await compareWith(row); return; }
-    if (row.type==='objectAttribute' && selection?.object?.id===row.objectId) { pickPart(row); return; }
+    if (!external) activate();
+    if (!external && comparing && row.type==='object') { await compareWith(row); return; }
+    if (!external && row.type==='objectAttribute' && selection?.object?.id===row.objectId) { pickPart(row); return; }
     clearSelection(); overlay();
     const request=selectionRequest;
     try {
       const record=await detailOf(row);
-      if (request!==selectionRequest) return;
+      if (request!==selectionRequest || external && !external()) return;
       let object=null, peer=null;
       if (record.type==='object') object=record;
       if (record.type==='objectAttribute') object=await detailOf({type:'object',id:record.objectId});
       if (record.type==='objectLink') [object,peer]=await Promise.all([detailOf(record.source),detailOf(record.target)]);
-      if (request!==selectionRequest) return;
-      selection={record,object,peer,connections:null,filter:'',offset:0,message:''};
+      if (request!==selectionRequest || external && !external()) return;
+      selection={record,object,peer,external:Boolean(external),connections:null,filter:'',offset:0,message:''};
       renderSelection(); overlay();
+      if (external && object) {
+        hooks.locate(record.locations || [object.classId]);
+        hooks.focus([hooks.index()?.nodes.get(object.classId)].filter(Boolean));
+      }
       if (object) await loadConnections();
       else {
         const nodes=(record.locations || []).map(id=>hooks.index()?.nodes.get(id)).filter(Boolean);
@@ -704,7 +709,7 @@ export function createSavedBuilder(section, results, hooks) {
       await navigator.clipboard.writeText(JSON.stringify({revision,query,stage:index,result},null,2));
     } catch (error) {if(serial===generation)status(error.message,true);}
   };
-  return {source,suspend,open,loadPlan,startFrom,browseClass,fromMeta,chooseFunctor,inspectSelection,clearSelection,recover,syncDiagram:overlay,
+  return {source,suspend,open,loadPlan,startFrom,browseClass,fromMeta,chooseFunctor,inspectSelection,detailOf,clearSelection,recover,syncDiagram:overlay,
     get revision(){return info?.revision;}, get additionalInclusions(){return info?.additionalInclusions || [];},
     get additionalInheritance(){return info?.additionalInheritance || [];},
     available:name=>Boolean(info?.functors.includes(name))};

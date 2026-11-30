@@ -9,7 +9,7 @@ if str(ROOT) not in sys.path:
 RETAINED = frozenset({
     "bridge_road_links", "complex_hyperclass_mail_Carrier_with_links", "class_human",
     "human_and_car_links", "hyperclass_mail_Carrier_with_links", "hyperclasse_link_human_and_car",
-    "multimodal_transportation_diagram", "openbexi_geo", "satellite_world_simple_structure", "satellite_world_complex_structure",
+    "multimodal_transportation_diagram", "openbexi_geo", "openbexi_hbds", "satellite_world_simple_structure", "satellite_world_complex_structure",
     "transportation_links",
 })
 RETIRED = frozenset({

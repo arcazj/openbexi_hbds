@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbexi-hbdservlet"
+version = "0.1.0"
+description = "Embeddable Python query service for Hypergraph-Based Data Structures"
+readme = "BNF/HBDServlet.md"
+requires-python = ">=3.9"
+dependencies = ["antlr4-python3-runtime==4.13.2"]
+license = {file = "LICENSE.txt"}
+
+[project.scripts]
+hbdservlet = "hbdservlet.__main__:main"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["hbdservlet", "hbdservlet.generated", "hbdservlet.catalog_data"]
+py-modules = ["hbds_database", "hbds_queries", "hbds_typed_graph", "hbds_workspace"]
+
+[tool.setuptools.package-dir]
+"hbdservlet.catalog_data" = "js"
+
+[tool.setuptools.package-data]
+"hbdservlet.catalog_data" = ["hbds_functor_catalog.json"]

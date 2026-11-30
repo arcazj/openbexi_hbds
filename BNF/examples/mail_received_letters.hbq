@@ -1,0 +1,10 @@
+-- Hyperclass Mail Carrier With Links. Both receipt dates are inclusive.
+BIND $letters AS LIST<object> := "Letter"'OBJ
+    'OATTN("Received date", min="2026-01-01", max="2026-01-31")'OATTOF
+    'OATTN("Priority", equals="normal")'OATTOF;
+
+-- Keep weight attributes strictly above 0.12 kg, then follow the actual receipt links.
+QUERY (
+    $letters'OATTN("Weight", min=0.12)
+    EXCEPT $letters'OATTN("Weight", equals=0.12)
+)'OATTOF'OPSCRC("receives", "Person")'OFIN;

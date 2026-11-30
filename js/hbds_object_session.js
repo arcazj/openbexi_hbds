@@ -64,3 +64,9 @@ export function prepareModelObjects(name, online, revision) {
   // retry the read and display the underlying error when objects are requested.
   return session?.prepare(name,online,revision,!online).catch(() => {});
 }
+
+export function diagramFromSnapshot(snapshot) {
+  const {object, objectLink, ...structure} = snapshot.model.hypergraph;
+  // The renderer may adjust the layout. Keep the session's saved copy immutable.
+  return structuredClone({...snapshot.model, hypergraph:structure});
+}

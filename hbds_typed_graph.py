@@ -23,7 +23,17 @@ ENTITY_TYPES = TAD_TYPES | CONCEPT_TYPES | {"mixedLink"}
 ATTRIBUTE_TYPES = frozenset(("classAttribute", "hyperattribute", "objectAttribute", "attributeEmbryon", "hyperattributeEmbryon"))
 LINK_TYPES = frozenset(("classLink", "hyperlink", "objectLink", "mixedLink", "linkEmbryon", "hyperlinkEmbryon"))
 FEATURES = frozenset(("group-attributes", "multilinks", "embryon-provenance", "prototype-structure",
-                      "o-structures", "concept-mappings", "typed-values", "class-inclusion", "inherited-correspondence"))
+                      "o-structures", "concept-mappings", "typed-values", "class-inclusion", "inherited-correspondence",
+                      "tad-associations-v1"))
+TAD_ASSOCIATIONS = (
+    ("classAttribute", "class", "AC_ASS", "CA_ASS"),
+    ("classLink", "class", "LC_ASS", "CL_ASS"),
+    ("objectAttribute", "object", "aO_ASS", "Oa_ASS"),
+    ("objectLink", "object", "lO_ASS", "Ol_ASS"),
+    ("object", "class", "OC_ASS", "CO_ASS"),
+    ("object", "hyperclass", "OHC_ASS", "HCO_ASS"),
+    ("class", "hyperclass", "CHC_ASS", "HCC_ASS"),
+)
 ORIGINS = {"classEmbryon":"class", "attributeEmbryon":"classAttribute", "linkEmbryon":"classLink",
            "hyperclassEmbryon":"hyperclass", "hyperattributeEmbryon":"hyperattribute", "hyperlinkEmbryon":"hyperlink"}
 OWNERS = {"classAttribute":"class", "hyperattribute":"hyperclass", "attributeEmbryon":"classEmbryon",
@@ -31,6 +41,7 @@ OWNERS = {"classAttribute":"class", "hyperattribute":"hyperclass", "attributeEmb
 ENDPOINTS = {"classLink":{"class"}, "hyperlink":{"hyperclass"}, "mixedLink":{"class","hyperclass"},
              "objectLink":{"object"}, "linkEmbryon":{"classEmbryon"}, "hyperlinkEmbryon":{"hyperclassEmbryon"}}
 ROLE_PAIRS = {
+    "tadAssociation": {(source, target) for source, target, _, _ in TAD_ASSOCIATIONS},
     "attributeOwner": set(OWNERS.items()),
     "objectClass": {("object", "class")},
     "objectAttributeOwner": {("objectAttribute", "object")},
@@ -297,6 +308,8 @@ def validate_typed_graph(graph, normalized_model, structure_id=None):
         association_ids.add(identity)
         source,target=resolve(association["source"]),resolve(association["target"])
         if not isinstance(role,str) or role not in ROLE_PAIRS or (source[0],target[0]) not in ROLE_PAIRS[role]: fail("association_type_mismatch",str(association))
+        if role == "tadAssociation" and "tad-associations-v1" not in required:
+            fail("unsupported_semantic_feature", "tadAssociation requires tad-associations-v1")
         if association["source"].get("direction","forward")!="forward": fail("invalid_link_view","Association source uses stored orientation")
         if association["target"].get("direction","forward")!="forward" and role!="linkComponent":
             fail("invalid_link_view","Reverse views are only permitted on link component references")
@@ -357,6 +370,18 @@ def validate_typed_graph(graph, normalized_model, structure_id=None):
             pending.extend(incoming[("ordinaryInheritance",current)])
         return False
     for role,source,target in edges:
+        if role == "tadAssociation" and source[0] in ("objectAttribute", "objectLink"):
+            if source[0] == "objectAttribute":
+                declaration = exactly("attributeDefinition",source)
+                definitions = {declaration} | incoming[("ordinaryAttributeOrigin",declaration)]
+            else:
+                declaration = exactly("objectLinkDefinition",source)
+                left = exactly("objectClass",exactly("linkSource",source))[1]
+                right = exactly("objectClass",exactly("linkTarget",source))[1]
+                definitions = {declaration, ("classLink",virtual_id("cl:",declaration[1],left,right))}
+            target_class = exactly("objectClass",target)
+            if not any(("tadAssociation",d,target_class) in edges for d in definitions):
+                fail("missing_association_declaration",f"{source} requires a declaration associated with {target_class}")
         if role=="embryonOrigin":
             incidence=("attributeOwner",) if source[0] in ("attributeEmbryon","hyperattributeEmbryon") else (
                 "linkSource","linkTarget") if source[0] in ("linkEmbryon","hyperlinkEmbryon") else ()

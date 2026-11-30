@@ -1,3 +1,4 @@
-# Qualification only; the application still uses Python's standard library.
+# HBDServlet runtime and qualification dependencies.
+antlr4-python3-runtime==4.13.2
 jsonschema==4.25.1
 referencing==0.36.2

@@ -14,11 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NSIS_URL = 'https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip'
 NSIS_SHA = 'ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8'
+ANTLR_URL = 'https://files.pythonhosted.org/packages/89/03/a851e84fcbb85214dc637b6378121ef9a0dd61b4c65264675d8a5c9b1ae7/antlr4_python3_runtime-4.13.2-py3-none-any.whl'
+ANTLR_SHA = 'fe3835eb8d33daece0e799090eda89719dbccee7aa39ef94eed3818cafa5a7e8'
 ROOT_FILES = {'VERSION','server.py','launcher.py','hbds_ai_contract.py','hbds_database.py','hbds_queries.py','hbds_typed_graph.py', 'hbds_workspace.py','index.html','index_models.html',
               'test_dynamic_hbds_layout.html','functor_queries.html','license.html','LICENSE.txt',
               'COMMERCIAL_LICENSE.md','COMMERCIAL_ORDER_FORM.md','THIRD_PARTY_NOTICES.md','README.md','CHANGELOG.md',
-              'packaging/archive_installed_models.py'}
-DIRECTORIES = {'js','css','icons','images','pictures','HBDS','test_models','schemas','LICENSES','openapi_docs','doc'}
+              'packaging/archive_installed_models.py','BNF/examples/mail.hbq','BNF/examples/mail_reports.hbq'}
+DIRECTORIES = {'js','css','icons','images','pictures','HBDS','test_models','schemas','LICENSES','openapi_docs','doc','hbdservlet'}
 
 def payload_files(root=ROOT):
     """Select source assets plus only the committed, registered database snapshot."""
@@ -40,6 +42,7 @@ def payload_files(root=ROOT):
         relative = Path(value)
         if not relative.parts or relative.parts[0] == 'HBDS': continue
         if not (value in ROOT_FILES or relative.parts[0] in DIRECTORIES): continue
+        if relative.parts[0] == 'hbdservlet' and relative.suffix != '.py': continue
         if {'.backups','__pycache__','.git'} & set(relative.parts) or relative.suffix.lower() == '.pdf': continue
         file = root/relative
         if file.is_file() and not file.is_symlink(): paths.add(file)
@@ -88,11 +91,13 @@ def build(arch, compiler, cache, output):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target)
         for required in ('VERSION','launcher.py','hbds_database.py','hbds_queries.py','hbds_typed_graph.py', 'hbds_workspace.py','HBDS/structures_manifest.json','LICENSE.txt','js/vendor/three/build/three.module.js',
+                         'hbdservlet/generated/HBDSQueryLexer.py','hbdservlet/generated/HBDSQueryParser.py','js/hbds_functor_catalog.json','BNF/examples/mail.hbq','BNF/examples/mail_reports.hbq',
                          'js/vendor/three/build/three.core.js','js/vendor/swagger-ui-dist/swagger-ui-bundle.js'):
             if not (payload/required).is_file(): raise RuntimeError('Missing required package file: '+required)
         unpack(source, payload/'runtime')
+        unpack(fetch(ANTLR_URL, ANTLR_SHA, cache), payload/'runtime'/'Lib'/'site-packages')
         pth = next((payload/'runtime').glob('python*._pth'))
-        pth.write_text(pth.read_text() + '\n..\n', encoding='utf-8')
+        pth.write_text(pth.read_text() + '\nLib/site-packages\n..\n', encoding='utf-8')
         (payload/'runtime'/'NSIS-LICENSE.txt').write_text((compiler.parent/'COPYING').read_text(encoding='utf-8'), encoding='utf-8')
         (payload/'OpenBEXI HBDS.cmd').write_text('@echo off\r\nstart "" "%~dp0runtime\\pythonw.exe" "%~dp0launcher.py"\r\n', encoding='utf-8')
         (payload/'Stop OpenBEXI HBDS.cmd').write_text('@echo off\r\n"%~dp0runtime\\python.exe" "%~dp0launcher.py" --stop\r\n', encoding='utf-8')

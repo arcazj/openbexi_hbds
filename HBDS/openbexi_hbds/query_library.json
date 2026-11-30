@@ -1,0 +1,20 @@
+{
+  "objects": [
+    {
+      "id": "12535726-dfc8-468d-878b-122345e678d8",
+      "attributes": {
+        "Name": "Mail reports",
+        "Role": "reports",
+        "Resource path": "BNF/examples/mail_reports.hbq"
+      }
+    },
+    {
+      "id": "d49cabba-b598-4c0f-a06e-000d60384519",
+      "attributes": {
+        "Name": "Mail examples",
+        "Role": "examples",
+        "Resource path": "BNF/examples/mail.hbq"
+      }
+    }
+  ]
+}

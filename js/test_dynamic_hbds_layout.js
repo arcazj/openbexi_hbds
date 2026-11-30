@@ -9617,7 +9617,7 @@ async function handleOptimizeLayout() {
 }
 
 function handleFitModel() {
-  fitModelToCanvas(ctx(), { padding: 1.08, updateOverview: true });
+  fitModelToCanvas(ctx(), { padding: 1.08, updateOverview: true, updateFitMetadata: editMode !== 'readonly' });
   updateOverview();
   renderOnce();
   updateJsonPreviewFromData();

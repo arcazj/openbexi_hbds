@@ -47,7 +47,7 @@
     /* ---------- Imports ---------- */
     import * as THREE from 'three';
     import { installQuerySource } from './js/hbds_query_bridge.js?v=panels-v1';
-    import { prepareModelObjects } from './js/hbds_object_session.js';
+    import { diagramFromSnapshot, prepareModelObjects } from './js/hbds_object_session.js';
     import { productionModelPath } from './js/hbds_structure_registry.js?v=release-2.7.1';
     import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
     import {CSS2DRenderer} from 'three/addons/renderers/CSS2DRenderer.js';
@@ -88,6 +88,7 @@
     let draftPublishTimer = null;
     let localDraftModelName = '';
     let localDraftDirty = false;
+    let loadedQuerySource = null;
     let collaborationWarningVisible = false;
     const DEBUG_UI_NAME = 'models-ui';
     const DEBUG_STORAGE_KEY = `hbds.debug.enabled.${DEBUG_UI_NAME}`;
@@ -258,7 +259,7 @@
             await loadSelectedModel(e.target.value);
         });
         document.getElementById('fit-model-button').addEventListener('click', () => {
-            fitModelToCanvas(getModelContext(), { padding: 1.08, updateOverview: true });
+            fitModelToCanvas(getModelContext(), { padding: 1.08, updateOverview: true, updateFitMetadata: false });
         });
         document.getElementById('help-shortcuts-button')?.addEventListener('click', () => toggleHelpOverlay(true));
         document.getElementById('close-help-button')?.addEventListener('click', () => toggleHelpOverlay(false));
@@ -459,6 +460,7 @@
     async function loadSelectedModel(modelPath) {
         return trackClientFunction('models.loadSelectedModel', async () => {
             if (!modelPath) return;
+            loadedQuerySource = null;
             const label = document.getElementById('model-select')?.selectedOptions?.[0]?.textContent?.trim() || modelPath;
             setLoadStatus(`Load status: loading ${label}`, 'warn');
             try {
@@ -476,10 +478,16 @@
                         progress.update(48, `Rendering ${label}`);
                         await yieldToBrowser();
                         model = setData(result.data.model, { context: getModelContext(), refresh: true, optimizeLayout: true });
+                        loadedQuerySource = {path: modelPath, revision: result.data.metadata?.revision};
                         updateCanvasModelTitle(result.data.metadata?.label || label);
                     } else {
-                        await prepareModelObjects(modelNameFromValue(modelPath), false);
-                        model = await loadAndRenderScene(productionModelPath(modelPath), getModelContext(), { allowedBasePath: 'HBDS/', optimizeLayout: true });
+                        const local = await prepareModelObjects(modelNameFromValue(modelPath), false);
+                        if (local) {
+                            model = setData(diagramFromSnapshot(local.snapshot), {context:getModelContext(), refresh:true, optimizeLayout:true});
+                            loadedQuerySource = {path:modelPath, revision:local.snapshot.metadata.revision};
+                        } else {
+                            model = await loadAndRenderScene(productionModelPath(modelPath), getModelContext(), { allowedBasePath: 'HBDS/', optimizeLayout: true });
+                        }
                         updateCanvasModelTitle();
                     }
                     progress.update(78, `Fitting ${label}`);
@@ -1458,7 +1466,12 @@
     /* ---------- START ---------- */
     init().then(() => installQuerySource({
         browseModels: true,
-        read: () => queryPreview ? (previewSource && { ...previewSource, model: getData() }) : ({ model: getData(), modelName: modelNameFromValue(document.getElementById('model-select')?.value), name: document.getElementById('model-select')?.selectedOptions[0]?.textContent || 'Current model', scope: 'models', source: 'Current Models view' }),
+        read: () => {
+            if (queryPreview) return previewSource && {...previewSource, model: getData()};
+            const select = document.getElementById('model-select');
+            const savedRevision = !localDraftDirty && loadedQuerySource?.path === select?.value ? loadedQuerySource?.revision : undefined;
+            return {model: getData(), modelName: modelNameFromValue(select?.value), name: select?.selectedOptions[0]?.textContent || 'Current model', savedRevision, scope: 'models', source: 'Current Models view'};
+        },
         showModel: queryPreview ? (model, source) => {
             window.HBDSQuerySource.clearHighlights();
             onResize();
@@ -1466,7 +1479,7 @@
             previewSource = source;
             updateCanvasModelTitle(source.name);
             // The new diagram starts with its own fitted view and return point.
-            fitModelToCanvas(getModelContext(), { padding: 1.08, updateOverview: true });
+            fitModelToCanvas(getModelContext(), { padding: 1.08, updateOverview: true, updateFitMetadata: false });
             renderSceneNow();
         } : null,
         diagram: () => ({ THREE, diagramGroup, camera, controls: orbitControls, render: renderSceneNow, resize: onResize })

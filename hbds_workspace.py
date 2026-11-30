@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict, OrderedDict
 from decimal import Decimal, localcontext
 from fractions import Fraction
-from functools import lru_cache
+from functools import cached_property, lru_cache
 import json
 from pathlib import Path
 from threading import RLock
@@ -77,6 +77,9 @@ SPECIAL = FILTER_LINKS | RECURSIVE | INVERSIONS | {"EFF", "EFFOF", "OATTN", "VAL
 @lru_cache(maxsize=1)
 def catalog():
     path = Path(__file__).with_name("js") / "hbds_functor_catalog.json"
+    if not path.is_file():
+        from importlib.resources import files
+        path = files("hbdservlet").joinpath("catalog_data", "hbds_functor_catalog.json")
     entries = {e["name"]: e for e in json.loads(path.read_text(encoding="utf-8"))["functors"]}
     if set(entries) != (set(RULES) - EXTRAS.keys()) | SPECIAL:
         raise RuntimeError("Workspace evaluator and HBDS catalog disagree")
@@ -166,11 +169,11 @@ class SavedWorkspace:
             self.add(a["role"], pair(a["source"]), pair(a["target"]), a["target"].get("direction") == "reverse")
         self.nodes = {n["id"]: n for n in graph["class"]}
         self.attrs = {a["id"]: (n, a) for n in graph["class"] for a in n.get("attributes", [])}
-        self.links = {l["id"]: l for l in graph["link"]}
+        self.links = {l["id"]: l for l in graph.get("link", [])}
         self.link_types = {identity:kind for kind,identity in self.entities
                            if kind in ("classLink","mixedLink","hyperlink") and identity in self.links}
-        self.objects = {o["id"]: o for o in graph["object"]}
-        self.edges = {e["id"]: e for e in graph["objectLink"]}
+        self.objects = {o["id"]: o for o in graph.get("object", [])}
+        self.edges = {e["id"]: e for e in graph.get("objectLink", [])}
         self.by_type = defaultdict(list)
         for key in self.entities:
             self.by_type[key[0]].append((*key, False))
@@ -255,6 +258,14 @@ class SavedWorkspace:
 
     def order(self, item):
         return self.labels[item[:2]].casefold(), item
+
+    @cached_property
+    def named_items(self):
+        """Resolve exact labels without merging identities that have the same name."""
+        index = defaultdict(list)
+        for (kind, identity), label in self.labels.items():
+            index[kind, label].append((kind, identity, False))
+        return index
 
     def verify(self, ref):
         if not isinstance(ref, dict) or not isinstance(ref.get("type"), str) or not isinstance(ref.get("id"), str):
@@ -559,6 +570,32 @@ class SavedWorkspace:
             invalid("Incompatible composition kind for " + element_type)
         return [row for row in rows if self.entities[row[:2]].get("kind") == kind]
 
+    def apply_step(self, items, name, params, output):
+        if name == "CARD":
+            return len(items)
+        if name == "SIGMA":
+            return sum_entries(items, params)
+        if name == "VAL":
+            values = []
+            for item in items:
+                entity = self.entities[item[:2]]
+                if entity["state"] == "missing":
+                    if params.get("missingPolicy") == "omit":
+                        continue
+                    if params.get("missingPolicy") == "error":
+                        invalid("Unassigned attribute", "missing_value")
+                value = dict(source=reference(item), state=entity["state"])
+                if "value" in entity:
+                    value["value"] = entity["value"]
+                values.append(value)
+            return values
+        result = set()
+        for item in items:
+            result.update(self.navigate(item, name, params, output))
+            if len(result) > 100000:
+                invalid(f"{name} exceeds the complete result budget", "evaluation_limit")
+        return sorted(result)
+
     def evaluate(self, request):
         kind, items = self.selection(request.get("input"))
         plan = self.validate(kind, request.get("steps", []))
@@ -568,26 +605,7 @@ class SavedWorkspace:
         trace = [dict(type=kind, count=len(items))]
         displayed = (kind, items)
         for number, (name, params, output) in enumerate(plan, 1):
-            if name == "CARD":
-                items = len(items)
-            elif name == "SIGMA":
-                items = sum_entries(items, params)
-            elif name == "VAL":
-                values = []
-                for item in items:
-                    entity = self.entities[item[:2]]
-                    if entity["state"] == "missing":
-                        if params.get("missingPolicy") == "omit": continue
-                        if params.get("missingPolicy") == "error": invalid("Unassigned attribute", "missing_value")
-                    values.append(dict(source=reference(item), state=entity["state"], **({"value":entity["value"]} if "value" in entity else {})))
-                items = values
-            else:
-                result = set()
-                for item in items:
-                    result.update(self.navigate(item, name, params, output))
-                    if len(result) > 100000:
-                        invalid(f"Step {number} exceeds the complete result budget", "evaluation_limit")
-                items = sorted(result)
+            items = self.apply_step(items, name, params, output)
             kind = output
             trace.append(dict(type=kind, count=1 if kind == "scalar" else len(items), **({"value":items} if kind == "scalar" else {})))
             if number == stage:

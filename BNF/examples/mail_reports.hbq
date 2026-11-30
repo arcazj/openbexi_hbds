@@ -1,0 +1,40 @@
+-- People who received at least two qualifying letters in the first quarter of 2026.
+commit
+
+-- Letters that took more than three calendar days to arrive.
+QUERY SELECT $letter."Tracking code" AS tracking,
+             DAYS_BETWEEN($letter."Sent date", $letter."Received date") AS transit_days
+FROM "Letter"'OBJ AS $letter
+WHERE DAYS_BETWEEN($letter."Sent date", $letter."Received date") > 3
+ORDER BY transit_days DESC, tracking;
+
+-- The person holding the dispatch assignment also received that very same letter.
+QUERY SELECT DISTINCT $recipient AS person
+FROM "Letter"'OBJ AS $letter,
+     $letter'ONSCR("sends")'OINI'OPSCR("held by")'OFIN AS $dispatcher,
+     $letter'OPSCRC("receives", "Person")'OFIN AS $recipient
+WHERE $dispatcher = $recipient;
+
+-- Five people with the greatest total received letter weight over all dates.
+QUERY SELECT $person AS person, LABEL($person) AS recipient, SUM($letter."Weight") AS kilograms
+FROM "Letter"'OBJ AS $letter,
+     $letter'OPSCRC("receives", "Person")'OFIN AS $person
+GROUP BY $person
+ORDER BY kilograms DESC, recipient ASC, person ASC
+LIMIT 5;
+
+-- One row per realized receipt link, with fields from both endpoint objects.
+QUERY SELECT $receipt AS receipt, $letter."Tracking code" AS tracking,
+             LABEL($person) AS recipient, $letter."Received date" AS received_on
+FROM "Letter"'OBJ AS $letter,
+     $letter'OPSCRC("receives", "Person") AS $receipt,
+     $receipt'OFIN AS $person
+ORDER BY tracking, recipient, receipt;
+
+-- A shortest route between two letters, using receipt links in either direction.
+QUERY SHORTEST PATH FROM "TR-L052"["Letter"] TO "TR-L151"["Letter"]
+VIA HYPER "Mail" "receives" "Person" DIRECTION EITHER;
+
+-- Median weight across all letters, including letters awaiting receipt.
+QUERY SELECT MEDIAN(VALUE($letter, HYPER "Mail"."Weight")) AS median_kg
+FROM "Letter"'OBJ AS $letter;

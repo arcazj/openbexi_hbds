@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "name": "OpenBEXI HBDS",
+    "purpose": "Discover application sections, their query libraries and the registered structures those libraries target.",
+    "regressionTags": [
+      "application-catalog",
+      "query-library"
+    ],
+    "semanticVersion": 1,
+    "preserveLayout": true,
+    "layout": {
+      "algorithm": "none"
+    }
+  },
+  "hypergraph": {
+    "class": [
+      {
+        "id": "openbexi_hbds_section",
+        "type": "roundedRectangle",
+        "name": "Application section",
+        "position": {
+          "x": -5.15,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 2.9,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "openbexi_hbds_section_name",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "id": "openbexi_hbds_section_route",
+            "name": "Route",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "id": "openbexi_hbds_library",
+        "type": "roundedRectangle",
+        "name": "Query library",
+        "position": {
+          "x": 0.0,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 2.9,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "openbexi_hbds_library_name",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "id": "openbexi_hbds_library_role",
+            "name": "Role",
+            "type": "string"
+          },
+          {
+            "id": "openbexi_hbds_library_resource",
+            "name": "Resource path",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "id": "openbexi_hbds_reference",
+        "type": "roundedRectangle",
+        "name": "Structure reference",
+        "position": {
+          "x": 5.15,
+          "y": 0,
+          "z": 0
+        },
+        "size": {
+          "width": 2.9,
+          "height": 1.8
+        },
+        "attributes": [
+          {
+            "id": "openbexi_hbds_reference_registry_id",
+            "name": "Structure ID",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "membership": [],
+    "inheritance": [],
+    "link": [
+      {
+        "id": "openbexi_hbds_catalogs",
+        "name": "catalogs",
+        "sourceClassId": "openbexi_hbds_section",
+        "targetClassId": "openbexi_hbds_library"
+      },
+      {
+        "id": "openbexi_hbds_targets",
+        "name": "targets",
+        "sourceClassId": "openbexi_hbds_library",
+        "targetClassId": "openbexi_hbds_reference"
+      }
+    ]
+  }
+}

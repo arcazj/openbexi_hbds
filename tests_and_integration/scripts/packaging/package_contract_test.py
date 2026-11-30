@@ -56,8 +56,9 @@ def dependency_pins():
 def package_allowlist():
     builder = load_builder()
     required = {"VERSION", "server.py", "launcher.py", "hbds_ai_contract.py", "hbds_database.py", "hbds_queries.py", "hbds_typed_graph.py", "hbds_workspace.py", "packaging/archive_installed_models.py", "LICENSE.txt", "index.html"}
+    required.update({"BNF/examples/mail.hbq", "BNF/examples/mail_reports.hbq"})
     assert required <= builder.ROOT_FILES
-    assert {"HBDS", "test_models", "js", "schemas", "LICENSES"} <= builder.DIRECTORIES
+    assert {"HBDS", "test_models", "js", "schemas", "LICENSES", "hbdservlet"} <= builder.DIRECTORIES
     assert "models" not in builder.DIRECTORIES
     assert not {".git", ".tools", "tests_and_integration", "dist", "build"} & builder.DIRECTORIES
     for name in required:
@@ -65,6 +66,7 @@ def package_allowlist():
     for name in ("three/build/three.module.js", "three/build/three.core.js", "swagger-ui-dist/swagger-ui-bundle.js"):
         assert (ROOT / "js/vendor" / name).is_file(), name
     assert re.fullmatch(r"[0-9a-f]{64}", builder.NSIS_SHA)
+    assert re.fullmatch(r"[0-9a-f]{64}", builder.ANTLR_SHA)
 
 
 def manifest_contract():

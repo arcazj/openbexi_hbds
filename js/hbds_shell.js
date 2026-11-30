@@ -1,5 +1,5 @@
 import { listQueryModels, loadQueryModel } from './hbds_query_models.js?v=query-link-v1';
-import { createObjectSession, prepareModelObjects } from './hbds_object_session.js';
+import { createObjectSession, diagramFromSnapshot, prepareModelObjects } from './hbds_object_session.js';
 
 window.HBDSObjectSession = createObjectSession();
 
@@ -243,11 +243,14 @@ async function selectQueryModel(value) {
   try {
     let savedRevision;
     const useServer = Boolean(entry.server && serverConnectionState === 'connected');
-    const model = await loadQueryModel({...entry,server:useServer}, revision=>{savedRevision=revision;});
+    const local = !useServer && entry.scope === 'models' ? await prepareModelObjects(entry.name,false) : null;
+    const model = local ? diagramFromSnapshot(local.snapshot) :
+      await loadQueryModel({...entry,server:useServer}, revision=>{savedRevision=revision;});
+    if (local) savedRevision = local.snapshot.metadata.revision;
     if (request !== queryModelRequest || activeView !== 'query') return;
     const [preview] = await Promise.all([
       ensurePreview(),
-      entry.scope === 'models' ? prepareModelObjects(entry.name,useServer,savedRevision) : undefined
+      useServer && entry.scope === 'models' ? prepareModelObjects(entry.name,true,savedRevision) : undefined
     ]);
     if (request !== queryModelRequest || activeView !== 'query') return;
     showQueryPreview(true);

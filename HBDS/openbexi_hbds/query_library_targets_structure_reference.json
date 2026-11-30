@@ -1,0 +1,14 @@
+{
+  "objectLinks": [
+    {
+      "id": "745d898d-37ff-434e-9758-ce8b77eacf04",
+      "sourceObjectId": "12535726-dfc8-468d-878b-122345e678d8",
+      "targetObjectId": "0cbe9a44-7a5a-4ffe-912e-30ee268b5cd4"
+    },
+    {
+      "id": "8b42bc40-b87f-4801-8269-1965e94b948b",
+      "sourceObjectId": "d49cabba-b598-4c0f-a06e-000d60384519",
+      "targetObjectId": "0cbe9a44-7a5a-4ffe-912e-30ee268b5cd4"
+    }
+  ]
+}

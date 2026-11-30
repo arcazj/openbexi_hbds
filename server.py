@@ -19,6 +19,7 @@ import sys
 import tempfile
 import threading
 import time
+from functools import cached_property
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -369,7 +370,10 @@ def public_static_request_path(path: str) -> str | None:
             return "/" + "/".join(parts) if asset is not None else None
         public_base = ((DATA_DIR if parts[0] == "test_models" else ROOT_DIR) / parts[0]).resolve()
         allowed_extensions = PUBLIC_STATIC_EXTENSIONS.get(parts[0])
-        if not allowed_extensions or Path(parts[-1]).suffix.lower() not in allowed_extensions:
+        if parts[0] == "BNF":
+            if "/".join(parts) not in {"BNF/examples/mail.hbq", "BNF/examples/mail_reports.hbq"}:
+                return None
+        elif not allowed_extensions or Path(parts[-1]).suffix.lower() not in allowed_extensions:
             return None
 
     try:
@@ -2708,15 +2712,30 @@ def openapi_spec(host: str) -> dict:
                     },
                 },
             },
+            "/api/models/{modelName}/capabilities": {
+                "get": {
+                    "tags": ["Models"], "summary": "List HBDServlet functors for the current saved revision",
+                    "parameters": [model_name_param],
+                    "responses": {
+                        "200": {"description": "Supported functors and revision", "content": {"application/json": {"schema": {
+                            "type":"object", "properties":{"revision":{"type":"string"},"structureId":{"type":"string"},
+                            "functors":{"type":"array","items":{"type":"string"}},"chapter107":{"type":"boolean"},
+                            "readOnly":{"type":"boolean"},"maxPageSize":{"type":"integer"}}}}}},
+                        "404": {"description": "Structure not found"},
+                    },
+                },
+            },
             "/api/models/{modelName}/query": {
                 "post": {
                     "tags": ["Models"],
                     "summary": "Run a typed database query against a pinned revision",
-                    "description": "Workspace actions browse and inspect a committed snapshot or execute a typed chain of catalog functors. Omit workspace to use the original instance query profile.",
+                    "description": "Send text for a read-only HBDServlet language packet. Structured workspace and original instance queries are also accepted.",
                     "parameters": [model_name_param],
                     "requestBody": {"required": True, "content": {"application/json": {"schema": {
                         "type": "object", "properties": {
                             "workspace": {"type": "string", "enum": ["info","browse","detail","connections","execute"]},
+                            "text": {"type":"string","description":"Semicolon-terminated HBDS query statements."},
+                            "parameters": {"type":"object","description":"Named scalar inputs for :name placeholders in a text query."},
                             "input": {"type": "object", "properties": {"type": {"type": "string"}, "ids": {"type": "array", "items": {"type": "string"}}, "items": {"type":"array","items":{"type":"object"}}, "all":{"type":"boolean"},
                                 "kind":{"type":"string","enum":["group","multilink"],"description":"Restrict an all-elements starting selection to grouped attributes or multilinks."}}},
                             "type": {"type":"string"}, "classId":{"type":"string"}, "objectId":{"type":"string"}, "peerId":{"type":"string"},
@@ -3446,6 +3465,17 @@ class HBDSLocalServer(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 128
 
+    @cached_property
+    def text_queries(self):
+        try:
+            from hbdservlet import HBDServlet
+        except ModuleNotFoundError as error:
+            if error.name != "antlr4":
+                raise
+            raise DatabaseError("query_runtime_unavailable",
+                                "Install openbexi-hbdservlet in the server's Python environment.", 503) from error
+        return HBDServlet(provider=database_store())
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.quiet = False
@@ -3943,6 +3973,12 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
                 self.debug_timed_call("list_model_drafts", lambda: self.list_model_drafts(path.removeprefix("/api/models/").removesuffix("/drafts")))
             elif path.startswith("/api/models/") and path.endswith("/database"):
                 self.debug_timed_call("load_database_snapshot", lambda: self.load_database_snapshot(path.removeprefix("/api/models/").removesuffix("/database")))
+            elif path.startswith("/api/models/") and path.endswith("/capabilities"):
+                name, error = validate_model_name(path.removeprefix("/api/models/").removesuffix("/capabilities"))
+                if error:
+                    self.json_error(error.get("status", HTTPStatus.BAD_REQUEST), error["code"], error["message"])
+                else:
+                    self.json_response(self.server.text_queries.capabilities(name))
             elif path.startswith("/api/models/"):
                 self.debug_timed_call("load_model", lambda: self.load_model(path.removeprefix("/api/models/")))
             else:
@@ -4257,6 +4293,9 @@ class HBDSRequestHandler(SimpleHTTPRequestHandler):
             return
         payload = self.read_json_request_payload()
         if payload is None:
+            return
+        if "text" in payload:
+            self.json_response(self.server.text_queries.query_request(name, payload))
             return
         self.json_response({"ok": True, "modelName": name, **database_store().query(name, payload)})
 

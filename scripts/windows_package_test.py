@@ -56,11 +56,33 @@ def browser_check(base, version):
         page.click('[data-view="query"]')
         browser.wait_for(page,"return document.querySelector('#query-frame')?.contentDocument?.querySelector('#mq-functor')?.disabled===false;",'packaged offline Query')
         assert page.evaluate("document.querySelector('#app-version').textContent.trim()") == 'v'+version
+        page.navigate(base+'/index.html?model=hyperclass_mail_Carrier_with_links#query')
+        browser.wait_for(page,"return document.querySelector('#query-frame')?.contentDocument?.querySelector('#hbq-library')?.hidden===false;",'packaged Mail gallery')
+        page.evaluate("""const d=document.querySelector('#query-frame').contentDocument;
+            const field=d.getElementById('hbq-text');field.value="QUERY \\"Letter\\"'OBJ'CARD;";
+            field.dispatchEvent(new Event('input',{bubbles:true}));d.getElementById('hbq-run').click();""")
+        browser.wait_for(page,"return document.querySelector('#query-frame').contentDocument.querySelector('#hbq-output output')?.textContent==='180';",'packaged embedded query')
         assert not page.significant_errors(),page.significant_errors()
-        print('PASS packaged browser: offline editor, renderer, Query and version',flush=True)
+        print('PASS packaged browser: editor, renderer, version, Mail gallery and 180 letters',flush=True)
     finally:
         if page: page.close()
         browser.terminate_process(process,'package-browser')
+
+def text_query_check(base):
+    from collaboration_browser_regression import request_json
+    mail = 'hyperclass_mail_Carrier_with_links'
+    discovery = """QUERY SELECT $lib."Resource path" AS resource FROM "Query"["Application section"]'OPSCR("catalogs")'OFIN AS $lib,
+        $lib'OPSCR("targets")'OFIN AS $target WHERE $lib."Role" = "examples" AND $target."Structure ID" = :model;"""
+    library = request_json(base,'/api/models/openbexi_hbds/query',method='POST',payload={'text':discovery,'parameters':{'model':mail}})
+    row, = library['results'][0]['rows']
+    with urllib.request.urlopen(base+'/'+row['resource']) as response:
+        assert response.read().count(b'-- @example ') == 103
+    capability = request_json(base,'/api/models/'+mail+'/capabilities')
+    packet = """QUERY HYPER "Mail"'CONT; QUERY "Letter"'OBJ'CARD;"""
+    reply = request_json(base,'/api/models/'+mail+'/query',method='POST',payload={'text':packet,'expectedRevision':capability['revision']})
+    members, total = reply['results']
+    assert {r['name'] for r in members['items']} == {'Letter','Package'} and total['value'] == 180
+    print('PASS packaged HBDServlet',reply['revision'],flush=True)
 
 def clean_account():
     import winreg
@@ -99,6 +121,7 @@ def portable_check(args):
             with urllib.request.urlopen(base+'/api/openapi.json',timeout=10) as response: assert json.load(response)['info']['version']==version
             subprocess.run([str(python),str(launcher),'--no-browser'],env=env,check=True,timeout=15)
             assert read_json(data/'desktop-session.json')['pid']==state['pid']
+            text_query_check(base)
             if not args.skip_browser: browser_check(base,version)
             assert not (install/'desktop-session.json').exists()
             clean_account()

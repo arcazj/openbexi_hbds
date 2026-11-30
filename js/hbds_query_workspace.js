@@ -4,6 +4,7 @@ import { createQueryCombo } from './hbds_query_combo.js?v=query-compact-v1';
 import { createPagination } from './hbds_pagination.js';
 import { functorHint, functorOperands, metadataFunctor, prefixLabel } from './hbds_functor_inputs.js';
 import { createSavedBuilder } from './hbds_saved_builder.js';
+import { createTextQueryEditor } from './hbds_text_query_editor.js';
 import { createFunctorBanner, explainError, explainStep } from './hbds_functor_explanation.js';
 import { modelNameFromValue } from './hbds_server_api.js?v=server-api-20260718a';
 
@@ -33,8 +34,10 @@ async function initializeWorkspace() {
         <div id="mq-stored-fields" hidden></div>
       </section>
       <section class="mq-card mq-builder" id="sq-builder" aria-labelledby="sq-title"></section>
+      <section class="mq-card mq-builder" id="hbq-editor" aria-labelledby="hbq-title"></section>
+      <section class="mq-card" id="mq-shared-results" aria-label="Query results">
       <p id="mq-notice" class="mq-notice" role="status" hidden></p>
-      <section class="mq-card mq-results" aria-labelledby="mq-results-title">
+      <div class="mq-results" id="mq-meta-results">
         <div class="mq-row mq-section-heading"><h2 id="mq-results-title">Meta results <span id="mq-result-count" class="mq-count">—</span></h2><button id="mq-copy" type="button" disabled>Copy JSON</button></div>
         <p id="mq-result-summary" class="mq-muted" aria-live="polite">Select a functor and its inputs.</p>
         <label id="mq-stage-field" hidden>Inspect query step <select id="mq-stage"></select></label>
@@ -44,16 +47,18 @@ async function initializeWorkspace() {
         <div class="mq-pagination"><label for="mq-page-size">Rows <select id="mq-page-size"><option>25</option><option>50</option><option>100</option></select></label>
           <span id="mq-page">No results yet</span></div>
         <details id="mq-details" hidden><summary>Selected result data</summary><pre id="mq-detail-json"></pre><button id="mq-use-result" type="button">Continue from here on saved revision</button></details>
+      </div>
+      <div class="mq-results" id="sq-results" hidden></div>
+      <div class="mq-results" id="sm-results" hidden></div>
+      <div class="mq-results" id="hbq-results" hidden></div>
+        <details class="mq-card mq-catalog"><summary>Functor reference <span id="mq-catalog-count">Loading catalog…</span></summary>
+          <p class="mq-muted">Source pages and signatures for the 141 documented functors. Availability follows the active builder.</p>
+          <div class="mq-reference-filters"><div><label for="mq-catalog-search">Search the catalog</label><input id="mq-catalog-search" type="search" placeholder="Name, description or family"></div>
+            <div><label for="mq-catalog-status">Availability</label><select id="mq-catalog-status"><option value="all">All functors</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select></div></div>
+          <div id="mq-catalog-list" class="mq-catalog-list"></div>
+          <footer class="mq-muted"><a href="functor_queries.html?legacy=1" target="_blank" rel="noopener">Instance query examples</a></footer>
+        </details>
       </section>
-      <section class="mq-card mq-results" id="sq-results" aria-label="Instance results" hidden></section>
-      <section class="mq-card mq-results" id="sm-results" aria-label="Saved metadata results" hidden></section>
-      <details class="mq-card mq-catalog"><summary>Functor reference <span id="mq-catalog-count">Loading catalog…</span></summary>
-        <p class="mq-muted">Source pages and signatures for the 141 documented functors. Availability follows the active builder.</p>
-        <div class="mq-reference-filters"><div><label for="mq-catalog-search">Search the catalog</label><input id="mq-catalog-search" type="search" placeholder="Name, description or family"></div>
-          <div><label for="mq-catalog-status">Availability</label><select id="mq-catalog-status"><option value="all">All functors</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select></div></div>
-        <div id="mq-catalog-list" class="mq-catalog-list"></div>
-      </details>
-      <footer class="mq-muted"><a href="functor_queries.html?legacy=1" target="_blank" rel="noopener">Instance query examples</a></footer>
     </div>`;
   const $ = id => root.querySelector(`#mq-${id}`);
   const embedded = window.parent !== window && params.get('embeddedShell') === '1';
@@ -70,7 +75,7 @@ async function initializeWorkspace() {
   const queryTypes = () => QUERY_TYPES;
   const operations = () => [...state.catalog, ...MIXED_FUNCTORS, ...EFFECTIVE_FUNCTORS].filter(entry => functorCapability(entry.name, state.index).supported);
   const compatibleSteps = type => availableQuerySteps(type, state.index, operations());
-  const metaResults = $('results-title').closest('section'), savedResults = root.querySelector('#sq-results');
+  const metaResults = $('meta-results'), savedResults = root.querySelector('#sq-results');
   const storedResults=root.querySelector('#sm-results');
   let activeBuilder='meta', highlightedSet=null, storedFunctor='', storedHighlightKey=null, storedRequest=0;
   let lastExplanation='';
@@ -99,7 +104,10 @@ async function initializeWorkspace() {
   function activate(builder) {
     if (activeBuilder === builder) return;
     activeBuilder = builder; metaResults.hidden = builder !== 'meta'; savedResults.hidden = builder !== 'saved';storedResults.hidden=builder!=='stored';
+    root.querySelector('#hbq-results').hidden = builder !== 'text';
+    if (builder === 'text') { explain(null); locate([]); }
     saved.syncDiagram();
+    if (builder === 'text') editor.highlight();
     if (builder === 'meta') { highlightMatches(); explainMeta(); }
     else if (builder === 'stored') storedMeta.syncDiagram();
     renderCatalog();
@@ -112,7 +120,7 @@ async function initializeWorkspace() {
     storedHighlightKey=key;
   }
   const saved = createSavedBuilder(root.querySelector('#sq-builder'), savedResults, {
-    activate: () => activate('saved'), isActive: () => activeBuilder === 'saved',
+    activate: () => activate('saved'), isActive: () => activeBuilder === 'saved', textActive: () => activeBuilder === 'text',
     capabilitiesChanged: () => {
       if ((saved.additionalInclusions.length || saved.additionalInheritance.length) && state.snapshot?.source.savedRevision===saved.revision) {
         state.index=indexFor(state.snapshot);
@@ -127,11 +135,36 @@ async function initializeWorkspace() {
     metadata:true,activate:()=>activate('stored'),isActive:()=>activeBuilder==='stored',catalog:()=>state.catalog,
     capabilitiesChanged:renderCatalog,continue:plan=>saved.loadPlan(plan),locate:locateSaved,explain,index:()=>state.index,focus
   });
+  const editor = createTextQueryEditor(root.querySelector('#hbq-editor'), root.querySelector('#hbq-results'), {
+    activate: () => activate('text'),
+    chooseModel: () => modelCombo.input.focus(),
+    highlight(refs, revision) {
+      if (state.waiting || revision !== state.snapshot?.source.savedRevision) return;
+      const records = refs.map(ref => state.index.byIdentity.get(keyOf(ref))).filter(Boolean);
+      if (records.length) locate(records);
+    },
+    async locate(ref, revision, valid) {
+      if (!valid() || state.waiting || revision !== state.snapshot?.source.savedRevision) return;
+      const row = state.index.byIdentity.get(keyOf(ref));
+      if (row) { locate([row]); focus([row]); return; }
+      if (!await saved.open() || !valid() || saved.revision !== revision) return;
+      if (['object','objectAttribute','objectLink'].includes(ref.type)) {
+        await saved.inspectSelection(ref, revision, valid);
+      } else {
+        const record = await saved.detailOf(ref);
+        if (!valid()) return;
+        if (!record.locations?.length) return false;
+        locateSaved(record.locations);
+        focus(record.locations.map(id => state.index.nodes.get(id)).filter(Boolean));
+      }
+    },
+    clearDiagram() { if (activeBuilder === 'text') { saved.clearSelection(); saved.syncDiagram(); locate([]); } }
+  });
   for (const event of ['focusin','pointerdown']) metaSection.addEventListener(event, () => activate(storedFunctor?'stored':'meta'));
   const operation = () => operations().find(entry => entry.name === state.operation);
   const firstOutputType = () => operation()?.outputType || state.inputType;
   const modelCombo = createQueryCombo({ id: 'mq-model', label: 'Model', placeholder: 'Current model', onChange: value => {
-    state.selectedModel = value; state.waiting = true; notice(''); renderBuilder(); scheduleQuery();
+    editor.suspend(); state.selectedModel = value; state.waiting = true; notice(''); renderBuilder(); scheduleQuery();
     send({ type: 'hbds-query-select-model', value });
   } });
   modelCombo.element.querySelector('label').classList.add('mq-sr-only');
@@ -515,6 +548,7 @@ async function initializeWorkspace() {
       state.ticket = ticket; state.waiting = false;
       if (newModel && storedFunctor) { storedFunctor=''; state.result=null; if (activeBuilder==='stored') activate('meta'); }
       const name=source.scope==='models' ? (source.modelName || modelNameFromValue(source.name)) : '';
+      editor.source(name, source, ticket, source.serverConnected);
       saved.source(name,sourceKey,source.serverConnected);
       storedMeta.source(name,sourceKey,source.serverConnected);
       $('model-name').textContent = source.name || 'Untitled model';
@@ -587,6 +621,7 @@ async function initializeWorkspace() {
       const source=state.snapshot.source;
       const name=source.scope==='models' ? (source.modelName || modelNameFromValue(source.name)) : '';
       if (!event.data.connected && storedFunctor) {storedFunctor='';if(activeBuilder==='stored') activate('meta');}
+      editor.source(name, source, state.ticket, event.data.connected);
       saved.source(name,state.sourceKey,event.data.connected);storedMeta.source(name,state.sourceKey,event.data.connected);renderBuilder();
     }
     if (event.data?.type === 'hbds-query-models') {
@@ -596,8 +631,8 @@ async function initializeWorkspace() {
     }
     if (event.data?.type === 'hbds-query-model-error') notice(event.data.message, true);
     if (event.data?.type === 'hbds-query-snapshot') { const { model, ...source } = event.data.source; acceptSnapshot(model, source, event.data.ticket); }
-    if (event.data?.type === 'hbds-query-waiting') { saved.suspend(); storedMeta.suspend();state.waiting = true; renderBuilder(); scheduleQuery(); }
-    if (event.data?.type === 'hbds-query-stale') { state.waiting = true; renderBuilder(); scheduleQuery(); send({ type: 'hbds-query-refresh' }); }
+    if (event.data?.type === 'hbds-query-waiting') { editor.suspend(); saved.suspend(); storedMeta.suspend();state.waiting = true; renderBuilder(); scheduleQuery(); }
+    if (event.data?.type === 'hbds-query-stale') { editor.suspend(); state.waiting = true; renderBuilder(); scheduleQuery(); send({ type: 'hbds-query-refresh' }); }
     if (event.data?.type === 'hbds-query-located' && event.data.ticket === state.ticket && event.data.requestId === state.locateRequest) {
       if (event.data.missing) notice(`${event.data.missing} result${event.data.missing === 1 ? '' : 's'} could not be displayed in the diagram.`, true);
     }

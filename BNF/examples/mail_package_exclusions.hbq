@@ -1,0 +1,12 @@
+-- Find each person who received at least one non-fragile or uninsured package.
+BIND $excluded AS LIST<object> := (
+    "Package"'OBJ'OATTN("Fragile", equals=FALSE)'OATTOF
+    UNION "Package"'OBJ'OATTN("Insurance", equals=0)'OATTOF
+)'OPSCRC("receives", "Person")'OFIN;
+
+-- Keep the other people, including those with no package receipts.
+-- The Mail model uses capitalized surnames. [J, K) selects those beginning with J.
+QUERY SELECT $person AS person, LABEL($person) AS name
+FROM ("Person"'OBJ EXCEPT $excluded) AS $person
+WHERE $person."Last name" >= "J" AND $person."Last name" < "K"
+ORDER BY name, person;

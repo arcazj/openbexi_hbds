@@ -1,0 +1,576 @@
+-- @example mail-direct-members
+-- @title Which classes are direct members of Mail?
+-- @topic Metadata
+QUERY HYPER "Mail"'CONT;
+
+-- @example mail-arjun-incoming
+-- @title Which objects are at the source of links entering Arjun Rao?
+-- @topic Object links
+BIND $incoming AS LIST<objectLink> := "Arjun Rao"["Person"]'ONSC;
+QUERY $incoming'OINI;
+
+-- @example mail-tracking-value
+-- @title What is the inherited tracking code of letter TR-L170?
+-- @topic Inherited values
+QUERY "TR-L170"["Letter"]'OATTN("Tracking code")'VAL;
+
+-- @example mail-january-recipients
+-- @title Who received normal-priority letters weighing over 0.12 kg in January 2026?
+-- @topic Correlated reports
+-- Hyperclass Mail Carrier With Links. Both receipt dates are inclusive.
+BIND $letters AS LIST<object> := "Letter"'OBJ
+    'OATTN("Received date", min="2026-01-01", max="2026-01-31")'OATTOF
+    'OATTN("Priority", equals="normal")'OATTOF;
+
+-- Keep weight attributes strictly above 0.12 kg, then follow the actual receipt links.
+QUERY (
+    $letters'OATTN("Weight", min=0.12)
+    EXCEPT $letters'OATTN("Weight", equals=0.12)
+)'OATTOF'OPSCRC("receives", "Person")'OFIN;
+
+-- @example mail-package-exclusions
+-- @title Which people with J surnames never received a non-fragile or uninsured package?
+-- @topic Sets
+-- Find each person who received at least one non-fragile or uninsured package.
+BIND $excluded AS LIST<object> := (
+    "Package"'OBJ'OATTN("Fragile", equals=FALSE)'OATTOF
+    UNION "Package"'OBJ'OATTN("Insurance", equals=0)'OATTOF
+)'OPSCRC("receives", "Person")'OFIN;
+
+-- Keep the other people, including those with no package receipts.
+-- The Mail model uses capitalized surnames. [J, K) selects those beginning with J.
+QUERY SELECT $person AS person, LABEL($person) AS name
+FROM ("Person"'OBJ EXCEPT $excluded) AS $person
+WHERE $person."Last name" >= "J" AND $person."Last name" < "K"
+ORDER BY name, person;
+
+-- @example mail-repeat-recipients
+-- @title Who received at least two qualifying letters in the first quarter?
+-- @topic Correlated reports
+-- People who received at least two qualifying letters in the first quarter of 2026.
+QUERY SELECT $person AS person, LABEL($person) AS recipient, COUNT(DISTINCT $letter) AS letters
+FROM "Letter"'OBJ AS $letter,
+     $letter'OPSCRC("receives", "Person")'OFIN AS $person
+WHERE $letter."Received date" BETWEEN "2026-01-01" AND "2026-03-31"
+  AND $letter."Priority" = "normal" AND $letter."Weight" > .12
+GROUP BY $person
+HAVING COUNT(DISTINCT $letter) >= 2
+ORDER BY letters DESC, recipient, person;
+
+-- @example mail-slow-delivery
+-- @title Which letters took more than three days to arrive?
+-- @topic Correlated reports
+-- Letters that took more than three calendar days to arrive.
+QUERY SELECT $letter."Tracking code" AS tracking,
+             DAYS_BETWEEN($letter."Sent date", $letter."Received date") AS transit_days
+FROM "Letter"'OBJ AS $letter
+WHERE DAYS_BETWEEN($letter."Sent date", $letter."Received date") > 3
+ORDER BY transit_days DESC, tracking;
+
+-- @example mail-self-dispatch
+-- @title Who both dispatched and received the same letter?
+-- @topic Correlated reports
+-- The person holding the dispatch assignment also received that very same letter.
+QUERY SELECT DISTINCT $recipient AS person
+FROM "Letter"'OBJ AS $letter,
+     $letter'ONSCR("sends")'OINI'OPSCR("held by")'OFIN AS $dispatcher,
+     $letter'OPSCRC("receives", "Person")'OFIN AS $recipient
+WHERE $dispatcher = $recipient;
+
+-- @example mail-heaviest-recipients
+-- @title Which five people received the greatest total letter weight?
+-- @topic Correlated reports
+-- Five people with the greatest total received letter weight over all dates.
+QUERY SELECT $person AS person, LABEL($person) AS recipient, SUM($letter."Weight") AS kilograms
+FROM "Letter"'OBJ AS $letter,
+     $letter'OPSCRC("receives", "Person")'OFIN AS $person
+GROUP BY $person
+ORDER BY kilograms DESC, recipient ASC, person ASC
+LIMIT 5;
+
+-- @example mail-receipt-ledger
+-- @title Which recipient and tracking code belong to each letter receipt?
+-- @topic Correlated reports
+-- One row per realized receipt link, with fields from both endpoint objects.
+QUERY SELECT $receipt AS receipt, $letter."Tracking code" AS tracking,
+             LABEL($person) AS recipient, $letter."Received date" AS received_on
+FROM "Letter"'OBJ AS $letter,
+     $letter'OPSCRC("receives", "Person") AS $receipt,
+     $receipt'OFIN AS $person
+ORDER BY tracking, recipient, receipt;
+
+-- @example mail-shared-receipt-path
+-- @title How are TR-L052 and TR-L151 connected through receipts?
+-- @topic Paths
+-- A shortest route between two letters, using receipt links in either direction.
+QUERY SHORTEST PATH FROM "TR-L052"["Letter"] TO "TR-L151"["Letter"]
+VIA HYPER "Mail" "receives" "Person" DIRECTION EITHER;
+
+-- @example mail-median-weight
+-- @title What is the median weight of all letters?
+-- @topic Correlated reports
+-- Median weight across all letters, including letters awaiting receipt.
+QUERY SELECT MEDIAN(VALUE($letter, HYPER "Mail"."Weight")) AS median_kg
+FROM "Letter"'OBJ AS $letter;
+
+-- @example mail-letter-count
+-- @title How many letters are registered?
+-- @topic Population
+QUERY "Letter"'OBJ'CARD;
+
+-- @example mail-assignment-count
+-- @title How many carrier assignments are on file?
+-- @topic Population
+QUERY "Carrier Assignment"'OBJ'CARD;
+
+-- @example mail-office-directory
+-- @title What are the names of the post offices?
+-- @topic Population
+QUERY SELECT $office."Name" AS branch FROM "Post Office"'OBJ AS $office ORDER BY branch;
+
+-- @example mail-both-mail-kinds
+-- @title How many distinct objects are letters or packages?
+-- @topic Sets
+QUERY ("Letter"'OBJ UNION "Package"'OBJ)'CARD;
+
+-- @example mail-fragile-insured
+-- @title Which packages are both fragile and insured?
+-- @topic Sets
+QUERY ("Package"'OBJ'OATTN("Fragile", equals=TRUE)'OATTOF
+    INTER "Package"'OBJ'OATTN("Insurance", min=1)'OATTOF);
+
+-- @example mail-weight-boundary
+-- @title Which letters weigh exactly 0.12 kg?
+-- @topic Boundaries
+QUERY "Letter"'OBJ'OATTN("Weight", equals=.12)'OATTOF;
+
+-- @example mail-urgent-letters
+-- @title Which letters have urgent priority?
+-- @topic Inherited values
+QUERY "Letter"'OBJ'OATTN("Priority", equals="urgent")'OATTOF;
+
+-- @example mail-without-delivery
+-- @title Which letters have yet to reach delivered status?
+-- @topic Sets
+QUERY "Letter"'OBJ EXCEPT "Letter"'OBJ'OATTN("Status", equals="delivered")'OATTOF;
+
+-- @example mail-insurance-total
+-- @title What is the total recorded package insurance?
+-- @topic Aggregates
+QUERY SELECT SUM($p."Insurance") AS total_insurance FROM "Package"'OBJ AS $p;
+
+-- @example mail-status-groups
+-- @title How many letters have each status?
+-- @topic Aggregates
+QUERY SELECT $l."Status" AS status, COUNT(*) AS letters
+FROM "Letter"'OBJ AS $l GROUP BY $l."Status" ORDER BY letters DESC, status;
+
+-- @example mail-stamp-priority
+-- @title Which letter has a priority stamp?
+-- @topic Attributes
+QUERY SELECT $l."Tracking code" AS tracking FROM "Letter"'OBJ AS $l WHERE $l."Stamp" = "priority";
+
+-- @example mail-heavy-empty
+-- @title Are there any letters weighing over 100 kg?
+-- @topic Boundaries
+QUERY SELECT $l AS letter FROM "Letter"'OBJ AS $l WHERE $l."Weight" > 100;
+
+-- @example mail-format-total
+-- @title How many different envelope formats are in use?
+-- @topic Aggregates
+QUERY SELECT COUNT(DISTINCT $l."Format") AS formats FROM "Letter"'OBJ AS $l;
+
+-- @example mail-same-object
+-- @title How long is a path from Arjun Rao to himself?
+-- @topic Paths
+QUERY SHORTEST PATH FROM "Arjun Rao"["Person"] TO "Arjun Rao"["Person"] DIRECTION EITHER;
+
+-- @example mail-one-hop-limit
+-- @title Can the two letters received by Arjun connect in one receipt hop?
+-- @topic Paths
+QUERY SHORTEST PATH FROM "TR-L052"["Letter"] TO "TR-L151"["Letter"]
+VIA HYPER "Mail" "receives" "Person" DIRECTION EITHER MAX HOPS 1;
+
+-- @example mail-receipt-forward
+-- @title What is the outgoing receipt path from TR-L052 to Arjun Rao?
+-- @topic Paths
+QUERY SHORTEST PATH FROM "TR-L052"["Letter"] TO "Arjun Rao"["Person"]
+VIA HYPER "Mail" "receives" "Person" DIRECTION OUTGOING;
+
+-- @example mail-receipt-reverse
+-- @title How can Arjun trace his receipt back to TR-L052?
+-- @topic Paths
+QUERY SHORTEST PATH FROM "Arjun Rao"["Person"] TO "TR-L052"["Letter"]
+VIA HYPER "Mail" "receives" "Person" DIRECTION INCOMING;
+
+-- @example mail-delivered-packages
+-- @title Which packages have been delivered?
+-- @topic Inherited values
+QUERY "Package"'OBJ'OATTN("Status", equals="delivered")'OATTOF;
+
+-- @example mail-letter-receipt-edges
+-- @title How many actual letter-to-person receipt links exist?
+-- @topic Object links
+QUERY "Letter"'OBJ'OPSCRC("receives", "Person")'CARD;
+
+-- @example mail-package-insurance-groups
+-- @title How many packages have each insurance amount?
+-- @topic Aggregates
+QUERY SELECT $p."Insurance" AS amount, COUNT(*) AS packages
+FROM "Package"'OBJ AS $p GROUP BY $p."Insurance" ORDER BY amount;
+
+-- @example mail-arjun-email
+-- @title Which email address belongs to Arjun Rao?
+-- @topic Object identity
+QUERY "Arjun Rao"["Person"]."Email"'VAL;
+
+-- @example mail-receipt-date-missing
+-- @title Which letters have no assigned date of receipt?
+-- @topic Boundaries
+QUERY SELECT $l."Tracking code" AS tracking FROM "Letter"'OBJ AS $l
+WHERE $l."Received date" IS NULL OR $l."Received date" IS MISSING ORDER BY tracking;
+
+-- @example mail-arjun-receives
+-- @title Which items reach Arjun specifically through a receipt link?
+-- @topic Object links
+QUERY "Arjun Rao"["Person"]'ONSCR("receives")'OINI;
+
+-- @example mail-distinct-senders
+-- @title How many different carrier assignments actually send items?
+-- @topic Object links
+QUERY (("Letter"'OBJ UNION "Package"'OBJ)'ONSCR("sends")'OINI)'CARD;
+
+-- @example mail-op-acomp
+-- @title Which effective attributes make up the transit dates of a letter?
+-- @topic Metadata
+QUERY "Letter"."Transit dates"'ACOMP;
+
+-- @example mail-op-acompof
+-- @title Which letter attribute includes its sent date as a component?
+-- @topic Metadata
+QUERY "Letter"."Sent date"'ACOMPOF;
+
+-- @example mail-op-aprop
+-- @title Which class attributes represent the date-of-dispatch property?
+-- @topic Metadata
+QUERY NAMED(property, "Date of dispatch")'APROP;
+
+-- @example mail-op-att
+-- @title Which attributes are available on Letter?
+-- @topic Metadata
+QUERY "Letter"'ATT;
+
+-- @example mail-op-attof
+-- @title Which class owns this effective sent-date attribute?
+-- @topic Metadata
+QUERY "Letter"."Sent date"'ATTOF;
+
+-- @example mail-op-cens
+-- @title Which ordinary classes represent the Mail items set?
+-- @topic Metadata
+QUERY NAMED(set, "Mail items")'CENS;
+
+-- @example mail-op-contn
+-- @title Which ordinary classes belong to Postal Party through nested membership?
+-- @topic Metadata
+QUERY HYPER "Postal Party"'CONTN;
+
+-- @example mail-op-contof
+-- @title Which hyperclasses directly contain Person?
+-- @topic Metadata
+QUERY "Person"'CONTOF;
+
+-- @example mail-op-couple
+-- @title Which directed class links connect Carrier Assignment to Letter?
+-- @topic Metadata
+QUERY "Carrier Assignment"'COUPLE("Letter");
+
+-- @example mail-op-fin
+-- @title Which class is the target of the letter receipt link?
+-- @topic Metadata
+QUERY "Letter" "receives" "Person"'FIN;
+
+-- @example mail-op-ini
+-- @title Which class is the source of the letter receipt link?
+-- @topic Metadata
+QUERY "Letter" "receives" "Person"'INI;
+
+-- @example mail-op-inv
+-- @title What is the inverse view of the letter receipt link?
+-- @topic Metadata
+QUERY "Letter" "receives" "Person"'INV;
+
+-- @example mail-op-nsc
+-- @title Which class links enter Person?
+-- @topic Metadata
+QUERY "Person"'NSC;
+
+-- @example mail-op-psc
+-- @title Which class links leave Letter?
+-- @topic Metadata
+QUERY "Letter"'PSC;
+
+-- @example mail-op-hacomp
+-- @title Which hyperattributes make up the Mail transit dates?
+-- @topic Inheritance
+QUERY HYPER "Mail"."Transit dates"'HACOMP;
+
+-- @example mail-op-hacompof
+-- @title Which composite hyperattribute contains the Mail sent date?
+-- @topic Inheritance
+QUERY HYPER "Mail"."Sent date"'HACOMPOF;
+
+-- @example mail-op-hatt
+-- @title Which hyperattributes does Mail declare?
+-- @topic Inheritance
+QUERY HYPER "Mail"'HATT;
+
+-- @example mail-op-hattof
+-- @title Which hyperclass declares Weight?
+-- @topic Inheritance
+QUERY HYPER "Mail"."Weight"'HATTOF;
+
+-- @example mail-op-hcens
+-- @title Which hyperclass represents the Mail items set?
+-- @topic Inheritance
+QUERY NAMED(set, "Mail items")'HCENS;
+
+-- @example mail-op-hcont
+-- @title Which hyperclasses belong directly to Postal Party?
+-- @topic Inheritance
+QUERY HYPER "Postal Party"'HCONT;
+
+-- @example mail-op-hcontof
+-- @title Which hyperclasses contain Organization?
+-- @topic Inheritance
+QUERY HYPER "Organization"'HCONTOF;
+
+-- @example mail-op-hfin
+-- @title Which hyperclass is the destination of the originator hyperlink?
+-- @topic Inheritance
+QUERY HYPER "Mail" "originator" HYPER "Postal Party"'HFIN;
+
+-- @example mail-op-hini
+-- @title Which hyperclass is the origin of the originator hyperlink?
+-- @topic Inheritance
+QUERY HYPER "Mail" "originator" HYPER "Postal Party"'HINI;
+
+-- @example mail-op-hinv
+-- @title What is the inverse view of the originator hyperlink?
+-- @topic Inheritance
+QUERY HYPER "Mail" "originator" HYPER "Postal Party"'HINV;
+
+-- @example mail-op-hmlcomp
+-- @title Which hyperlinks form the addressing relationship?
+-- @topic Inheritance
+QUERY HYPER "Mail" "addressing" HYPER "Postal Party"'HMLCOMP;
+
+-- @example mail-op-hmlcompof
+-- @title Which composite hyperlink includes originator?
+-- @topic Inheritance
+QUERY HYPER "Mail" "originator" HYPER "Postal Party"'HMLCOMPOF;
+
+-- @example mail-op-hnsc
+-- @title Which hyperlinks enter Postal Party?
+-- @topic Inheritance
+QUERY HYPER "Postal Party"'HNSC;
+
+-- @example mail-op-hpsc
+-- @title Which hyperlinks leave Mail?
+-- @topic Inheritance
+QUERY HYPER "Mail"'HPSC;
+
+-- @example mail-op-iatt
+-- @title Where is the Mail sent-date declaration inherited?
+-- @topic Inheritance
+QUERY HYPER "Mail"."Sent date"'IATT;
+
+-- @example mail-op-iattof
+-- @title Which hyperattribute defines the effective Letter sent date?
+-- @topic Inheritance
+QUERY "Letter"."Sent date"'IATTOF;
+
+-- @example mail-op-ilink
+-- @title Which class links realize the originator hyperlink?
+-- @topic Inheritance
+QUERY HYPER "Mail" "originator" HYPER "Postal Party"'ILINK;
+
+-- @example mail-op-ilinkof
+-- @title Which hyperlink defines this effective originator class link?
+-- @topic Inheritance
+QUERY "Letter" "originator" "Person"'ILINKOF;
+
+-- @example mail-op-oacomp
+-- @title Which dated attribute objects make up the transit dates of TR-L001?
+-- @topic Object identity
+QUERY "TR-L001"["Letter"]."Transit dates"'OACOMP;
+
+-- @example mail-op-oacompof
+-- @title Which attribute object contains the sent date of TR-L001?
+-- @topic Object identity
+QUERY "TR-L001"["Letter"]."Sent date"'OACOMPOF;
+
+-- @example mail-op-oatt
+-- @title Which attribute objects belong to TR-L001?
+-- @topic Object identity
+QUERY "TR-L001"["Letter"]'OATT;
+
+-- @example mail-op-oattn
+-- @title Which attribute object records the weight of TR-L001?
+-- @topic Object identity
+QUERY "TR-L001"["Letter"]'OATTN(HYPER "Mail"."Weight");
+
+-- @example mail-op-oattof
+-- @title Which object owns the sent date of TR-L001?
+-- @topic Object identity
+QUERY "TR-L001"["Letter"]."Sent date"'OATTOF;
+
+-- @example mail-op-obj
+-- @title Which individual letters are registered?
+-- @topic Object identity
+QUERY "Letter"'OBJ;
+
+-- @example mail-op-objof
+-- @title Which class contains the object TR-L001?
+-- @topic Object identity
+QUERY "TR-L001"["Letter"]'OBJOF;
+
+-- @example mail-op-ocouple
+-- @title Which realized links connect TR-L001 to Alex Reed?
+-- @topic Object links
+QUERY "TR-L001"["Letter"]'OCOUPLE("Alex Reed"["Person"]);
+
+-- @example mail-op-ofin
+-- @title Who is the target of the TR-L001 receipt link?
+-- @topic Object links
+QUERY "TR-L001"["Letter"] "receives" "Alex Reed"["Person"]'OFIN;
+
+-- @example mail-op-oini
+-- @title Which item is the source of the TR-L001 receipt link?
+-- @topic Object links
+QUERY "TR-L001"["Letter"] "receives" "Alex Reed"["Person"]'OINI;
+
+-- @example mail-op-oinv
+-- @title What is the reverse view of the receipt for TR-L001?
+-- @topic Object links
+QUERY "TR-L001"["Letter"] "receives" "Alex Reed"["Person"]'OINV;
+
+-- @example mail-op-onsc
+-- @title Which object links arrive at Alex Reed?
+-- @topic Object links
+QUERY "Alex Reed"["Person"]'ONSC;
+
+-- @example mail-op-onscc
+-- @title Which incoming links to Alex originate at a letter?
+-- @topic Object links
+QUERY "Alex Reed"["Person"]'ONSCC("Letter");
+
+-- @example mail-op-onscr
+-- @title Through which receipt links does Alex receive mail?
+-- @topic Object links
+QUERY "Alex Reed"["Person"]'ONSCR(NAMED(relation, "receives"));
+
+-- @example mail-op-onscrc
+-- @title Which of Alex’s receipt links come specifically from letters?
+-- @topic Object links
+QUERY "Alex Reed"["Person"]'ONSCRC(NAMED(relation, "receives"), "Letter");
+
+-- @example mail-op-opsc
+-- @title Which object links originate at TR-L001?
+-- @topic Object links
+QUERY "TR-L001"["Letter"]'OPSC;
+
+-- @example mail-op-opscr
+-- @title Which receipt links originate at TR-L001?
+-- @topic Object links
+QUERY "TR-L001"["Letter"]'OPSCR(NAMED(relation, "receives"));
+
+-- @example mail-op-opscrc
+-- @title Which receipt links from TR-L001 end at people?
+-- @topic Object links
+QUERY "TR-L001"["Letter"]'OPSCRC(NAMED(relation, "receives"), "Person");
+
+-- @example mail-op-oscomp
+-- @title Which component instances make up the first postal dispatch?
+-- @topic Structures and prototypes
+QUERY NAMED(oStructure, "Postal dispatch for M-L001")'OSCOMP;
+
+-- @example mail-op-oscompobj
+-- @title Which objects participate in the first postal dispatch?
+-- @topic Structures and prototypes
+QUERY NAMED(oStructure, "Postal dispatch for M-L001")'OSCOMPOBJ;
+
+-- @example mail-op-oscompobjof
+-- @title Which structure instances include assignment EMP-001?
+-- @topic Structures and prototypes
+QUERY "EMP-001"["Carrier Assignment"]'OSCOMPOBJOF;
+
+-- @example mail-op-oscompof
+-- @title Which larger structure instance contains the first correspondence addressing?
+-- @topic Structures and prototypes
+QUERY NAMED(oStructure, "Correspondence addressing for M-L001")'OSCOMPOF;
+
+-- @example mail-op-osker
+-- @title Which object is the kernel of the first postal dispatch?
+-- @topic Structures and prototypes
+QUERY NAMED(oStructure, "Postal dispatch for M-L001")'OSKER;
+
+-- @example mail-op-oskerof
+-- @title For which structure instances is TR-L001 the kernel?
+-- @topic Structures and prototypes
+QUERY "TR-L001"["Letter"]'OSKEROF;
+
+-- @example mail-op-ostruct
+-- @title Which instances realize the Postal dispatch structure?
+-- @topic Structures and prototypes
+QUERY NAMED(structure, "Postal dispatch")'OSTRUCT;
+
+-- @example mail-op-ostructof
+-- @title Which structure does the first postal dispatch instantiate?
+-- @topic Structures and prototypes
+QUERY NAMED(oStructure, "Postal dispatch for M-L001")'OSTRUCTOF;
+
+-- @example mail-op-pcomp
+-- @title Which prototypes are components of the Postal dispatch template?
+-- @topic Structures and prototypes
+QUERY NAMED(prototype, "Postal dispatch template")'PCOMP;
+
+-- @example mail-op-pcompec
+-- @title Which class embryos are components of the Postal dispatch template?
+-- @topic Structures and prototypes
+QUERY NAMED(prototype, "Postal dispatch template")'PCOMPEC;
+
+-- @example mail-op-pcompehc
+-- @title Which hyperclass embryos are components of the Postal dispatch template?
+-- @topic Structures and prototypes
+QUERY NAMED(prototype, "Postal dispatch template")'PCOMPEHC;
+
+-- @example mail-op-pcompof
+-- @title Which prototype contains the Correspondence addressing template?
+-- @topic Structures and prototypes
+QUERY NAMED(prototype, "Correspondence addressing template")'PCOMPOF;
+
+-- @example mail-op-proto
+-- @title Which prototype corresponds to the Postal dispatch structure?
+-- @topic Structures and prototypes
+QUERY NAMED(structure, "Postal dispatch")'PROTO;
+
+-- @example mail-op-scomp
+-- @title Which structures are components of Postal dispatch?
+-- @topic Structures and prototypes
+QUERY NAMED(structure, "Postal dispatch")'SCOMP;
+
+-- @example mail-op-scompc
+-- @title Which classes participate in Postal dispatch?
+-- @topic Structures and prototypes
+QUERY NAMED(structure, "Postal dispatch")'SCOMPC;
+
+-- @example mail-op-scomphc
+-- @title Which hyperclasses participate in Postal dispatch?
+-- @topic Structures and prototypes
+QUERY NAMED(structure, "Postal dispatch")'SCOMPHC;
+
+-- @example mail-op-struct
+-- @title Which structure corresponds to the Postal dispatch template?
+-- @topic Structures and prototypes
+QUERY NAMED(prototype, "Postal dispatch template")'STRUCT;

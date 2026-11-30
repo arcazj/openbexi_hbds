@@ -131,18 +131,24 @@ def exercise(page, server, cases):
         assert narrow["pane"][0] <= 430
         for box in narrow["boxes"].values():
             assert box[0]>=-2 and box[2]<=narrow["pane"][0]+2, box
-        assert page.evaluate("ids()")==MEMBERS and page.evaluate("hits()")==[SATELLITE+"_decay"]
+        expected = [MEMBERS, [SATELLITE + "_decay"]]
+        assert page.evaluate("[ids(), hits()]") == expected
+        page.evaluate("""window.beforeFit=JSON.stringify(m.HBDSQuerySource.read().model);
+          d.getElementById('fit-model-button').click();settle()""")
+        assert page.evaluate("JSON.stringify(m.HBDSQuerySource.read().model)===beforeFit"), "Fit changed the query snapshot"
+        assert page.evaluate("[ids(), hits()]") == expected, "Fit replaced the located class or its result rows"
+        fitted=page.evaluate("sample()")
         page.cdp.send("Emulation.setEmulatedMedia",{"features":[{"name":"prefers-reduced-motion","value":"reduce"}]})
         page.evaluate("choose('Decay Record')")
         wait("q.querySelector('.hbds-functor-banner strong')?.textContent==='OBJ' && q.querySelector('#sq-count')?.textContent==='0'", "empty OBJ on a class")
         focused=page.evaluate("sample()")
         decay=focused["boxes"][SATELLITE+"_decay"]
-        assert decay[0]>=0 and decay[2]<=focused["pane"][0] and decay[3]-decay[1]>narrow["boxes"][SATELLITE+"_decay"][3]-narrow["boxes"][SATELLITE+"_decay"][1],decay
+        assert decay[0]>=0 and decay[2]<=focused["pane"][0] and decay[3]-decay[1]>fitted["boxes"][SATELLITE+"_decay"][3]-fitted["boxes"][SATELLITE+"_decay"][1],decay
         # Reduced motion has already reached its final pose on the initial OBJ result.
         page.evaluate("settle()")
         equal_view(focused,page.evaluate("sample()"))
         page.evaluate("escapeView();settle()")
-        equal_view(narrow,page.evaluate("sample()"))
+        equal_view(fitted,page.evaluate("sample()"))
         page.cdp.send("Emulation.setDeviceMetricsOverride",dict(width=1500,height=900,deviceScaleFactor=1,mobile=False))
         page.evaluate("choose('Decay Record');settle();")
         page.evaluate("q.getElementById('mq-model').click();q.querySelector('#mq-model-list [data-value*=class_human]').click()")
@@ -355,6 +361,9 @@ def check_edit_access(page, cases):
         wait("source().model.hypergraph.class[0].name==='Human in draft'","Edit rename")
 
         def verify_read_only(name):
+            page.evaluate("""window.beforeFit=JSON.stringify(source().model);
+              doc().getElementById('fit-model-button').click();settle()""")
+            assert page.evaluate("JSON.stringify(source().model)===beforeFit"), "Read-only Fit changed the model"
             page.evaluate("window.beforeGraph=graph();window.beforePan=JSON.stringify(workCamera())")
             drag_body(name)
             assert page.evaluate("graph()===beforeGraph"),"Read-only drag changed a diagram element"
@@ -372,7 +381,6 @@ def check_edit_access(page, cases):
         wait("work().__hbdsModelsTest && work().HBDSQuerySource","Models")
         page.evaluate("pickInMode('model-select','class_human')")
         wait("doc().querySelector('.class-label[data-class=Human]')","Human in Models")
-        page.evaluate("doc().getElementById('fit-model-button').click();settle()")
         panel_width("doc().querySelector('#controls-panel')",244,272)
         assert page.evaluate("doc().getElementById('diagram-viewport').getBoundingClientRect().right<=doc().getElementById('controls-panel').getBoundingClientRect().left+1")
         verify_read_only("Human")
@@ -401,7 +409,6 @@ def check_edit_access(page, cases):
         wait("doc().getElementById('semantic-layer-section').getBoundingClientRect().height>0 && doc().getElementById('semantic-start-object-select').options.length===5","semantic fixture exposes its runnable queries")
         page.evaluate("pickInMode('test-model-select','layout_001_single_class_few_attributes')")
         wait("doc().querySelector('.class-label[data-class=Vehicle]') && source().scope==='test_models'","test fixture selection")
-        page.evaluate("doc().getElementById('fit-model-button').click();settle()")
         verify_read_only("Vehicle")
         page.cdp.send("Emulation.setDeviceMetricsOverride",dict(width=390,height=844,deviceScaleFactor=1,mobile=False))
         page.evaluate("settle()")

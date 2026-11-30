@@ -217,6 +217,11 @@ export async function queryServerDatabase(modelName, query, options = {}) {
   return apiRequest(`/api/models/${name}/query`, { ...options, method: 'POST', body: query });
 }
 
+export function queryServerCapabilities(modelName, options = {}) {
+  const name = encodeURIComponent(modelFileNameFromValue(modelName));
+  return apiRequest(`/api/models/${name}/capabilities`, options);
+}
+
 export async function loadScopedModel(modelName, options = {}) {
   const scope = normalizeDraftScope(options.modelScope || options.scope);
   if (!scope) return loadServerModel(modelName, options);

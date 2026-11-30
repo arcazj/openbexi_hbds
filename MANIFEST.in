@@ -1,0 +1,4 @@
+include BNF/HBDSQuery.g4 BNF/HBDSQuery.bnf BNF/generate_python.py
+include BNF/HBDServlet.md BNF/README.md BNF/REPORTS.md BNF/DESIGN.md
+recursive-include BNF/examples *.hbq *.json
+include js/hbds_functor_catalog.json

@@ -12,6 +12,8 @@ Build a Hypergraph-Based Data Structure (HBDS) in your browser. Explore classes,
 
 Arjun received letters **TR-L052** and **TR-L151** and package **TR-P073**. The blue arrows point from each item to him. **Connections** shows three incoming links and zero outgoing links. Choose **Reveal** beside a tracking code to locate that item in the diagram.
 
+In the local application, paste `QUERY "Letter"'OBJ'CARD;` into **Run a HBDS query** and select **Run query** to count all 180 letters. You can also search 103 worked Mail examples. The results section below the three query controls shows the active query’s answer or explains an error against the selected model. The static demo lets you browse and copy the examples. [Query language and examples](BNF/README.md)
+
 <details>
 <summary>Explore mail types, query chains and inherited attributes</summary>
 
@@ -46,6 +48,7 @@ Click **Letter**, select **TR-L170**, and expand **Attributes (12)**. **Letter**
 ```sh
 git clone https://github.com/arcazj/openbexi_hbds.git
 cd openbexi_hbds
+python3 -m pip install .
 python3 server.py --port 8010
 ```
 
@@ -56,6 +59,7 @@ Open [the local simulator](http://127.0.0.1:8010/) in your browser.
 - Browse examples in **Models**. In **Edit**, arrange classes by hand or use an automatic layout, then export JSON or a diagram image.
 - Run visual scenarios in **Tests**. In **Query**, combine operations called *functors* to follow relationships and highlight results. [Mail walkthrough](#query-the-mail-model) · [Functor reference](doc/HBDS_SUPPORT_MATRIX.md#functor-inputs-and-source-review)
 - Share drafts, merge edits and review AI-assisted changes with the local server. [Server and AI setup](doc/SERVER_AND_AI.md)
+- Query saved HBDS structures from Python or HTTP with the embeddable HBDServlet. [Install and run a query](BNF/HBDServlet.md)
 
 ## Examples
 

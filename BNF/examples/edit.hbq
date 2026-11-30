@@ -1,0 +1,26 @@
+-- Example for an empty scratch structure. AS captures the identity just created.
+CREATE class "Depot";
+CREATE classAttribute "Depot"."Loading bays" SET type = "number" AS $bays;
+CREATE object "North Quay"["Depot"] AS $north;
+CREATE objectAttribute "North Quay"["Depot"]."Loading bays" SET value = 3;
+UPDATE objectAttribute "North Quay"["Depot"]."Loading bays" SET value = 4;
+QUERY $north'OATTN("Loading bays")'VAL;
+
+-- Declaring the route relationship permits it. The next object link records it.
+CREATE "Route";
+CREATE object "Harbour loop"["Route"] AS $route;
+CREATE classLink "Depot" "serves" "Route" AS $serves;
+QUERY $serves'EFF'CARD;
+CREATE objectLink SET objectLinkDefinition = $serves, linkSource = $north,
+    linkTarget = $route AS $service;
+QUERY $service'OFIN;
+DELETE objectLink $service;
+QUERY $north'OPSCR("serves")'CARD;
+
+-- The class associated with the bay-count declaration survives dissociation.
+CREATE class "Bay survey" AS $survey;
+ASSOC $bays WITH $survey;
+QUERY $bays'AC_ASS;
+DISSOC $bays FROM $survey;
+QUERY $bays'AC_ASS'CARD;
+QUERY $survey;

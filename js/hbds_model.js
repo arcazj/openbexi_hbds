@@ -580,7 +580,7 @@ export function fitModelToCanvas(context, options = {}) {
   updateSceneLabelScales(context);
   context.renderOnce?.();
   if (options.updateOverview) updateModelOverview(context);
-  saveFitMetadata(metrics);
+  if (options.updateFitMetadata !== false) saveFitMetadata(metrics);
   return { box, sphere, fit: metrics };
 }
 

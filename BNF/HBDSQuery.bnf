@@ -1,0 +1,154 @@
+# OpenBEXI HBDS query and edit grammar. Start symbol: <request>.
+# Quoted terminals denote source text. Capitals denote lexer tokens. ε is empty.
+
+<request>      ::= <statement> ";" <more-statements> EOF
+<more-statements> ::= <statement> ";" <more-statements> | ε
+<statement>    ::= "QUERY" <expression>
+                 | "QUERY" <report>
+                 | "QUERY" <shortest-path>
+                 | "BIND" VAR "AS" <result-type> ":=" <expression>
+                 | "CREATE" <creation> <capture-opt>
+                 | "UPDATE" <entity-kind> <target> "SET" <fields>
+                 | "DELETE" <entity-kind> <target>
+                 | "INCLUDE" <target> "INTO" <target>
+                 | "EXCLUDE" <target> "OUTOF" <target>
+                 | "ASSOC" <target> "WITH" <target> <propagation-opt>
+                 | "ASSOC" "OBJECTS" "OF" <target> "WITH" <member-kind>
+                 | "DISSOC" <target> "FROM" <association-end>
+
+<report>       ::= "SELECT" <distinct-opt> <projection> <more-projections> <from-clause> <report-tail>
+<from-clause>  ::= "FROM" <row-source> <more-sources>
+<report-tail>  ::= <where-opt> <group-opt> <having-opt> <order-opt> <limit-opt>
+<distinct-opt> ::= "DISTINCT" | ε
+<projection>   ::= <measure> <alias-opt>
+<alias-opt>    ::= "AS" <field-name> | ε
+<more-projections> ::= "," <projection> <more-projections> | ε
+<row-source>   ::= <expression> "AS" VAR
+<more-sources> ::= "," <row-source> <more-sources> | ε
+<where-opt>    ::= "WHERE" <predicate> | ε
+<group-opt>    ::= "GROUP" "BY" <scalar-value> <more-group-keys> | ε
+<more-group-keys> ::= "," <scalar-value> <more-group-keys> | ε
+<having-opt>   ::= "HAVING" <predicate> | ε
+<order-opt>    ::= "ORDER" "BY" <sort-key> <more-sort-keys> | ε
+<sort-key>     ::= <field-name> <sort-direction>
+<sort-direction> ::= "ASC" | "DESC" | ε
+<more-sort-keys> ::= "," <sort-key> <more-sort-keys> | ε
+<limit-opt>    ::= "LIMIT" UINT | ε
+<measure>      ::= <scalar-value> | "COUNT" "(" <count-operand> ")"
+                 | "SUM" "(" <scalar-value> ")" | "MEDIAN" "(" <scalar-value> ")"
+<count-operand> ::= "*" | <distinct-opt> <scalar-value>
+<scalar-value> ::= VAR <row-attribute-opt> | <literal> | "LABEL" "(" <scalar-value> ")"
+                 | "VALUE" "(" VAR "," <target> ")"
+                 | "DAYS_BETWEEN" "(" <scalar-value> "," <scalar-value> ")"
+<row-attribute-opt> ::= "." TEXT | ε
+<predicate>    ::= <conjunction> <or-tail>
+<or-tail>      ::= "OR" <conjunction> <or-tail> | ε
+<conjunction>  ::= <predicate-term> <and-tail>
+<and-tail>     ::= "AND" <predicate-term> <and-tail> | ε
+<predicate-term> ::= "NOT" <predicate-term> | "(" <predicate> ")"
+                 | <measure> <predicate-test>
+<predicate-test> ::= <comparison> <measure> | "BETWEEN" <measure> "AND" <measure>
+                 | "IS" <not-opt> <absence>
+<comparison>   ::= "=" | "!=" | "<" | "<=" | ">" | ">="
+<not-opt>      ::= "NOT" | ε
+<absence>      ::= "NULL" | "MISSING"
+<shortest-path> ::= "SHORTEST" "PATH" "FROM" <target> "TO" <target> <via-opt> <direction-opt> <hops-opt>
+<via-opt>      ::= "VIA" <target> <more-relations> | ε
+<more-relations> ::= "," <target> <more-relations> | ε
+<direction-opt> ::= "DIRECTION" <direction> | ε
+<direction>    ::= "OUTGOING" | "INCOMING" | "EITHER"
+<hops-opt>     ::= "MAX" "HOPS" UINT | ε
+
+<creation>     ::= <entity-kind> <creation-body> | TEXT <short-tail>
+<creation-body> ::= <designation> <fields-opt> | "SET" <fields>
+<short-tail>   ::= "." TEXT | TEXT TEXT | "[" TEXT "]" | ε
+<fields-opt>   ::= "SET" <fields> | ε
+<capture-opt>  ::= "AS" VAR | ε
+<target>       ::= <designation> | <reference> | VAR
+<propagation-opt> ::= "OBJECTS" "WITH" <member-kind> | ε
+<member-kind>  ::= "CLASSES" | "HYPERCLASSES"
+<association-end> ::= <target> | "ALL"
+<fields>       ::= <assignment> <more-fields>
+<more-fields>  ::= "," <fields> | ε
+<assignment>   ::= <field-name> "=" <data-value>
+<field-name>   ::= <word> | TEXT
+<data-value>   ::= <literal> | <reference> | VAR | <collection-value>
+<collection-value> ::= "[" <array-items> "]" | "{" <record-entries> "}"
+<array-items>  ::= <data-value> <more-array> | ε
+<more-array>   ::= "," <data-value> <more-array> | ε
+<record-entries> ::= <entry> <more-entries> | ε
+<more-entries> ::= "," <entry> <more-entries> | ε
+<entry>        ::= <field-name> ":" <data-value>
+<entity-kind>  ::= "CLASS" | "CLASSATTRIBUTE" | "CLASSLINK" | "OBJECT"
+                 | "OBJECTATTRIBUTE" | "OBJECTLINK" | "HYPERCLASS" | "HYPERATTRIBUTE" | "HYPERLINK"
+                 | "CLASSEMBRYON" | "ATTRIBUTEEMBRYON" | "LINKEMBRYON"
+                 | "HYPERCLASSEMBRYON" | "HYPERATTRIBUTEEMBRYON" | "HYPERLINKEMBRYON"
+                 | "PROTOTYPE" | "STRUCTURE" | "OSTRUCTURE"
+                 | "MIXEDLINK" | "RELATION" | "PROPERTY" | "SET"
+<result-type>  ::= "LIST" "<" <word> ">" | "VALUES" | "SCALAR"
+
+<expression>   ::= <intersection> <set-tail>
+<set-tail>     ::= "UNION" <intersection> <set-tail>
+                 | "EXCEPT" <intersection> <set-tail> | ε
+<intersection> ::= <chain> <intersection-tail>
+<intersection-tail> ::= "INTER" <chain> <intersection-tail> | ε
+<chain>        ::= <primary> <steps>
+<steps>        ::= "'" <operation> <arguments-opt> <steps> | ε
+<operation>    ::= <word> <qualified-tail>
+<qualified-tail> ::= "." <word> | ε
+<arguments-opt> ::= "(" <argument> <more-arguments> ")" | ε
+<more-arguments> ::= "," <argument> <more-arguments> | ε
+<argument>     ::= <word> "=" <data-value> | "*" | <expression> | <atom> | <collection-value>
+
+<primary>      ::= <designation> | <reference>
+                 | "ALL" "(" <word> ")" | "EMPTY" "(" <word> ")"
+                 | VAR | "(" <expression> ")"
+<reference>    ::= <lookup> "(" <word> "," TEXT ")"
+<lookup>       ::= "REF" | "NAMED"
+<designation>  ::= <endpoint> <designation-tail>
+<designation-tail> ::= "." TEXT | TEXT <endpoint> | ε
+<endpoint>     ::= "HYPER" TEXT | TEXT <owner-opt>
+<owner-opt>    ::= "[" TEXT "]" | ε
+<literal>      ::= TEXT | <atom>
+<atom>         ::= UINT | NUMBER | "TRUE" | "FALSE" | "NULL" | ":" <word>
+<word>         ::= NAME | <keyword>
+<keyword>      ::= "QUERY" | "BIND" | "AS" | "LIST" | "VALUES" | "SCALAR"
+                 | "UNION" | "EXCEPT" | "INTER" | "HYPER" | "REF" | "NAMED" | "ALL"
+                 | "EMPTY" | "TRUE" | "FALSE" | "NULL" | "CREATE" | "UPDATE" | "DELETE"
+                 | "ASSOC" | "DISSOC" | "WITH" | "FROM" | "OBJECTS" | "OF" | "CLASSES"
+                 | "HYPERCLASSES" | "INCLUDE" | "EXCLUDE" | "INTO" | "OUTOF" | <entity-kind>
+                 | "SELECT" | "DISTINCT" | "WHERE" | "GROUP" | "BY" | "HAVING" | "ORDER" | "ASC" | "DESC" | "LIMIT"
+                 | "COUNT" | "SUM" | "MEDIAN" | "VALUE" | "LABEL" | "DAYS_BETWEEN" | "OR" | "AND" | "NOT" | "BETWEEN" | "IS" | "MISSING"
+                 | "SHORTEST" | "PATH" | "TO" | "VIA" | "DIRECTION" | "OUTGOING" | "INCOMING" | "EITHER" | "MAX" | "HOPS"
+
+# Lexical rules. Use the longest token. Keywords take priority over an equally
+# long NAME, match without regard to ASCII case, and retain their source text.
+# For an equally long number token choose UINT before NUMBER.
+NAME           ::= <id-start> <id-tail>
+VAR            ::= "$" <id-start> <id-tail>
+<id-start>     ::= ASCII_LETTER | "_"
+<id-tail>      ::= <id-start> <id-tail> | DIGIT <id-tail> | ε
+UINT           ::= <integer>
+NUMBER         ::= <minus-opt> <mantissa> <exponent-opt>
+<mantissa>     ::= <integer> <fraction-opt> | "." <digits>
+<minus-opt>    ::= "-" | ε
+<integer>      ::= "0" | NONZERO_DIGIT <digits-tail>
+<digits>       ::= DIGIT <digits-tail>
+<digits-tail>  ::= DIGIT <digits-tail> | ε
+<fraction-opt> ::= "." <digits> | ε
+<exponent-opt> ::= EXP_MARK <sign-opt> <digits> | ε
+<sign-opt>     ::= "+" | "-" | ε
+TEXT           ::= DQUOTE <text-body> DQUOTE
+<text-body>    ::= TEXT_CHAR <text-body> | DQUOTE DQUOTE <text-body> | ε
+LINE_COMMENT   ::= "--" <comment-body>
+<comment-body> ::= NON_LINE_END <comment-body> | ε
+WHITESPACE     ::= SPACE_CHAR <more-space>
+<more-space>   ::= SPACE_CHAR <more-space> | ε
+
+# ASCII_LETTER = A–Z or a–z. DIGIT = 0–9. NONZERO_DIGIT = 1–9. EXP_MARK = E or e.
+# DQUOTE = U+0022. TEXT_CHAR is any Unicode character except DQUOTE, CR or LF.
+# NON_LINE_END is any Unicode character except CR or LF.
+# SPACE_CHAR is space, tab, CR or LF. Skip WHITESPACE and LINE_COMMENT between tokens.
+# EOF is end of input. Any other character outside a token is a syntax error.
+# Fold each operator sequence from left to right. INTER binds more tightly than
+# UNION and EXCEPT. A qualified designation and its functor chain bind first.

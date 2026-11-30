@@ -22,7 +22,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "tests_and_integration"
-COPY_DIRS = ("scripts", "tools", "js", "css", "test_models", "schemas", "icons", "images", "pictures", "openapi_docs", "doc", "packaging", "LICENSES", "tests_and_integration", ".github")
+COPY_DIRS = ("scripts", "tools", "js", "css", "test_models", "schemas", "icons", "images", "pictures", "openapi_docs", "doc", "packaging", "LICENSES", "tests_and_integration", "BNF", "hbdservlet", ".github")
 COPY_FILES = (".gitattributes", ".gitignore", "VERSION", "launcher.py", "server.py", "hbds_ai_contract.py", "hbds_database.py", "hbds_queries.py", "hbds_typed_graph.py", "hbds_workspace.py", "index.html", "index_models.html", "test_dynamic_hbds_layout.html", "functor_queries.html", "license.html")
 BAD_STATUSES = {"failed", "error"}
 INCOMPLETE_STATUSES = {"not-run", "skipped"}
@@ -42,6 +42,7 @@ def digest(path):
 
 def source_files(root):
     files = {root / name for name in COPY_FILES}
+    files.update(root / name for name in ("pyproject.toml", "MANIFEST.in", "prompts/hbds_tad_query_language_bnf_antlr_prompt.md"))
     files.update(root.glob("*.md"))
     files.update(root.glob("*.txt"))
     if str(root) not in sys.path:
@@ -141,6 +142,8 @@ def checks(root, args):
     add("database.readable", py + ["tests_and_integration/scripts/database_readable_test.py"], suites=("functors",), structured=True)
     add("database.minimal", py + ["tests_and_integration/scripts/database_minimal_test.py"], suites=("functors",), structured=True)
     add("database.workspace", py + ["tests_and_integration/scripts/saved_workspace_test.py"], suites=("functors",), structured=True)
+    add("database.hbdservlet", py + ["tests_and_integration/scripts/hbdservlet_test.py"], suites=("functors",))
+    add("grammar.hbdservlet", py + ["BNF/check_grammar.py", "hbdservlet/generated"], suites=("functors",))
     add("database.mail_functors", py + ["tests_and_integration/scripts/mail_functor_test.py"], suites=("functors",), structured=True)
     add("database.embedded", py + ["tests_and_integration/scripts/database_embedded_test.py"], suites=("functors",), structured=True)
     add("models.geo", py + ["tests_and_integration/scripts/integration/geo_models_test.py"], suites=("functors",), structured=True)
@@ -158,6 +161,7 @@ def checks(root, args):
     add("browser.mail_display", py + ["tests_and_integration/scripts/browser/mail_instance_display_test.py"], stage="full", suites=("functors",), timeout=180, browser=True, structured=True)
     add("browser.functor_player", py + ["tests_and_integration/scripts/browser/functor_player_test.py"], stage="full", suites=("functors",), timeout=300, browser=True, structured=True)
     add("browser.diagram_navigation", py + ["tests_and_integration/scripts/browser/diagram_navigation_test.py"], stage="full", suites=("functors",), timeout=180, browser=True, structured=True)
+    add("browser.text_query", py + ["tests_and_integration/scripts/browser/text_query_test.py"], stage="full", suites=("functors",), timeout=180, browser=True, structured=True)
     browser_suite = args.browser_suite or ("query" if args.suite == "functors" else "interaction" if args.suite == "collaboration" else "all")
     browser_command = py + ["scripts/collaboration_browser_regression.py", "--suite", browser_suite]
     if args.browser_model:

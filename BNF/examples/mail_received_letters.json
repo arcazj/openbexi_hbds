@@ -1,0 +1,31 @@
+{
+  "workspace": "execute",
+  "input": {
+    "type": "class",
+    "items": [{"type": "class", "id": "hyperclass_mail_carrier_with_links_4"}]
+  },
+  "steps": [
+    {"functor": "OBJ"},
+    {"functor": "OATTN", "params": {
+      "attribute": {"type": "hyperattribute", "id": "hyperclass_mail_carrier_with_links_3_attr_003"},
+      "range": {"min": "2026-01-01", "max": "2026-01-31"}
+    }},
+    {"functor": "OATTOF"},
+    {"functor": "OATTN", "params": {
+      "attribute": {"type": "hyperattribute", "id": "hyperclass_mail_carrier_with_links_3_attr_006"},
+      "equals": "normal"
+    }},
+    {"functor": "OATTOF"},
+    {"functor": "OATTN", "params": {
+      "attribute": {"type": "hyperattribute", "id": "hyperclass_mail_carrier_with_links_3_attr_005"},
+      "range": {"min": 0.12000000000000001}
+    }},
+    {"functor": "OATTOF"},
+    {"functor": "OPSCRC", "params": {
+      "relation": {"type": "mixedLink", "id": "hyperclass_mail_carrier_with_links_link_3_to_2_002"},
+      "endpoint": {"type": "class", "id": "hyperclass_mail_carrier_with_links_2"}
+    }},
+    {"functor": "OFIN"}
+  ],
+  "size": 200
+}
