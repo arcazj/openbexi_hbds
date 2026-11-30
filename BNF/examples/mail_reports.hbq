@@ -1,5 +1,12 @@
 -- People who received at least two qualifying letters in the first quarter of 2026.
-commit
+QUERY SELECT $person AS person, LABEL($person) AS recipient, COUNT(DISTINCT $letter) AS letters
+FROM "Letter"'OBJ AS $letter,
+     $letter'OPSCRC("receives", "Person")'OFIN AS $person
+WHERE $letter."Received date" BETWEEN "2026-01-01" AND "2026-03-31"
+  AND $letter."Priority" = "normal" AND $letter."Weight" > .12
+GROUP BY $person
+HAVING COUNT(DISTINCT $letter) >= 2
+ORDER BY letters DESC, recipient, person;
 
 -- Letters that took more than three calendar days to arrive.
 QUERY SELECT $letter."Tracking code" AS tracking,
